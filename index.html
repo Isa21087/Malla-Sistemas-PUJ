@@ -1,3 +1,17 @@
+<div class="card [COLOR]" data-creditos-fijos="X" data-tipo="Y"> 
+    <div class="card-content"> 
+        <div class="card-info">...</div> 
+        <input type="checkbox" ...>
+    </div> 
+</div> ```
+
+Parece que en la versión que estás usando, se rompió la estructura, haciendo que las clases `card` y `grid` no funcionen.
+
+**Instrucción Final:** Por favor, reemplaza todo tu archivo `index.html` con la siguiente versión **totalmente revisada** que corrige el error de JavaScript de la línea 681 (agregando la etiqueta faltante) y asegura la correcta anidación de todas las tarjetas.
+
+### 🟢 Código Completo Corregido (Incluye Arreglo JS y HTML)
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -347,11 +361,15 @@ body.dark .card input{
           </div>
         </div>
       <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <strong>• Electiva</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-        Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Electiva</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
+              Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
@@ -395,11 +413,15 @@ body.dark .card input{
           </div>
         </div>
       <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <strong>• Electiva</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-        Créditos: <input type="number" class="creditos elec-cred" min="1" value="2">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Electiva</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
+              Créditos: <input type="number" class="creditos elec-cred" min="1" value="2">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
@@ -486,18 +508,26 @@ body.dark .card input{
           </div>
         </div>
       <div class="card azulfuerte" data-tipo="COMPLEMENTARIA">
-        <strong>• Complementaria</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-        Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Complementaria</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
+              Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
       <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <strong>• Electiva</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-        Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Electiva</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
+              Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
       
     </div>
@@ -544,11 +574,15 @@ body.dark .card input{
           </div>
         </div>
       <div class="card azulfuerte" data-tipo="COMPLEMENTARIA">
-        <strong>• Complementaria</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-        Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Complementaria</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
+              Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
@@ -601,11 +635,15 @@ body.dark .card input{
           </div>
         </div>
       <div class="card morado" data-tipo="ENFASIS">
-        <strong>• Énfasis</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-        Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Énfasis</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
+              Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
@@ -654,11 +692,15 @@ body.dark .card input{
           </div>
         </div>
       <div class="card morado" data-tipo="ENFASIS">
-        <strong>• Énfasis</strong>
-        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-        Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-        Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
-        <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        <div class="card-content">
+            <div class="card-info">
+              <strong>• Énfasis</strong>
+              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+              Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
+              Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
+            </div>
+            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+        </div>
       </div>
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
@@ -724,7 +766,13 @@ function updateCredits() {
                 }
             }
         });
-        semestreDiv.querySelector('.semestre-total-creditos').textContent = semestreTotal;
+        
+        // Verifica que el span exista antes de intentar actualizarlo (Corrección del TypeError)
+        const totalCreditosSpan = semestreDiv.querySelector('.semestre-total-creditos');
+        if (totalCreditosSpan) {
+            totalCreditosSpan.textContent = semestreTotal;
+        }
+
     });
 
     // 2. Actualizar contadores globales (header)
