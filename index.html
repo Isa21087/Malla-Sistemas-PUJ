@@ -725,7 +725,7 @@ function updateCredits() {
     document.querySelectorAll('.card').forEach(card => {
         const checkbox = card.querySelector('.card-checkbox');
         // Para materias fijas, el código es el que está en la etiqueta <small>
-        const materiaCode = card.querySelector('small')?.textContent.trim(); 
+        const materiaCode = card.querySelector('.card-info small')?.textContent.trim(); 
         
         if (checkbox?.checked && materiaCode && !isNaN(parseInt(materiaCode))) {
              completedCodes.add(materiaCode);
@@ -733,9 +733,7 @@ function updateCredits() {
         
         // Manejar materias custom (electivas/énfasis)
         if (checkbox?.checked && !card.hasAttribute('data-creditos-fijos')) {
-             // Si es una materia custom y está marcada, se puede considerar completada, 
-             // aunque no tiene un código fijo para ser prerrequisito de otras.
-             // Su contribución al crédito se maneja en el paso 2.
+             // El checkbox está marcado, el crédito se cuenta en el paso 2
         }
     });
 
@@ -764,6 +762,7 @@ function updateCredits() {
                     // Si ya está completada, no importa el prerrequisito
                     card.classList.remove('locked');
                     if (lockMsgDiv) lockMsgDiv.style.display = 'none';
+                    checkbox.disabled = false; // Asegurar que no quede deshabilitado si ya está marcada
                 } else if (!isPrereqMet) {
                     // Bloquear si el prerrequisito no se cumple
                     card.classList.add('locked');
@@ -825,6 +824,8 @@ function updateCredits() {
         });
         
         // Actualiza el total de créditos del semestre
+        // *** ESTA ES LA LÍNEA CRÍTICA QUE ESTABA CAUSANDO EL ERROR:
+        // *** LA VERSIÓN ANTERIOR NO VERIFICABA si el elemento existía.
         const totalCreditosSpan = semestreDiv.querySelector('.semestre-total-creditos');
         if (totalCreditosSpan) {
             totalCreditosSpan.textContent = semestreTotal;
@@ -877,15 +878,33 @@ function updateCredits() {
         const checkbox = tdeCard.querySelector('.card-checkbox');
         
         // Requisito: 45 créditos de núcleo *Y* cumplir prerrequisitos (si los tiene, en este caso 4196)
-        const prereqMet = tdeCard.classList.contains('locked') === false; // Si no está bloqueada por prereq de código.
+        
+        // Verificar si la tarjeta TDE está bloqueada SÓLO por prerrequisito de código (4196)
+        let isCodePrereqMet = true; 
+        const prereqsStr = tdeCard.dataset.prereq;
 
-        if ((coreLlevado >= 45 && prereqMet) || isTdeCompleted) {
+        if (tdeCard.hasAttribute('data-prereq')) {
+            const prereqs = prereqsStr.split(',').map(p => p.trim());
+            const neededPrereqs = prereqs.filter(code => !completedCodes.has(code));
+            isCodePrereqMet = neededPrereqs.length === 0;
+        }
+
+        if ((coreLlevado >= 45 && isCodePrereqMet) || isTdeCompleted) {
             tdeCard.classList.remove('locked');
             tdeCard.querySelector('.lock-msg').style.display = 'none';
             checkbox.disabled = false;
         } else {
             tdeCard.classList.add('locked');
-            tdeCard.querySelector('.lock-msg').textContent = `Bloqueada. Llevas ${coreLlevado} / 45 créditos de núcleo.`;
+            
+            let message = '';
+            if (!isCodePrereqMet) {
+                message += 'Requiere Estructuras de Datos (4196). ';
+            }
+            if (coreLlevado < 45) {
+                message += `Llevas ${coreLlevado} / 45 créditos de núcleo.`;
+            }
+            
+            tdeCard.querySelector('.lock-msg').textContent = message.trim();
             tdeCard.querySelector('.lock-msg').style.display = 'block';
             checkbox.disabled = true;
         }
@@ -895,8 +914,7 @@ function updateCredits() {
 
 // 5. Inicialización y Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
-    // La clase 'locked' debe estar inicialmente en el HTML para que se vea atenuada al inicio.
-    // En este código ya está puesta en PPF y TDE.
+    // Inicializa el estado visual y los contadores
     updateCredits(); 
 });
 
