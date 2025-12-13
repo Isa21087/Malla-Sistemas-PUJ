@@ -169,7 +169,6 @@ body.dark .total-semestre{color:#ff9f43;}
     height: 20px;
     cursor: pointer;
     margin-left: 10px;
-    /* Evita que se sumen créditos hasta que se apruebe */
     pointer-events: all !important; 
 }
 
@@ -500,6 +499,7 @@ body.dark .card input{
         Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
         <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
       </div>
+      
     </div>
     <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
   </div>
@@ -751,12 +751,13 @@ function updateCredits() {
     // B. Bloqueo PPF (Requisito Inglés B2)
     const ppfCard = document.getElementById('ppf');
     if (ppfCard) {
-        if (b2Complete) {
+        const isPpfCompleted = ppfCard.querySelector('.card-checkbox')?.checked || false;
+        if (b2Complete || isPpfCompleted) {
             // Desbloqueado/Iluminado: Se quita la clase locked
             ppfCard.classList.remove('locked');
             ppfCard.querySelector('.lock-msg').style.display = 'none';
-        } else if (!ppfCard.classList.contains('completed')) {
-            // Bloqueado si el B2 NO está completo
+        } else {
+            // Bloqueado si el B2 NO está completo y la materia no está completada
             ppfCard.classList.add('locked');
             ppfCard.querySelector('.lock-msg').textContent = 'Requiere completar Inglés B2';
             ppfCard.querySelector('.lock-msg').style.display = 'block';
@@ -766,12 +767,13 @@ function updateCredits() {
     // C. Bloqueo TDE (45 Créditos Núcleo)
     const tdeCard = document.getElementById('tde');
     if (tdeCard) {
-        if (coreLlevado >= 45) {
+        const isTdeCompleted = tdeCard.querySelector('.card-checkbox')?.checked || false;
+        if (coreLlevado >= 45 || isTdeCompleted) {
             // Desbloqueado/Iluminado: Se quita la clase locked
             tdeCard.classList.remove('locked');
             tdeCard.querySelector('.lock-msg').style.display = 'none';
-        } else if (!tdeCard.classList.contains('completed')) {
-            // Bloqueado si no tiene los 45 créditos
+        } else {
+            // Bloqueado si no tiene los 45 créditos y la materia no está completada
             tdeCard.classList.add('locked');
             tdeCard.querySelector('.lock-msg').textContent = `Bloqueada. Llevas ${coreLlevado} / 45 créditos de núcleo.`;
             tdeCard.querySelector('.lock-msg').style.display = 'block';
