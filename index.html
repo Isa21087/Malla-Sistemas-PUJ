@@ -6,7 +6,6 @@
 <title>Plan de Estudios – Ingeniería de Sistemas</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* =================== COLORES SUAVES =================== */
 :root{
   --amarillo:#FFFDD0;
   --rosado:#FFC0CB;
@@ -129,8 +128,8 @@ body.dark .card{box-shadow:none; border:1px solid #666;}
 <body>
 
 <header>
-  <h1>🧠 Plan de Estudios – Ingeniería de Sistemas</h1>
-  <button onclick="document.body.classList.toggle('dark')">🌙 Modo Oscuro</button>
+  <h1>Plan de Estudios – Ingeniería de Sistemas</h1>
+  <button onclick="document.body.classList.toggle('dark')">Modo Oscuro</button>
 
   <div id="warning-banner">
     ¡ADVERTENCIA IMPORTANTE!<br>
@@ -150,11 +149,10 @@ body.dark .card{box-shadow:none; border:1px solid #666;}
 
 <script>
 // ================================
-// DATOS DE MATERIAS (corregidos según tus prerrequisitos originales)
+// MATERIAS
 // ================================
 const materias = {
-  // Ciencias Básicas - Amarillo
-  'CD': {nombre:'Cálculo Diferencial', creditos:3, pre:[''], abre:['CI','FM'], color:'amarillo', tipo:'core'},
+  'CD': {nombre:'Cálculo Diferencial', creditos:3, pre:[], abre:['CI','FM'], color:'amarillo', tipo:'core'},
   'LMD': {nombre:'Lógica y Matemáticas Discretas', creditos:3, pre:[], abre:['TC','EDT','BD'], color:'amarillo', tipo:'core'},
   'CI': {nombre:'Cálculo Integral', creditos:3, pre:['CD'], abre:['PE','CV','ED'], color:'amarillo', tipo:'core'},
   'AL': {nombre:'Álgebra Lineal', creditos:3, pre:[], abre:['CV','ED','OS'], color:'amarillo', tipo:'core'},
@@ -165,7 +163,6 @@ const materias = {
   'AN': {nombre:'Análisis Numérico', creditos:3, pre:['ED'], abre:[], color:'amarillo', tipo:'core'},
   'ECB': {nombre:'Electiva de Cs. Básicas', creditos:3, pre:[], abre:[], color:'amarillo', tipo:'core'},
 
-  // Ingeniería - Rosado
   'IP': {nombre:'Introducción a la Programación', creditos:3, pre:[], abre:['PA','AOC','CR'], color:'rosado', tipo:'core'},
   'PS': {nombre:'Pensamiento Sistémico', creditos:3, pre:[], abre:['SI'], color:'rosado', tipo:'core'},
   'II': {nombre:'Introducción a la Ingeniería', creditos:2, pre:[], abre:['PDI'], color:'rosado', tipo:'core'},
@@ -178,7 +175,7 @@ const materias = {
   'ADS': {nombre:'Análisis y Diseño de Software', creditos:3, pre:['PA'], abre:['FIS','ISD'], color:'rosado', tipo:'core'},
   'CR': {nombre:'Comunicación y Redes', creditos:4, pre:['IP'], abre:['DW','ICM','ISD'], color:'rosado', tipo:'core'},
   'EDT': {nombre:'Estructura de Datos', creditos:3, pre:['LMD','PA'], abre:['IA','AA'], color:'rosado', tipo:'core'},
-  'SI': {nombre:'Sistemas de la Información', creditos:3, pre:['PS'], abre:[], color:'rosado', tipo:'core'}, // correquisito con BD
+  'SI': {nombre:'Sistemas de la Información', creditos:3, pre:['PS'], abre:[], color:'rosado', tipo:'core'},
   'GPI': {nombre:'Gestión de Proyectos de Innovación y Emprendimiento de TI', creditos:3, pre:['GFTI'], abre:['PPF','PIE','PSU'], color:'rosado', tipo:'core'},
   'FIS': {nombre:'Fundamentos de Ingeniería de Software', creditos:3, pre:['ADS'], abre:['ICM','PSU'], color:'rosado', tipo:'core'},
   'SO': {nombre:'Sistemas Operativos', creditos:3, pre:['AOC'], abre:['PPF','PIE','ISD'], color:'rosado', tipo:'core'},
@@ -193,7 +190,6 @@ const materias = {
   'TDE': {nombre:'Tecnologías Digitales Emergentes', creditos:2, pre:[], abre:[], color:'rosado', tipo:'core'},
   'GETI': {nombre:'Gerencia Estratégica de TI', creditos:2, pre:['PIE'], abre:[], color:'rosado', tipo:'core'},
 
-  // Humanísticas - Azul
   'ST': {nombre:'Significación Teológica', creditos:2, pre:['PDI'], abre:['PSU'], color:'azul', tipo:'core'},
   'CON': {nombre:'Constitución y Derechos Civiles', creditos:2, pre:[], abre:[], color:'azul', tipo:'core'},
   'FE': {nombre:'Fe y Compromiso del Ingeniero', creditos:2, pre:['PIE'], abre:[], color:'azul', tipo:'core'},
@@ -201,16 +197,13 @@ const materias = {
   'ETICA': {nombre:'Ética en la Área de la Información', creditos:2, pre:[], abre:[], color:'azul', tipo:'core'},
   'EPI': {nombre:'Epistemología', creditos:2, pre:[], abre:[], color:'azul', tipo:'core'},
 
-  // Electivas - Verde
   'E1': {nombre:'Electiva General 1', creditos:3, pre:[], abre:[], color:'verde', tipo:'electiva', editable:true},
   'E2': {nombre:'Electiva General 2', creditos:2, pre:[], abre:[], color:'verde', tipo:'electiva', editable:true},
   'E3': {nombre:'Electiva General 3', creditos:3, pre:[], abre:[], color:'verde', tipo:'electiva', editable:true},
 
-  // Complementarias - Azul fuerte
   'C1': {nombre:'Complementaria 1', creditos:3, pre:[], abre:[], color:'azulfuerte', tipo:'comp', editable:true},
   'C2': {nombre:'Complementaria 2', creditos:3, pre:[], abre:[], color:'azulfuerte', tipo:'comp', editable:true},
 
-  // Proyecto y Énfasis - Morado
   'PPF': {nombre:'Planeación de Proyecto Final', creditos:2, pre:['SO','GPI'], abre:['PG'], color:'morado', tipo:'core'},
   'PIE': {nombre:'Proyecto de Innovación y Emprendimiento', creditos:3, pre:['PDI','SO','GPI'], abre:['FE','GETI','PG'], color:'morado', tipo:'core'},
   'PG': {nombre:'Proyecto de Grado', creditos:3, pre:['PPF','PIE'], abre:[], color:'morado', tipo:'core'},
@@ -218,9 +211,6 @@ const materias = {
   'ENF2': {nombre:'Énfasis 2', creditos:3, pre:[], abre:[], color:'morado', tipo:'enfasis', editable:true},
   'ENF3': {nombre:'Énfasis 3', creditos:5, pre:[], abre:[], color:'morado', tipo:'enfasis', editable:true},
 };
-
-// Correquisitos (pueden cursarse al mismo tiempo)
-const correquisitos = [['BD','SI'], ['AS','PG']];
 
 // Semestres sugeridos
 const semestres = {
@@ -244,11 +234,9 @@ Object.keys(materias).forEach(k => {
   }
 });
 
-const contenedor = document.getElementById('contenedor');
-
 function getCreditosCore() {
   let total = 0;
-  Object.keys(estado).forEach(id => {
+  Object.keys(materias).forEach(id => {
     if (estado[id] && materias[id].tipo === 'core') total += materias[id].creditos;
   });
   return total;
@@ -261,13 +249,10 @@ function actualizarBloqueos() {
     const mat = materias[id];
     let locked = false;
 
-    // Prerrequisitos estrictos
-    if (mat.pre.some(p => !estado[p] && p !== '') && !estado[id]) locked = true;
+    if (mat.pre.length > 0 && mat.pre.some(p => !estado[p]) && !estado[id]) locked = true;
 
-    // TDE requiere 45 créditos núcleo
     if (id === 'TDE' && coreCred < 45 && !estado[id]) locked = true;
 
-    // Énfasis solo con PPF simultáneo o aprobado
     if (mat.tipo === 'enfasis' && !estado['PPF'] && !estado[id]) locked = true;
 
     card.classList.toggle('locked', locked);
@@ -277,16 +262,13 @@ function actualizarBloqueos() {
 function toggleMateria(id, card) {
   const mat = materias[id];
 
-  // No desmarcar si es prerreq de algo completado
   if (estado[id] && Object.keys(materias).some(m => estado[m] && materias[m].pre.includes(id))) {
-    alert('No puedes desmarcar: es prerrequisito de materia(s) ya aprobada(s).');
+    alert('No puedes desmarcar: es prerrequisito de otra materia aprobada.');
     return;
   }
 
-  // Verificar prerreq para marcar
-  const faltan = mat.pre.filter(p => p !== '' && !estado[p]);
-  if (faltan.length > 0) {
-    alert('Faltan prerrequisitos: ' + faltan.map(p => materias[p].nombre).join(', '));
+  if (mat.pre.length > 0 && mat.pre.some(p => !estado[p])) {
+    alert('Faltan prerrequisitos: ' + mat.pre.map(p => materias[p].nombre).join(', '));
     return;
   }
 
@@ -303,7 +285,7 @@ function calcularCreditos() {
     let cred = materias[id].creditos;
     if (materias[id].editable) {
       const input = c.querySelector('input[name="creditos"]');
-      cred = parseInt(input?.value) || cred;
+      if (input) cred = parseInt(input.value) || cred;
     }
     if (materias[id].tipo === 'core') core += cred;
     else if (materias[id].tipo === 'enfasis') enf += cred;
@@ -317,11 +299,12 @@ function calcularCreditos() {
   document.getElementById('cr-electivas-llevo').textContent = elec;
 
   if (comp === 6) {
-    setTimeout(() => alert('¡Recordatorio Complementarias!\nMínimo 6 créditos del mismo departamento (excepto Sistemas y Deportes).'), 300);
+    setTimeout(() => alert('Recordatorio: Las complementarias deben tener mínimo 6 créditos del mismo departamento (excepto Sistemas y Deportes).'), 300);
   }
 }
 
 function construirPlan() {
+  const contenedor = document.getElementById('contenedor');
   contenedor.innerHTML = '';
   for (let s = 1; s <= 8; s++) {
     if (!semestres[s]) continue;
@@ -334,28 +317,24 @@ function construirPlan() {
 
     semestres[s].forEach(id => {
       const mat = materias[id];
+      if (!mat) return;
       const card = document.createElement('div');
       card.className = `card ${mat.color}`;
       card.dataset.id = id;
 
-      const preTxt = mat.pre.length && mat.pre[0] !== '' ? 'Prerreq: ' + mat.pre.map(p => materias[p]?.nombre || p).join(', ') : 'Sin prerreq';
+      const preTxt = mat.pre.length > 0 ? 'Prerreq: ' + mat.pre.map(p => materias[p].nombre).join(', ') : 'Sin prerreq';
 
-      let html = '';
-      if (mat.editable) {
-        const e = editables[id];
-        html = `
-          <strong contenteditable="true">${e.nombre}</strong>
-          <p>Créditos: <input type="number" name="creditos" value="${e.creditos}" min="1"></p>
-          <small>${preTxt}</small>
-        `;
-      } else {
-        html = `
-          <strong>${mat.nombre}</strong>
-          <small>(${mat.creditos} créditos)<br>${preTxt}</small>
-        `;
-      }
+      let html = mat.editable ? `
+        <strong contenteditable="true">${editables[id].nombre}</strong>
+        <p>Créditos: <input type="number" name="creditos" value="${editables[id].creditos}" min="1"></p>
+        <small>${preTxt}</small>
+      ` : `
+        <strong>${mat.nombre}</strong>
+        <small>(${mat.creditos} créditos)<br>${preTxt}</small>
+      `;
 
       card.innerHTML = html;
+
       card.addEventListener('click', () => toggleMateria(id, card));
       card.addEventListener('mouseenter', () => resaltar(id, true));
       card.addEventListener('mouseleave', () => resaltar(id, false));
@@ -375,13 +354,15 @@ function construirPlan() {
 }
 
 function resaltar(id, on) {
-  const rel = new Set(materias[id].pre.filter(p => p !== ''));
+  const rel = new Set(materias[id].pre);
   materias[id].abre.forEach(a => rel.add(a));
-  Object.keys(materias).forEach(m => { if (materias[m].pre.includes(id)) rel.add(m); });
+  Object.keys(materias).forEach(m => {
+    if (materias[m].pre.includes(id)) rel.add(m);
+  });
 
   document.querySelectorAll('.card').forEach(c => {
-    if (c.dataset.id !== id && rel.has(c.dataset.id)) c.classList.toggle('related', on);
-    else if (c.dataset.id !== id) c.classList.remove('related');
+    const isRelated = rel.has(c.dataset.id) && c.dataset.id !== id;
+    c.classList.toggle('related', isRelated && on);
   });
 }
 
