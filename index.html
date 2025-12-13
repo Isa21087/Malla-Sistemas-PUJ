@@ -85,10 +85,10 @@ body.dark .afiche-requisito {
   color: var(--text-dark) !important;
   border-color: #ff4500;
 }
-.ano{
+.semestre{
   margin-bottom:40px;
 }
-.ano h2{
+.semestre h2{
   text-align:center;
   background:#ffffff;
   padding:12px;
@@ -96,12 +96,12 @@ body.dark .afiche-requisito {
   margin-bottom:20px;
   box-shadow:0 4px 12px rgba(0,0,0,.1);
 }
-body.dark .ano h2{
+body.dark .semestre h2{
   background:var(--card-dark);
 }
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
 }
 .card{
@@ -115,6 +115,7 @@ body.dark .ano h2{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  font-size:14px;
 }
 body.dark .card{box-shadow:none;}
 .card.locked{
@@ -129,16 +130,12 @@ body.dark .card{box-shadow:none;}
   box-shadow:0 8px 20px rgba(76,175,80,.3);
 }
 .card small{font-size:11px;opacity:.8;display:block;margin-top:8px;}
-.related{
-  transform:scale(1.06);
-  box-shadow:0 8px 25px rgba(0,0,0,.4);
-}
-body.dark .related{box-shadow:0 8px 25px rgba(255,255,255,.15);}
+.card .codigo{font-weight:700; font-size:12px; opacity:0.9;}
 /* Colores por categoría */
 .core{background:var(--amarillo);}
-.electiva{background:var(--rosado);}
-.complementaria{background:var(--azulfuerte);}
 .enfasis{background:var(--verde);}
+.complementaria{background:var(--azulfuerte);}
+.electiva{background:var(--rosado);}
 .libre{background:var(--morado);}
 </style>
 </head>
@@ -163,190 +160,214 @@ body.dark .related{box-shadow:0 8px 25px rgba(255,255,255,.15);}
   Es prerrequisito obligatorio para cursar <strong>Planeación de Proyecto Final</strong>.
 </div>
 
-<!-- Año 1 -->
-<div class="ano">
-  <h2>Año 1 (Semestres 1-2)</h2>
+<!-- Semestre 1 -->
+<div class="semestre">
+  <h2>Semestre 1</h2>
   <div class="grid">
-    <div class="card core" data-id="calcdif" data-cred="4">Cálculo Diferencial<br><small>4 créditos</small></div>
-    <div class="card core" data-id="introprog" data-cred="3">Introducción a la Programación<br><small>3 créditos</small></div>
-    <div class="card core" data-id="logdisc" data-cred="3">Lógica y Matemáticas Discretas<br><small>3 créditos</small></div>
-    <div class="card core" data-id="introing" data-cred="2">Introducción a la Ingeniería<br><small>2 créditos</small></div>
-    <div class="card core" data-id="pensist" data-cred="3">Pensamiento Sistémico<br><small>3 créditos</small></div>
-    <div class="card libre" data-id="lectiva" data-cred="3">Lectiva<br><small>Libre</small></div>
-    <div class="card libre" data-id="constitucion" data-cred="3">Constitución y Derechos Civiles<br><small>Libre</small></div>
+    <div class="card core" data-id="calcdif"><span class="codigo">1295</span> Cálculo Diferencial<br><small>3 créditos</small></div>
+    <div class="card core" data-id="logdisc"><span class="codigo">33518</span> Lógica y Matemáticas Discretas<br><small>3 créditos</small></div>
+    <div class="card core" data-id="introprog"><span class="codigo">33698</span> Introducción a la Programación<br><small>3 créditos</small></div>
+    <div class="card core" data-id="pensist"><span class="codigo">4075</span> Pensamiento Sistémico<br><small>3 créditos</small></div>
+    <div class="card core" data-id="introing"><span class="codigo">33763</span> Introducción a la Ingeniería<br><small>2 créditos</small></div>
+    <div class="card core" data-id="fundseg"><span class="codigo">34809</span> Fundamentos Seguridad de la Información<br><small>2 créditos</small></div>
   </div>
 </div>
 
-<!-- Año 2 -->
-<div class="ano">
-  <h2>Año 2 (Semestres 3-4)</h2>
+<!-- Semestre 2 -->
+<div class="semestre">
+  <h2>Semestre 2</h2>
   <div class="grid">
-    <div class="card core" data-id="calcint" data-cred="4">Cálculo Integral<br><small>4 créditos</small></div>
-    <div class="card core" data-id="fisica" data-cred="4">Física Mecánica<br><small>4 créditos</small></div>
-    <div class="card core" data-id="alglin" data-cred="3">Álgebra Lineal<br><small>3 créditos</small></div>
-    <div class="card core" data-id="progav" data-cred="3">Programación Avanzada<br><small>3 créditos</small></div>
-    <div class="card core" data-id="arqcomp" data-cred="3">Arquitectura y Organización del Computador<br><small>3 créditos</small></div>
-    <div class="card core" data-id="comredes" data-cred="3">Comunicación y Redes<br><small>3 créditos</small></div>
-    <div class="card core" data-id="sigteol" data-cred="3">Significación Teológica<br><small>3 créditos</small></div>
+    <div class="card core" data-id="calcint"><span class="codigo">1297</span> Cálculo Integral<br><small>3 créditos</small></div>
+    <div class="card core" data-id="alglin"><span class="codigo">1290</span> Álgebra Lineal<br><small>3 créditos</small></div>
+    <div class="card core" data-id="progav"><span class="codigo">33699</span> Programación Avanzada<br><small>3 créditos</small></div>
+    <div class="card core" data-id="gestionfin"><span class="codigo">34816</span> Gestión Financiera de Proyectos de TI<br><small>2 créditos</small></div>
+    <div class="card core" data-id="proydis"><span class="codigo">33733</span> Proyecto de Diseño en Ingeniería<br><small>2 créditos</small></div>
+    <div class="card core" data-id="arqcomp"><span class="codigo">34580</span> Arquitectura y Organización del Computador<br><small>2 créditos</small></div>
+    <div class="card electiva" data-id="elec1"><strong>Electiva</strong><br><small>3 créditos</small></div>
   </div>
 </div>
 
-<!-- Año 3 -->
-<div class="ano">
-  <h2>Año 3 (Semestres 5-6)</h2>
+<!-- Semestre 3 -->
+<div class="semestre">
+  <h2>Semestre 3</h2>
   <div class="grid">
-    <div class="card core" data-id="calvec" data-cred="3">Cálculo Vectorial<br><small>3 créditos</small></div>
-    <div class="card core" data-id="ecudif" data-cred="3">Ecuaciones Diferenciales<br><small>3 créditos</small></div>
-    <div class="card core" data-id="probest" data-cred="3">Probabilidad y Estadística<br><small>3 créditos</small></div>
-    <div class="card core" data-id="estdatos" data-cred="3">Estructura de Datos<br><small>3 créditos</small></div>
-    <div class="card core" data-id="basedat" data-cred="3">Bases de Datos<br><small>3 créditos</small></div>
-    <div class="card core" data-id="sistinfo" data-cred="3">Sistemas de la Información<br><small>3 créditos (correq. Bases de Datos)</small></div>
-    <div class="card core" data-id="desweb" data-cred="3">Desarrollo Web<br><small>3 créditos</small></div>
-    <div class="card core" data-id="teocomp" data-cred="3">Teoría de la Computación<br><small>3 créditos</small></div>
-    <div class="card core" data-id="analsoft" data-cred="3">Análisis y Diseño de Software<br><small>3 créditos</small></div>
+    <div class="card core" data-id="calvec"><span class="codigo">1299</span> Cálculo Vectorial<br><small>3 créditos</small></div>
+    <div class="card core" data-id="basedat"><span class="codigo">33700</span> Bases de Datos<br><small>4 créditos</small></div>
+    <div class="card core" data-id="analsoft"><span class="codigo">34805</span> Análisis y Diseño de Software<br><small>3 créditos</small></div>
+    <div class="card core" data-id="comredes"><span class="codigo">4190</span> Comunicaciones y Redes<br><small>4 créditos</small></div>
+    <div class="card core" data-id="sigteol"><span class="codigo">2544</span> Significación teológica<br><small>2 créditos</small></div>
+    <div class="card electiva" data-id="elec2"><strong>Electiva</strong><br><small>2 créditos</small></div>
   </div>
 </div>
 
-<!-- Año 4 -->
-<div class="ano">
-  <h2>Año 4 (Semestres 7-8)</h2>
+<!-- Semestre 4 -->
+<div class="semestre">
+  <h2>Semestre 4</h2>
   <div class="grid">
-    <div class="card core" data-id="sistop" data-cred="3">Sistemas Operativos<br><small>3 créditos</small></div>
-    <div class="card core" data-id="anumn" data-cred="3">Análisis Numérico<br><small>3 créditos</small></div>
-    <div class="card core" data-id="optisim" data-cred="3">Optimización y Simulación<br><small>3 créditos</small></div>
-    <div class="card core" data-id="fundseg" data-cred="3">Fundamentos de Seguridad de la Información<br><small>3 créditos</small></div>
-    <div class="card core" data-id="intmovil" data-cred="3">Introducción a la Computación Móvil<br><small>3 créditos</small></div>
-    <div class="card core" data-id="intsistdist" data-cred="3">Introducción a los Sistemas Distribuidos<br><small>3 créditos</small></div>
-    <div class="card core" data-id="fundis" data-cred="3">Fundamentos de Ingeniería de Software<br><small>3 créditos</small></div>
-    <div class="card core" data-id="proydis" data-cred="3">Proyecto de Diseño de Ingeniería<br><small>3 créditos</small></div>
-    <div class="card core" data-id="gestionfin" data-cred="3">Gestión Financiera en TI<br><small>3 créditos</small></div>
-    <div class="card core" data-id="proyinn" data-cred="4">Proyecto de Innovación y Emprendimiento<br><small>4 créditos</small></div>
-    <div class="card core" data-id="intia" data-cred="3">Introducción a la Inteligencia Artificial<br><small>3 créditos</small></div>
-    <div class="card core" data-id="analalg" data-cred="3">Análisis de Algoritmos<br><small>3 créditos</small></div>
+    <div class="card core" data-id="fisica"><span class="codigo">1340</span> Física Mecánica<br><small>3 créditos</small></div>
+    <div class="card core" data-id="estdatos"><span class="codigo">4196</span> Estructuras de Datos<br><small>3 créditos</small></div>
+    <div class="card core" data-id="sistinfo"><span class="codigo">4082</span> Sistemas de Información<br><small>3 créditos (correq. Bases de Datos)</small></div>
+    <div class="card core" data-id="gestionproy"><span class="codigo">34803</span> Gestión de Proyectos de Innovación y Emprendimiento de TI<br><small>3 créditos</small></div>
+    <div class="card core" data-id="fundis"><span class="codigo">34806</span> Fundamentos de Ingeniería de Software<br><small>3 créditos</small></div>
+    <div class="card core" data-id="sistop"><span class="codigo">4085</span> Sistemas Operativos<br><small>3 créditos</small></div>
   </div>
 </div>
 
-<!-- Año 5 -->
-<div class="ano">
-  <h2>Año 5 (Semestres 9-10)</h2>
+<!-- Semestre 5 -->
+<div class="semestre">
+  <h2>Semestre 5</h2>
   <div class="grid">
-    <div class="card core" data-id="arqsoft" data-cred="3">Arquitectura de Software<br><small>3 créditos (correq. Proyecto de Grado)</small></div>
-    <div class="card core" data-id="planpf" data-cred="2">Planeación de Proyecto Final<br><small>2 créditos (requiere Inglés B2 y simultáneo con Énfasis)</small></div>
-    <div class="card core" data-id="proygrado" data-cred="6">Proyecto de Grado<br><small>6 créditos</small></div>
-    <div class="card enfasis" data-id="tde" data-cred="11">Tecnologías Digitales Emergentes (TDE)<br><small>11 créditos - Énfasis (bloqueado hasta 45 créditos núcleo)</small></div>
-    <div class="card core" data-id="gerencia" data-cred="3">Gerencia Estratégica de TI<br><small>3 créditos</small></div>
-    <div class="card core" data-id="feycomp" data-cred="2">Fe y Compromiso del Ingeniero<br><small>2 créditos</small></div>
-    <div class="card core" data-id="proysoc" data-cred="2">Proyecto Social Universitario<br><small>2 créditos</small></div>
-    <div class="card core" data-id="etica" data-cred="3">Ética en el Área de la Información<br><small>3 créditos</small></div>
-    <div class="card complementaria" data-id="comp1" data-cred="3">Complementaria 1<br><small>3 créditos</small></div>
-    <div class="card complementaria" data-id="comp2" data-cred="3">Complementaria 2<br><small>3 créditos (mismo depto. preferible)</small></div>
-    <div class="card electiva" data-id="elec1" data-cred="4">Electiva 1<br><small>4 créditos</small></div>
-    <div class="card electiva" data-id="elec2" data-cred="4">Electiva 2<br><small>4 créditos</small></div>
+    <div class="card core" data-id="probest"><span class="codigo">33732</span> Probabilidad y Estadística<br><small>3 créditos</small></div>
+    <div class="card core" data-id="teocomp"><span class="codigo">34801</span> Teoría de la Computación<br><small>2 créditos</small></div>
+    <div class="card core" data-id="proyinn"><span class="codigo">34810</span> Proyecto de Innovación y Emprendimiento<br><small>3 créditos</small></div>
+    <div class="card core" data-id="intsistdist"><span class="codigo">22586</span> Introducción a los Sistemas Distribuidos<br><small>2 créditos</small></div>
+    <div class="card libre" data-id="constitucion"><span class="codigo">16143</span> Constitución y Derecho Civil<br><small>2 créditos</small></div>
+    <div class="card complementaria" data-id="comp1"><strong>Complementaria</strong><br><small>3 créditos</small></div>
+    <div class="card electiva" data-id="elec3"><strong>Electiva</strong><br><small>3 créditos</small></div>
+  </div>
+</div>
+
+<!-- Semestre 6 -->
+<div class="semestre">
+  <h2>Semestre 6</h2>
+  <div class="grid">
+    <div class="card core" data-id="ecudif"><span class="codigo">1300</span> Ecuaciones Diferenciales<br><small>3 créditos</small></div>
+    <div class="card core" data-id="optisim"><span class="codigo">34866</span> Optimización y Simulación<br><small>2 créditos</small></div>
+    <div class="card core" data-id="analalg"><span class="codigo">3194</span> Análisis de Algoritmos<br><small>2 créditos</small></div>
+    <div class="card core" data-id="desweb"><span class="codigo">34807</span> Desarrollo Web<br><small>3 créditos</small></div>
+    <div class="card core" data-id="intmovil"><span class="codigo">34808</span> Introducción a la Computación Móvil<br><small>2 créditos</small></div>
+    <div class="card core" data-id="feycomp"><span class="codigo">2476</span> Fe y compromiso del ingeniero<br><small>2 créditos</small></div>
+    <div class="card complementaria" data-id="comp2"><strong>Complementaria</strong><br><small>3 créditos</small></div>
+  </div>
+</div>
+
+<!-- Semestre 7 -->
+<div class="semestre">
+  <h2>Semestre 7</h2>
+  <div class="grid">
+    <div class="card core" data-id="anumn"><span class="codigo">1291</span> Análisis Numérico<br><small>3 créditos</small></div>
+    <div class="card core" data-id="intia"><span class="codigo">4084</span> Introducción a la Inteligencia Artificial<br><small>3 créditos</small></div>
+    <div class="card core" data-id="planpf"><span class="codigo">31339</span> Planeación de Proyecto Final<br><small>2 créditos (requiere Inglés B2)</small></div>
+    <div class="card core" data-id="arqsoft"><span class="codigo">4185</span> Arquitectura de Software<br><small>3 créditos (correq. Proyecto de Grado)</small></div>
+    <div class="card core" data-id="proysoc"><span class="codigo">5100</span> Proyecto Social Universitario<br><small>2 créditos</small></div>
+    <div class="card core" data-id="etica"><span class="codigo">34863</span> Ética en la Era de la Información<br><small>2 créditos</small></div>
+    <div class="card enfasis" data-id="enf1"><strong>Énfasis</strong><br><small>3 créditos</small></div>
+  </div>
+</div>
+
+<!-- Semestre 8 -->
+<div class="semestre">
+  <h2>Semestre 8</h2>
+  <div class="grid">
+    <div class="card electiva" data-id="elecbasic"><strong>Electiva de Ciencias Básicas</strong><br><small>3 créditos</small></div>
+    <div class="card enfasis" data-id="tde"><span class="codigo">34802</span> Tecnologías Digitales Emergentes<br><small>2 créditos (bloqueado hasta 45 cr. núcleo)</small></div>
+    <div class="card core" data-id="proygrado"><span class="codigo">34814</span> Proyecto de Grado<br><small>3 créditos</small></div>
+    <div class="card core" data-id="gerencia"><span class="codigo">34804</span> Gerencia Estratégica de TI<br><small>2 créditos</small></div>
+    <div class="card libre" data-id="epistem"><span class="codigo">2356</span> Epistemología de la Ingeniería<br><small>2 créditos</small></div>
+    <div class="card enfasis" data-id="enf2"><strong>Énfasis</strong><br><small>3 créditos</small></div>
   </div>
 </div>
 
 <script>
-// === Datos de materias y prerrequisitos ===
+// Datos de materias con prerrequisitos (adaptados al orden real)
 const materias = {
-  calcdif: {cred:4, tipo:"core", pre:[""], abre:["calcint","fisica"]},
-  introprog: {cred:3, tipo:"core", pre:[""], abre:["progav","arqcomp","comredes"]},
-  logdisc: {cred:3, tipo:"core", pre:[""], abre:["teocomp","estdatos","basedat"]},
-  introing: {cred:2, tipo:"core", pre:[""], abre:["proydis"]},
-  pensist: {cred:3, tipo:"core", pre:[""], abre:["sistinfo"]},
-  lectiva: {cred:3, tipo:"libre", pre:[""]},
-  constitucion: {cred:3, tipo:"libre", pre:[""]},
+  // Semestre 1
+  calcdif: {cred:3, tipo:"core", pre:[]},
+  logdisc: {cred:3, tipo:"core", pre:[]},
+  introprog: {cred:3, tipo:"core", pre:[]},
+  pensist: {cred:3, tipo:"core", pre:[]},
+  introing: {cred:2, tipo:"core", pre:[]},
+  fundseg: {cred:2, tipo:"core", pre:[]},
 
-  calcint: {cred:4, tipo:"core", pre:["calcdif"], abre:["probest","calvec","ecudif"]},
-  fisica: {cred:4, tipo:"core", pre:["calcdif"], abre:[]},
-  alglin: {cred:3, tipo:"core", pre:[""], abre:["calvec","ecudif","optisim"]},
-  progav: {cred:3, tipo:"core", pre:["introprog"], abre:["teocomp","estdatos","basedat","analsoft"]},
-  arqcomp: {cred:3, tipo:"core", pre:["introprog"], abre:["sistop"]},
-  comredes: {cred:3, tipo:"core", pre:["introprog"], abre:["desweb","intmovil","intsistdist"]},
-  sigteol: {cred:3, tipo:"core", pre:[""], abre:["proysoc"]},
+  // Semestre 2
+  calcint: {cred:3, tipo:"core", pre:["calcdif"]},
+  alglin: {cred:3, tipo:"core", pre:[]},
+  progav: {cred:3, tipo:"core", pre:["introprog"]},
+  gestionfin: {cred:2, tipo:"core", pre:[]},
+  proydis: {cred:2, tipo:"core", pre:["introing"]},
+  arqcomp: {cred:2, tipo:"core", pre:[]},
+  elec1: {cred:3, tipo:"electiva", pre:[]},
 
-  calvec: {cred:3, tipo:"core", pre:["calcint","alglin"], abre:[]},
-  ecudif: {cred:3, tipo:"core", pre:["calcint","alglin"], abre:["anumn"]},
-  probest: {cred:3, tipo:"core", pre:["calcint"], abre:["optisim"]},
-  estdatos: {cred:3, tipo:"core", pre:["logdisc","progav"], abre:["intia","analalg"]},
-  basedat: {cred:3, tipo:"core", pre:["logdisc","progav"], abre:["sistinfo","desweb","intmovil"]},
+  // Semestre 3
+  calvec: {cred:3, tipo:"core", pre:["calcint","alglin"]},
+  basedat: {cred:4, tipo:"core", pre:["logdisc","progav"]},
+  analsoft: {cred:3, tipo:"core", pre:["progav"]},
+  comredes: {cred:4, tipo:"core", pre:[]},
+  sigteol: {cred:2, tipo:"core", pre:[]},
+  elec2: {cred:2, tipo:"electiva", pre:[]},
+
+  // Semestre 4
+  fisica: {cred:3, tipo:"core", pre:["calcdif"]},
+  estdatos: {cred:3, tipo:"core", pre:["progav","logdisc"]},
   sistinfo: {cred:3, tipo:"core", pre:["pensist"], correq:["basedat"]},
-  desweb: {cred:3, tipo:"core", pre:["basedat","teocomp","comredes"], abre:["arqsoft"]},
-  teocomp: {cred:3, tipo:"core", pre:["logdisc","progav"], abre:["analalg","desweb"]},
-  analsoft: {cred:3, tipo:"core", pre:["progav"], abre:["fundis","intsistdist"]},
+  gestionproy: {cred:3, tipo:"core", pre:["gestionfin"]},
+  fundis: {cred:3, tipo:"core", pre:["analsoft"]},
+  sistop: {cred:3, tipo:"core", pre:["arqcomp"]},
 
-  sistop: {cred:3, tipo:"core", pre:["arqcomp"], abre:["planpf","proyinn","intsistdist"]},
-  anumn: {cred:3, tipo:"core", pre:["ecudif"], abre:[]},
-  optisim: {cred:3, tipo:"core", pre:["alglin","probest"], abre:[]},
-  fundseg: {cred:3, tipo:"core", pre:[""], abre:["intsistdist"]},
-  intmovil: {cred:3, tipo:"core", pre:["basedat","comredes","fundis"], abre:["arqsoft"]},
-  intsistdist: {cred:3, tipo:"core", pre:["fundseg","analsoft","comredes","sistop"], abre:["arqsoft"]},
-  fundis: {cred:3, tipo:"core", pre:["analsoft"], abre:["intmovil","proysoc"]},
-  proydis: {cred:3, tipo:"core", pre:["introing"], abre:["proyinn","sigteol"]},
-  gestionfin: {cred:3, tipo:"core", pre:[""], abre:["gestionproy","proyinn","proysoc"]},
-  proyinn: {cred:4, tipo:"core", pre:["proydis","sistop","gestionfin"], abre:["proygrado","gerencia","feycomp"]},
-  intia: {cred:3, tipo:"core", pre:["estdatos"], abre:[]},
-  analalg: {cred:3, tipo:"core", pre:["estdatos","teocomp"], abre:[]},
+  // Semestre 5
+  probest: {cred:3, tipo:"core", pre:["calcint"]},
+  teocomp: {cred:2, tipo:"core", pre:["logdisc","progav"]},
+  proyinn: {cred:3, tipo:"core", pre:["proydis","gestionproy"]},
+  intsistdist: {cred:2, tipo:"core", pre:["comredes","analsoft","fundseg"]},
+  constitucion: {cred:2, tipo:"libre", pre:[]},
+  comp1: {cred:3, tipo:"complementaria", pre:[]},
+  elec3: {cred:3, tipo:"electiva", pre:[]},
 
+  // Semestre 6
+  ecudif: {cred:3, tipo:"core", pre:["calcint","alglin"]},
+  optisim: {cred:2, tipo:"core", pre:["alglin","probest"]},
+  analalg: {cred:2, tipo:"core", pre:["estdatos","teocomp"]},
+  desweb: {cred:3, tipo:"core", pre:["basedat","teocomp","comredes"]},
+  intmovil: {cred:2, tipo:"core", pre:["basedat","comredes","fundis"]},
+  feycomp: {cred:2, tipo:"core", pre:["proyinn"]},
+  comp2: {cred:3, tipo:"complementaria", pre:[]},
+
+  // Semestre 7
+  anumn: {cred:3, tipo:"core", pre:["ecudif"]},
+  intia: {cred:3, tipo:"core", pre:["estdatos"]},
+  planpf: {cred:2, tipo:"core", pre:["sistop"], especial:"requiere B2"},
   arqsoft: {cred:3, tipo:"core", pre:["desweb","intmovil","intsistdist"], correq:["proygrado"]},
-  planpf: {cred:2, tipo:"core", pre:["sistop"], especial:"requiere B2 y simultáneo con TDE"},
-  proygrado: {cred:6, tipo:"core", pre:["planpf","proyinn"], correq:["arqsoft"]},
-  tde: {cred:11, tipo:"enfasis", pre:["planpf"], bloqueo:45}, // 45 créditos núcleo
-  gerencia: {cred:3, tipo:"core", pre:["proyinn"], abre:[]},
-  feycomp: {cred:2, tipo:"core", pre:["proyinn"], abre:[]},
-  proysoc: {cred:2, tipo:"core", pre:["sigteol","gestionfin","fundis"], abre:[]},
-  etica: {cred:3, tipo:"core", pre:[""], abre:[]},
-  comp1: {cred:3, tipo:"complementaria"},
-  comp2: {cred:3, tipo:"complementaria"},
-  elec1: {cred:4, tipo:"electiva"},
-  elec2: {cred:4, tipo:"electiva"}
+  proysoc: {cred:2, tipo:"core", pre:["sigteol","proyinn"]},
+  etica: {cred:2, tipo:"core", pre:[]},
+  enf1: {cred:3, tipo:"enfasis", pre:["planpf"]},
+
+  // Semestre 8
+  elecbasic: {cred:3, tipo:"electiva", pre:[]},
+  tde: {cred:2, tipo:"enfasis", bloqueo:45},
+  proygrado: {cred:3, tipo:"core", pre:["planpf","proyinn"], correq:["arqsoft"]},
+  gerencia: {cred:2, tipo:"core", pre:["proyinn"]},
+  epistem: {cred:2, tipo:"libre", pre:[]},
+  enf2: {cred:3, tipo:"enfasis", pre:["planpf"]}
 };
 
-// === Estado ===
 let estado = {};
 Object.keys(materias).forEach(id => estado[id] = false);
 
-// === Funciones ===
 function toggleMateria(card) {
   const id = card.dataset.id;
   if (card.classList.contains('locked')) return;
-
   estado[id] = !estado[id];
   card.classList.toggle('completed', estado[id]);
-
   actualizarTodo();
-}
-
-function estaAprobada(id) {
-  return estado[id] || false;
 }
 
 function cumplePrerrequisitos(id) {
   const mat = materias[id];
   if (!mat.pre) return true;
-  return mat.pre.every(p => estaAprobada(p));
-}
-
-function cumpleCorrequisitos(id) {
-  // Por ahora solo visual, no bloquea
-  return true;
+  return mat.pre.every(p => estado[p]);
 }
 
 function cumpleEspeciales(id) {
   if (id === "tde") {
-    const credCore = calcularCreditos("core");
-    return credCore >= 45;
-  }
-  if (id === "planpf") {
-    // Aquí podrías simular si ya pasó semestre 6, pero por ahora solo advertencia visual
-    return true;
+    return calcularCreditos("core") >= 45;
   }
   return true;
 }
 
 function calcularCreditos(tipo) {
-  return Object.keys(materias).filter(id => 
-    materias[id].tipo === tipo && estado[id]
-  ).reduce((sum, id) => sum + materias[id].cred, 0);
+  return Object.keys(materias)
+    .filter(id => materias[id].tipo === tipo && estado[id])
+    .reduce((sum, id) => sum + materias[id].cred, 0);
 }
 
 function actualizarCreditos() {
@@ -360,9 +381,7 @@ function actualizarBloqueos() {
   document.querySelectorAll('.card').forEach(card => {
     const id = card.dataset.id;
     if (!id || !materias[id]) return;
-
     const bloqueada = !cumplePrerrequisitos(id) || !cumpleEspeciales(id);
-
     card.classList.toggle('locked', bloqueada && !estado[id]);
   });
 }
@@ -373,7 +392,7 @@ function actualizarTodo() {
 }
 
 function resetAll() {
-  if (confirm("¿Seguro que quieres resetear todo el progreso?")) {
+  if (confirm("¿Seguro que deseas resetear todo el progreso?")) {
     estado = {};
     Object.keys(materias).forEach(id => estado[id] = false);
     document.querySelectorAll('.card').forEach(c => c.classList.remove('completed'));
@@ -381,12 +400,10 @@ function resetAll() {
   }
 }
 
-// Eventos
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', () => toggleMateria(card));
 });
 
-// Inicializar
 actualizarTodo();
 </script>
 </body>
