@@ -463,11 +463,32 @@
             ]
         };
 
-        // Estado de progreso (en memoria)
+        // Estado de progreso
         let progress = {
             completed: [],
             editableSubjects: {}
         };
+
+        // Cargar progreso guardado al iniciar
+        async function loadProgress() {
+            try {
+                const savedProgress = await window.storage.get('malla-progress');
+                if (savedProgress && savedProgress.value) {
+                    progress = JSON.parse(savedProgress.value);
+                }
+            } catch (error) {
+                console.log('No hay progreso guardado previo');
+            }
+        }
+
+        // Guardar progreso
+        async function saveProgress() {
+            try {
+                await window.storage.set('malla-progress', JSON.stringify(progress));
+            } catch (error) {
+                console.error('Error al guardar progreso:', error);
+            }
+        }
 
         // Función para calcular créditos completados
         function calculateCredits() {
@@ -649,6 +670,7 @@
             } else {
                 progress.completed.push(code);
             }
+            saveProgress();
             render();
         }
 
@@ -657,6 +679,7 @@
                 progress.editableSubjects[code] = {};
             }
             progress.editableSubjects[code][field] = value;
+            saveProgress();
             render();
         }
 
@@ -763,12 +786,18 @@
         function resetProgress() {
             if (confirm('¿Estás seguro de que deseas reiniciar todo el progreso?')) {
                 progress = { completed: [], editableSubjects: {} };
+                saveProgress();
                 render();
             }
         }
 
-        // Inicializar
-        render();
+        // Inicializar - cargar progreso guardado y renderizar
+        async function init() {
+            await loadProgress();
+            render();
+        }
+        
+        init();
     </script>
 </body>
 </html>
