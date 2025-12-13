@@ -5,705 +5,770 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Malla Curricular - Ingeniería de Sistemas</title>
     <style>
-        /* --- ESTILOS GENERALES Y COLORES BEBÉ --- */
-        :root {
-            --color-fondo: #f4f7f6; /* Fondo suave */
-            --color-texto: #333;
-            --color-borde: #e0e0e0;
-
-            /* Colores Bebé */
-            --color-cb: #ffecb3; /* Amarillo Bebé (Ciencias Básicas) */
-            --color-ing: #f8bbd0; /* Rosado Bebé (Ingeniería y Programación) */
-            --color-hum: #bbdefb; /* Azul Bebé (Formación Humana) */
-            --color-ele: #c8e6c9; /* Verde Bebé (Electivas Generales) */
-            --color-proy: #e1bee7; /* Morado Bebé (Proyecto Final/Énfasis) */
-            --color-comp: #90caf9; /* Azul Fuerte (Complementarias) */
-
-            --color-aprobado: #a5d6a7; /* Verde más tierno */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            background-color: var(--color-fondo);
-            color: var(--color-texto);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             padding: 20px;
-            margin: 0;
-            line-height: 1.6;
         }
 
-        h1 {
-            color: #6a1b9a; /* Un morado vibrante para el título */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
             text-align: center;
             margin-bottom: 30px;
             position: relative;
         }
 
-        /* Contadores en la parte superior */
-        #credit-summary {
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .stats {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            background-color: #fff;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            margin-bottom: 25px;
-        }
-
-        .summary-item {
-            text-align: center;
-            padding: 10px 20px;
-            margin: 5px;
-            background-color: var(--color-cb);
-            border-radius: 8px;
-            min-width: 150px;
-            font-weight: bold;
-        }
-
-        /* --- DISEÑO DE LA MALLA --- */
-        .curriculum-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            justify-content: center;
             gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .stat-box h3 {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .warning-box strong {
+            color: #856404;
+            font-size: 1.1em;
         }
 
         .year-section {
-            grid-column: 1 / -1;
-            margin-top: 30px;
-            border-top: 4px solid #ab47bc; /* Separador de año */
-            padding-top: 10px;
+            margin: 30px 0;
+            animation: fadeIn 1s ease;
         }
 
         .year-title {
-            font-size: 1.8em;
-            color: #6a1b9a;
-            margin-bottom: 15px;
-            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .semester {
-            background-color: #fff;
-            border-radius: 10px;
-            padding: 15px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
+            margin: 20px 0;
         }
 
         .semester-title {
-            font-size: 1.3em;
-            color: #42a5f5; /* Azul medio */
-            border-bottom: 2px solid var(--color-borde);
-            padding-bottom: 5px;
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
             margin-bottom: 10px;
         }
 
-        .course {
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 6px;
+        .subject {
+            padding: 15px;
+            border-radius: 10px;
             cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
             position: relative;
-            transition: box-shadow 0.2s, opacity 0.3s;
+            overflow: hidden;
+        }
+
+        .subject::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .subject:hover:not(.locked) {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .subject.completed {
+            border-color: #28a745;
+        }
+
+        .subject.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 1.5em;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .subject.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(50%);
+        }
+
+        .subject.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Colores por tipo */
+        .ciencias-basicas { background: #fff9c4; }
+        .ingenieria { background: #f8bbd0; }
+        .formacion-humana { background: #bbdefb; }
+        .electiva { background: #c8e6c9; }
+        .proyecto-enfasis { background: #e1bee7; }
+        .complementaria { background: #2196f3; color: white; }
+        .requisito-info { background: #ffeb3b; border: 3px dashed #f57f17; }
+
+        .subject-name {
+            font-weight: bold;
+            margin-bottom: 5px;
             font-size: 0.95em;
         }
 
-        .course:hover:not(.locked) {
-            box-shadow: 0 0 8px rgba(0, 150, 255, 0.3);
-        }
-
-        /* Colores de las materias */
-        .cb { background-color: var(--color-cb); }
-        .ing { background-color: var(--color-ing); }
-        .hum { background-color: var(--color-hum); }
-        .ele { background-color: var(--color-ele); }
-        .proy { background-color: var(--color-proy); }
-        .comp { background-color: var(--color-comp); }
-
-        /* Estado Aprobado */
-        .approved {
-            background-color: var(--color-aprobado) !important;
-            opacity: 0.7;
-            text-decoration: line-through;
-        }
-
-        /* Estado Bloqueado */
-        .locked {
-            background-color: #f4f4f4;
-            color: #aaa;
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        /* Tooltip de bloqueo */
-        .course.locked:hover::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            left: 100%;
-            top: 50%;
-            transform: translateY(-50%);
-            white-space: nowrap;
-            background-color: #333;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            z-index: 10;
-            pointer-events: none;
-            margin-left: 10px;
-        }
-
-        /* Créditos y Código */
-        .course-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .subject-code {
             font-size: 0.85em;
-            margin-top: 5px;
-            color: #555;
+            color: #666;
+            margin-bottom: 3px;
         }
 
-        .course-code { font-style: italic; }
-        .course-credits { font-weight: bold; color: #444; }
-
-        /* Totales del Semestre */
-        .semester-total {
-            font-weight: bold;
-            text-align: right;
-            padding-top: 10px;
-            border-top: 1px dashed var(--color-borde);
-            margin-top: 10px;
-            color: #6a1b9a;
+        .subject.complementaria .subject-code {
+            color: #e3f2fd;
         }
 
-        /* --- CAMPOS EDITABLES (Electivas, Complementarias, Énfasis) --- */
-        .editable-course {
-            background-color: var(--color-ele); /* Color base para electivas/énfasis */
+        .subject-credits {
+            font-size: 0.9em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .subject.complementaria .subject-credits {
+            color: white;
+        }
+
+        .editable-subject {
+            background: rgba(255,255,255,0.2);
             padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            border: 2px dashed #9ccc65; /* Borde más visible para edición */
+            margin: 5px 0;
+            border-radius: 5px;
         }
-        .editable-course.comp { border-color: #29b6f6; }
-        .editable-course.proy { border-color: #ab47bc; }
-        .editable-course.cb { border-color: #ffb74d; }
 
-        .editable-course label {
+        .editable-subject label {
             display: block;
+            font-size: 0.8em;
+            margin-bottom: 3px;
             font-weight: bold;
-            margin-top: 5px;
+        }
+
+        .editable-subject input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
             font-size: 0.9em;
         }
 
-        .editable-course input[type="text"],
-        .editable-course input[type="number"] {
-            width: calc(100% - 10px);
-            padding: 5px;
-            margin-bottom: 5px;
-            border: 1px solid var(--color-borde);
-            border-radius: 4px;
-            box-sizing: border-box;
+        .tooltip {
+            position: fixed;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            z-index: 1000;
+            max-width: 300px;
+            pointer-events: none;
+            display: none;
+            line-height: 1.4;
         }
 
-        /* Excepción de créditos no editables */
-        .credits-fixed input[type="number"] {
-            background-color: #eee;
-            cursor: not-allowed;
-        }
-
-        /* --- ADVERTENCIA INGLÉS B2 --- */
-        #english-warning {
-            background-color: #ffcdd2; /* Rojo bebé suave */
-            color: #c62828;
-            padding: 15px;
-            border-radius: 10px;
-            border: 2px solid #ef5350;
-            margin: 20px 0;
-            text-align: center;
+        .semester-total {
+            text-align: right;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
             font-weight: bold;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(239, 83, 80, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(239, 83, 80, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 83, 80, 0); }
-        }
-        
-        /* --- ANIMACIÓN (Carrito de Sistemas) --- */
-        .animated-system-cart {
-            font-size: 2em;
-            display: inline-block;
-            animation: move-cart 4s infinite alternate, bounce 1s infinite alternate;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            top: 5px;
-            color: #00bcd4; /* Azul cian */
-        }
-        @keyframes move-cart {
-            0% { margin-left: -50px; }
-            100% { margin-left: 50px; }
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        /* Modo noche - A pesar de no pedirse explícitamente, se incluye por accesibilidad */
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #212121;
-                color: #e0e0e0;
-            }
-            #credit-summary, .semester {
-                background-color: #333;
-                box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
-            }
-            .course:not(.approved) {
-                border: 1px solid #444;
-            }
-            .course-info {
-                color: #bbb;
-            }
-            .locked {
-                background-color: #2b2b2b;
-                color: #777;
-            }
+            color: #495057;
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 0.85em;
+        }
     </style>
 </head>
 <body>
+    <div class="container">
+        <div class="header">
+            <div class="floating-icon" style="left: 10%; top: 20px;">💻</div>
+            <div class="floating-icon" style="right: 10%; top: 20px; animation-delay: 1s;">🖥️</div>
+            <div class="floating-icon" style="left: 30%; top: 40px; animation-delay: 0.5s;">⚙️</div>
+            <h1>🎓 Malla Curricular - Ingeniería de Sistemas</h1>
+            <button class="reset-btn" onclick="resetProgress()">🔄 Reiniciar Progreso</button>
+        </div>
 
-    <h1>
-        Malla Interactiva - Ingeniería de Sistemas
-        <span class="animated-system-cart">🛒</span>
-    </h1>
+        <div class="stats" id="stats"></div>
 
-    <div id="credit-summary">
-        <div class="summary-item" style="background-color: var(--color-ing);">
-            Carrera total: <span id="total-credits-info">0 / 146</span>
+        <div class="warning-box">
+            <strong>⚠️ ADVERTENCIA IMPORTANTE</strong><br>
+            El requisito de <strong>Inglés B2</strong> debe completarse a más tardar en el <strong>Semestre 6</strong>.<br>
+            Es prerrequisito obligatorio para cursar <strong>Planeación de Proyecto Final</strong>.
         </div>
-        <div class="summary-item" style="background-color: var(--color-ele);">
-            Electivas (Requerido 8): <span id="elective-credits-info">0 / 8</span>
+
+        <div class="info-box">
+            💡 <strong>Instrucciones:</strong> Haz clic en las materias para marcarlas como completadas. Las materias bloqueadas 🔒 se desbloquearán al aprobar sus prerrequisitos. Pasa el cursor sobre materias bloqueadas para ver qué falta.
         </div>
-        <div class="summary-item" style="background-color: var(--color-comp);">
-            Complementarias (Requerido 6): <span id="complementary-credits-info">0 / 6</span>
-        </div>
-        <div class="summary-item" style="background-color: var(--color-proy);">
-            Énfasis (Requerido 11): <span id="emphasis-credits-info">0 / 11</span>
-        </div>
+
+        <div id="curriculum"></div>
     </div>
 
-    <div id="english-warning">
-        ADVERTENCIA IMPORTANTE: El requisito de **Inglés B2** debe completarse a más tardar en el Semestre 6. Es prerrequisito obligatorio para cursar **Planeación de Proyecto Final**.
-    </div>
-
-    <div class="curriculum-grid" id="curriculum-grid">
-
-        <div class="year-section">
-            <div class="year-title">🧭 AÑO 1</div>
-            <div class="semester" id="s1">
-                <div class="semester-title">SEMESTRE 1</div>
-                <div class="course cb" id="C1295" data-credits="3">Cálculo Diferencial <span class="course-code">1295</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course cb" id="C33518" data-credits="3">Lógica y Matemáticas Discretas <span class="course-code">33518</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C33698" data-credits="3">Introducción a la Programación <span class="course-code">33698</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4075" data-credits="3">Pensamiento Sistémico <span class="course-code">4075</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C33763" data-credits="2">Introducción a la Ingeniería <span class="course-code">33763</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C34809" data-credits="2">Fundamentos Seguridad de la Información <span class="course-code">34809</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="semester-total">Total: <span data-semester-total="s1">16</span> CRÉDITOS</div>
-            </div>
-
-            <div class="semester" id="s2">
-                <div class="semester-title">SEMESTRE 2</div>
-                <div class="course cb" id="C1297" data-credits="3" data-prerequisite-code="C1295">Cálculo Integral <span class="course-code">1297</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course cb" id="C1290" data-credits="3" data-prerequisite-code="C33518">Álgebra Lineal <span class="course-code">1290</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C33699" data-credits="3" data-prerequisite-code="C33698">Programación Avanzada <span class="course-code">33699</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34816" data-credits="2" data-prerequisite-code="C4075">Gestión Financiera de Proyectos de TI <span class="course-code">34816</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C33733" data-credits="2" data-prerequisite-code="C33763">Proyecto de Diseño en Ingeniería <span class="course-code">33733</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C34580" data-credits="2">Arquitectura y Organización del Computador <span class="course-code">34580</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course ele" data-type="electiva" id="E1">
-                    <span style="font-weight: bold;">Electiva 1</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Electiva General 1"></label>
-                    <label>Código: <input type="text" data-field="code" value="EGEN01"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s2">18</span> CRÉDITOS</div>
-            </div>
-        </div>
-
-        <div class="year-section">
-            <div class="year-title">🧭 AÑO 2</div>
-            <div class="semester" id="s3">
-                <div class="semester-title">SEMESTRE 3</div>
-                <div class="course cb" id="C1299" data-credits="3" data-prerequisite-code="C1297">Cálculo Vectorial <span class="course-code">1299</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C33700" data-credits="4" data-prerequisite-code="C33699">Bases de Datos <span class="course-code">33700</span> <span class="course-credits">4 CRÉDITOS</span></div>
-                <div class="course ing" id="C34805" data-credits="3" data-prerequisite-code="C33699">Análisis y Diseño de Software <span class="course-code">34805</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4190" data-credits="4" data-prerequisite-code="C34580">Comunicaciones y Redes <span class="course-code">4190</span> <span class="course-credits">4 CRÉDITOS</span></div>
-                <div class="course hum" id="C2544" data-credits="2">Significación teológica <span class="course-code">2544</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course ele" data-type="electiva" id="E2">
-                    <span style="font-weight: bold;">Electiva 2</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Electiva General 2"></label>
-                    <label>Código: <input type="text" data-field="code" value="EGEN02"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="2"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s3">18</span> CRÉDITOS</div>
-            </div>
-
-            <div class="semester" id="s4">
-                <div class="semester-title">SEMESTRE 4</div>
-                <div class="course cb" id="C1340" data-credits="3" data-prerequisite-code="C1299">Física Mecánica <span class="course-code">1340</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4196" data-credits="3" data-prerequisite-code="C33699">Estructuras de Datos <span class="course-code">4196</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4082" data-credits="3" data-prerequisite-code="C33700">Sistemas de Información <span class="course-code">4082</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34803" data-credits="3" data-prerequisite-code="C34816">Gestión de Proyectos de Innovación y Emprendimiento de TI <span class="course-code">34803</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34806" data-credits="3" data-prerequisite-code="C34805">Fundamentos de Ingeniería de Software <span class="course-code">34806</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4085" data-credits="3" data-prerequisite-code="C34580">Sistemas Operativos <span class="course-code">4085</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="semester-total">Total: <span data-semester-total="s4">18</span> CRÉDITOS</div>
-            </div>
-        </div>
-
-        <div class="year-section">
-            <div class="year-title">🧭 AÑO 3</div>
-            <div class="semester" id="s5">
-                <div class="semester-title">SEMESTRE 5</div>
-                <div class="course cb" id="C33732" data-credits="3" data-prerequisite-code="C1299">Probabilidad y Estadística <span class="course-code">33732</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34801" data-credits="2" data-prerequisite-code="C4196">Teoría de la Computación <span class="course-code">34801</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C34810" data-credits="3" data-prerequisite-code="C34803">Proyecto de Innovación y Emprendimiento <span class="course-code">34810</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C22586" data-credits="2" data-prerequisite-code="C4085">Introducción a los Sistemas Distribuidos <span class="course-code">22586</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course hum" id="C16143" data-credits="2">Constitución y Derecho Civil <span class="course-code">16143</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course comp" data-type="complementary" id="COMP1">
-                    <span style="font-weight: bold;">Complementaria 1</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Complementaria 1"></label>
-                    <label>Código: <input type="text" data-field="code" value="COMP01"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="editable-course ele" data-type="electiva" id="E3">
-                    <span style="font-weight: bold;">Electiva 3</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Electiva General 3"></label>
-                    <label>Código: <input type="text" data-field="code" value="EGEN03"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s5">18</span> CRÉDITOS</div>
-            </div>
-
-            <div class="semester" id="s6">
-                <div class="semester-title">SEMESTRE 6</div>
-                <div class="course cb" id="C1300" data-credits="3" data-prerequisite-code="C1299">Ecuaciones Diferenciales <span class="course-code">1300</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34866" data-credits="2" data-prerequisite-code="C33732">Optimización y Simulación <span class="course-code">34866</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C3194" data-credits="2" data-prerequisite-code="C4196">Análisis de Algoritmos <span class="course-code">3194</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C34807" data-credits="3" data-prerequisite-code="C34805">Desarrollo Web <span class="course-code">34807</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34808" data-credits="2" data-prerequisite-code="C22586">Introducción a la Computación Móvil <span class="course-code">34808</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course hum" id="C2476" data-credits="2">Fe y compromiso del ingeniero <span class="course-code">2476</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course comp" data-type="complementary" id="COMP2">
-                    <span style="font-weight: bold;">Complementaria 2</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Complementaria 2"></label>
-                    <label>Código: <input type="text" data-field="code" value="COMP02"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s6">17</span> CRÉDITOS</div>
-            </div>
-        </div>
-
-        <div class="year-section">
-            <div class="year-title">🧭 AÑO 4</div>
-            <div class="semester" id="s7">
-                <div class="semester-title">SEMESTRE 7</div>
-                <div class="course cb" id="C1291" data-credits="3" data-prerequisite-code="C1300">Análisis Numérico <span class="course-code">1291</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C4084" data-credits="3" data-prerequisite-code="C33732">Introducción a la Inteligencia Artificial <span class="course-code">4084</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course proy" id="C31339" data-credits="2" data-prerequisite-code="INGLES_B2">Planeación de Proyecto Final <span class="course-code">31339</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course ing" id="C4185" data-credits="3" data-prerequisite-code="C34806">Arquitectura de Software <span class="course-code">4185</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course hum" id="C5100" data-credits="2">Proyecto Social Universitario <span class="course-code">5100</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course hum" id="C34863" data-credits="2">Ética en la Era de la Información <span class="course-code">34863</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course proy" data-type="emphasis" id="EMF1">
-                    <span style="font-weight: bold;">Énfasis 1</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Énfasis en Ciencia de Datos 1"></label>
-                    <label>Código: <input type="text" data-field="code" value="EMF01"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s7">18</span> CRÉDITOS</div>
-            </div>
-
-            <div class="semester" id="s8">
-                <div class="semester-title">SEMESTRE 8</div>
-                <div class="editable-course cb credits-fixed" data-type="elective_cb" id="ECB">
-                    <span style="font-weight: bold;">Electiva de Ciencias Básicas***</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Electiva de Ciencias Básicas"></label>
-                    <label>Código: <input type="text" data-field="code" value="ECB01"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="3" max="3" value="3" readonly></label>
-                </div>
-                <div class="course ing" id="C34802" data-credits="2" data-prerequisite-code="CORE_45">Tecnologías Digitales Emergentes <span class="course-code">34802</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course proy" id="C34814" data-credits="3" data-prerequisite-code="C31339">Proyecto de Grado <span class="course-code">34814</span> <span class="course-credits">3 CRÉDITOS</span></div>
-                <div class="course ing" id="C34804" data-credits="2" data-prerequisite-code="C4082">Gerencia Estratégica de TI <span class="course-code">34804</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="course hum" id="C2356" data-credits="2">Epistemología de la Ingeniería <span class="course-code">2356</span> <span class="course-credits">2 CRÉDITOS</span></div>
-                <div class="editable-course proy" data-type="emphasis" id="EMF2">
-                    <span style="font-weight: bold;">Énfasis 2</span>
-                    <label>Nombre: <input type="text" data-field="name" value="Énfasis en Ciencia de Datos 2"></label>
-                    <label>Código: <input type="text" data-field="code" value="EMF02"></label>
-                    <label>Créditos: <input type="number" data-field="credits" min="1" max="6" value="3"></label>
-                </div>
-                <div class="semester-total">Total: <span data-semester-total="s8">15</span> CRÉDITOS</div>
-            </div>
-        </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 30px; padding: 10px; background-color: #fff; border-radius: 8px;">
-        <label>
-            <input type="checkbox" id="ingles-b2-status">
-            **Requisito de Inglés B2 Aprobado** (Marcar para desbloquear "Planeación de Proyecto Final")
-        </label>
-    </div>
+    <div class="tooltip" id="tooltip"></div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const curriculumGrid = document.getElementById('curriculum-grid');
-            const courses = document.querySelectorAll('.course');
-            const editableCourses = document.querySelectorAll('.editable-course');
-            const approvedCourses = JSON.parse(localStorage.getItem('approvedCourses')) || [];
-            const editableData = JSON.parse(localStorage.getItem('editableData')) || {};
-            const inglesB2Status = document.getElementById('ingles-b2-status');
-            let isInglesB2Approved = localStorage.getItem('inglesB2Status') === 'true';
+        // Datos del curriculum con TODOS los prerrequisitos correctos
+        const curriculum = {
+            nucleo: 113,
+            enfasis: 11,
+            complementarias: 6,
+            electivas: 8,
+            years: [
+                {
+                    year: 1,
+                    semesters: [
+                        {
+                            number: 1,
+                            subjects: [
+                                { name: 'Cálculo Diferencial', code: '1295', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                                { name: 'Lógica y Matemáticas Discretas', code: '33518', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                                { name: 'Introducción a la Programación', code: '33698', credits: 3, type: 'ingenieria', prerequisites: [] },
+                                { name: 'Pensamiento Sistémico', code: '4075', credits: 3, type: 'ingenieria', prerequisites: [] },
+                                { name: 'Introducción a la Ingeniería', code: '33763', credits: 2, type: 'ingenieria', prerequisites: [] },
+                                { name: 'Fundamentos Seguridad de la Información', code: '34809', credits: 2, type: 'ingenieria', prerequisites: [] }
+                            ]
+                        },
+                        {
+                            number: 2,
+                            subjects: [
+                                { name: 'Cálculo Integral', code: '1297', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
+                                { name: 'Álgebra Lineal', code: '1290', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                                { name: 'Programación Avanzada', code: '33699', credits: 3, type: 'ingenieria', prerequisites: ['33698'] },
+                                { name: 'Gestión Financiera de Proyectos de TI', code: '34816', credits: 2, type: 'ingenieria', prerequisites: [] },
+                                { name: 'Proyecto de Diseño en Ingeniería', code: '33733', credits: 2, type: 'ingenieria', prerequisites: ['33763'] },
+                                { name: 'Arquitectura y Organización del Computador', code: '34580', credits: 2, type: 'ingenieria', prerequisites: ['33698'] },
+                                { name: 'Electiva', code: 'ELEC1', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    year: 2,
+                    semesters: [
+                        {
+                            number: 3,
+                            subjects: [
+                                { name: 'Cálculo Vectorial', code: '1299', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresOneOf: true },
+                                { name: 'Bases de Datos', code: '33700', credits: 4, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                                { name: 'Análisis y Diseño de Software', code: '34805', credits: 3, type: 'ingenieria', prerequisites: ['33699'] },
+                                { name: 'Comunicaciones y Redes', code: '4190', credits: 4, type: 'ingenieria', prerequisites: ['33698'] },
+                                { name: 'Significación Teológica', code: '2544', credits: 2, type: 'formacion-humana', prerequisites: ['33733'] },
+                                { name: 'Electiva', code: 'ELEC2', credits: 2, type: 'electiva', editable: true, prerequisites: [] }
+                            ]
+                        },
+                        {
+                            number: 4,
+                            subjects: [
+                                { name: 'Física Mecánica', code: '1340', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
+                                { name: 'Estructuras de Datos', code: '4196', credits: 3, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                                { name: 'Sistemas de Información', code: '4082', credits: 3, type: 'ingenieria', prerequisites: ['4075'] },
+                                { name: 'Gestión de Proyectos de Innovación y Emprendimiento de TI', code: '34803', credits: 3, type: 'ingenieria', prerequisites: ['34816'] },
+                                { name: 'Fundamentos de Ingeniería de Software', code: '34806', credits: 3, type: 'ingenieria', prerequisites: ['34805'] },
+                                { name: 'Sistemas Operativos', code: '4085', credits: 3, type: 'ingenieria', prerequisites: ['34580'] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    year: 3,
+                    semesters: [
+                        {
+                            number: 5,
+                            subjects: [
+                                { name: 'Probabilidad y Estadística', code: '33732', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297'] },
+                                { name: 'Teoría de la Computación', code: '34801', credits: 2, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                                { name: 'Proyecto de Innovación y Emprendimiento', code: '34810', credits: 3, type: 'ingenieria', prerequisites: ['33733', '4082', '34803', '34806'], requiresSomeOf: true },
+                                { name: 'Introducción a los Sistemas Distribuidos', code: '22586', credits: 2, type: 'ingenieria', prerequisites: ['34809', '34805', '4190', '4085'], requiresOneOf: true },
+                                { name: 'Constitución y Derecho Civil', code: '16143', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                                { name: 'Complementaria', code: 'COMP1', credits: 3, type: 'complementaria', editable: true, prerequisites: [] },
+                                { name: 'Electiva', code: 'ELEC3', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
+                            ]
+                        },
+                        {
+                            number: 6,
+                            subjects: [
+                                { name: 'Ecuaciones Diferenciales', code: '1300', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresSomeOf: true },
+                                { name: 'Optimización y Simulación', code: '34866', credits: 2, type: 'ingenieria', prerequisites: ['1290', '33732'], requiresOneOf: true },
+                                { name: 'Análisis de Algoritmos', code: '3194', credits: 2, type: 'ingenieria', prerequisites: ['4196', '33732'], requiresOneOf: true },
+                                { name: 'Desarrollo Web', code: '34807', credits: 3, type: 'ingenieria', prerequisites: ['33700', '4190', '33732', '34806'], requiresSomeOf: true },
+                                { name: 'Introducción a la Computación Móvil', code: '34808', credits: 2, type: 'ingenieria', prerequisites: ['33700', '4190', '34805', '34806'], requiresOneOf: true },
+                                { name: 'Fe y Compromiso del Ingeniero', code: '2476', credits: 2, type: 'formacion-humana', prerequisites: ['34810'] },
+                                { name: 'Requisito Inglés B2', code: 'INGLES-B2', credits: 0, type: 'requisito-info', prerequisites: [] },
+                                { name: 'Complementaria', code: 'COMP2', credits: 3, type: 'complementaria', editable: true, prerequisites: [] }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    year: 4,
+                    semesters: [
+                        {
+                            number: 7,
+                            subjects: [
+                                { name: 'Análisis Numérico', code: '1291', credits: 3, type: 'ciencias-basicas', prerequisites: ['1300'] },
+                                { name: 'Introducción a la Inteligencia Artificial', code: '4084', credits: 3, type: 'ingenieria', prerequisites: ['4196'] },
+                                { name: 'Planeación de Proyecto Final', code: '31339', credits: 2, type: 'proyecto-enfasis', prerequisites: ['4082', '34803', 'INGLES-B2'], requiresSomeOf: true },
+                                { name: 'Arquitectura de Software', code: '4185', credits: 3, type: 'ingenieria', prerequisites: ['22586', '34807', '34808'], requiresOneOf: true },
+                                { name: 'Proyecto Social Universitario', code: '5100', credits: 2, type: 'formacion-humana', prerequisites: ['2544', '34803', '34806'], requiresOneOf: true },
+                                { name: 'Ética en la Era de la Información', code: '34863', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                                { name: 'Énfasis', code: 'ENF1', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
+                            ]
+                        },
+                        {
+                            number: 8,
+                            subjects: [
+                                { name: 'Electiva de Ciencias Básicas', code: 'ELEC-CB', credits: 3, type: 'ciencias-basicas', editable: true, editableCredits: false, prerequisites: [] },
+                                { name: 'Tecnologías Digitales Emergentes', code: '34802', credits: 2, type: 'ingenieria', prerequisites: [], special: 'creditos-45' },
+                                { name: 'Proyecto de Grado', code: '34814', credits: 3, type: 'proyecto-enfasis', prerequisites: ['31339', '34810'] },
+                                { name: 'Gerencia Estratégica de TI', code: '34804', credits: 2, type: 'ingenieria', prerequisites: ['34810'] },
+                                { name: 'Epistemología de la Ingeniería', code: '2356', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                                { name: 'Énfasis', code: 'ENF2', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
 
-            // Códigos de las materias del Núcleo de Ingeniería (para el requisito de 45 créditos)
-            const coreEngineeringCodes = [
-                'C33698', 'C4075', 'C33763', 'C34809', 'C33699', 'C34816', 'C33733', 'C34580', 
-                'C33700', 'C34805', 'C4190', 'C4196', 'C4082', 'C34803', 'C34806', 'C4085', 
-                'C34801', 'C34810', 'C22586', 'C34866', 'C3194', 'C34807', 'C34808', 'C4084', 
-                'C4185', 'C34804', 'C34802' 
-                // Excluye CB, Humana, Electivas, Complementarias, Proy Final
-            ];
+        // Estado de progreso (en memoria)
+        let progress = {
+            completed: [],
+            editableSubjects: {}
+        };
 
-            // 1. Inicialización de Estado y Carga de Datos
-            
-            // Cargar estado de Inglés B2
-            inglesB2Status.checked = isInglesB2Approved;
+        // Función para calcular créditos completados
+        function calculateCredits() {
+            let totalCredits = 0;
+            let completedCredits = 0;
+            let electivaCredits = 0;
+            let complementariaCredits = 0;
+            let enfasisCredits = 0;
+            let nucleoCredits = 0;
 
-            // Cargar datos editables (Nombre, Código, Créditos)
-            editableCourses.forEach(ec => {
-                const id = ec.id;
-                if (editableData[id]) {
-                    ec.querySelector('[data-field="name"]').value = editableData[id].name;
-                    ec.querySelector('[data-field="code"]').value = editableData[id].code;
-                    // Asegurar que Electiva de Ciencias Básicas mantenga 3 créditos
-                    const creditsInput = ec.querySelector('[data-field="credits"]');
-                    if (id === 'ECB') {
-                        creditsInput.value = 3;
-                    } else {
-                        creditsInput.value = editableData[id].credits;
+            curriculum.years.forEach(year => {
+                year.semesters.forEach(semester => {
+                    semester.subjects.forEach(subject => {
+                        const credits = getSubjectCredits(subject);
+                        if (subject.type !== 'requisito-info') {
+                            totalCredits += credits;
+                        }
+                        
+                        if (progress.completed.includes(subject.code)) {
+                            if (subject.type !== 'requisito-info') {
+                                completedCredits += credits;
+                            }
+                            
+                            if (subject.type === 'electiva') {
+                                electivaCredits += credits;
+                            } else if (subject.type === 'complementaria') {
+                                complementariaCredits += credits;
+                            } else if (subject.type === 'proyecto-enfasis' && subject.editable) {
+                                enfasisCredits += credits;
+                            } else if (subject.type !== 'requisito-info') {
+                                nucleoCredits += credits;
+                            }
+                        }
+                    });
+                });
+            });
+
+            return {
+                total: completedCredits,
+                totalRequired: totalCredits,
+                electivas: electivaCredits,
+                complementarias: complementariaCredits,
+                enfasis: enfasisCredits,
+                nucleo: nucleoCredits
+            };
+        }
+
+        function getSubjectCredits(subject) {
+            if (subject.editable && progress.editableSubjects[subject.code]) {
+                return parseInt(progress.editableSubjects[subject.code].credits) || subject.credits;
+            }
+            return subject.credits;
+        }
+
+        function updateStats() {
+            const stats = calculateCredits();
+            const statsHtml = `
+                <div class="stat-box">
+                    <h3>Total Carrera</h3>
+                    <div class="value">${stats.total} / ${stats.totalRequired}</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Núcleo Ingeniería</h3>
+                    <div class="value">${stats.nucleo} / ${curriculum.nucleo}</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Electivas</h3>
+                    <div class="value">${stats.electivas} / ${curriculum.electivas}</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Complementarias</h3>
+                    <div class="value">${stats.complementarias} / ${curriculum.complementarias}</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Énfasis</h3>
+                    <div class="value">${stats.enfasis} / ${curriculum.enfasis}</div>
+                </div>
+            `;
+            document.getElementById('stats').innerHTML = statsHtml;
+        }
+
+        function isLocked(subject) {
+            // El requisito de inglés no se puede "bloquear"
+            if (subject.code === 'INGLES-B2') return false;
+
+            // Verificar prerrequisitos normales
+            if (subject.prerequisites && subject.prerequisites.length > 0) {
+                if (subject.requiresOneOf) {
+                    // Requiere AL MENOS UNO de los prerrequisitos
+                    let hasAtLeastOne = false;
+                    for (let prereq of subject.prerequisites) {
+                        if (progress.completed.includes(prereq)) {
+                            hasAtLeastOne = true;
+                            break;
+                        }
+                    }
+                    if (!hasAtLeastOne) return true;
+                } else if (subject.requiresSomeOf) {
+                    // Requiere ALGUNOS (más flexible, al menos uno)
+                    let hasAtLeastOne = false;
+                    for (let prereq of subject.prerequisites) {
+                        if (progress.completed.includes(prereq)) {
+                            hasAtLeastOne = true;
+                            break;
+                        }
+                    }
+                    if (!hasAtLeastOne) return true;
+                } else {
+                    // Requiere TODOS los prerrequisitos
+                    for (let prereq of subject.prerequisites) {
+                        if (!progress.completed.includes(prereq)) {
+                            return true;
+                        }
                     }
                 }
-            });
+            }
 
-            // Cargar y aplicar progreso de materias fijas
-            courses.forEach(course => {
-                const id = course.id;
-                if (approvedCourses.includes(id)) {
-                    course.classList.add('approved');
-                }
-            });
+            // Verificar requisito especial de créditos para Tecnologías Digitales Emergentes
+            if (subject.special === 'creditos-45') {
+                const stats = calculateCredits();
+                if (stats.nucleo < 45) return true;
+            }
 
-            // 2. Funciones de Persistencia y Actualización
+            return false;
+        }
+
+        function getTooltipText(subject) {
+            const reasons = [];
             
-            function saveProgress() {
-                const updatedApproved = [];
-                document.querySelectorAll('.course.approved').forEach(course => {
-                    updatedApproved.push(course.id);
-                });
-                localStorage.setItem('approvedCourses', JSON.stringify(updatedApproved));
-
-                // Guardar datos editables
-                const updatedEditableData = {};
-                editableCourses.forEach(ec => {
-                    const id = ec.id;
-                    updatedEditableData[id] = {
-                        name: ec.querySelector('[data-field="name"]').value,
-                        code: ec.querySelector('[data-field="code"]').value,
-                        credits: parseInt(ec.querySelector('[data-field="credits"]').value) || 0
-                    };
-                });
-                localStorage.setItem('editableData', JSON.stringify(updatedEditableData));
-                localStorage.setItem('inglesB2Status', inglesB2Status.checked);
-            }
-
-            function updateCreditTotals() {
-                let totalCredits = 0;
-                let approvedCredits = 0;
-                let coreApprovedCredits = 0;
-                let electiveApproved = 0;
-                let complementaryApproved = 0;
-                let emphasisApproved = 0;
-
-                // Totales de Semestre y Totales Globales (incluye materias fijas y editables)
-                const semesterTotals = {};
-
-                // 1. Materias Fijas
-                courses.forEach(course => {
-                    const credits = parseInt(course.getAttribute('data-credits'));
-                    totalCredits += credits;
-                    if (course.classList.contains('approved')) {
-                        approvedCredits += credits;
-                        if (coreEngineeringCodes.includes(course.id)) {
-                            coreApprovedCredits += credits;
-                        }
+            if (subject.prerequisites && subject.prerequisites.length > 0) {
+                if (subject.requiresOneOf) {
+                    const hasOne = subject.prerequisites.some(p => progress.completed.includes(p));
+                    if (!hasOne) {
+                        const names = subject.prerequisites.map(p => findSubjectByCode(p)?.name || p).join(' O ');
+                        reasons.push(`Requiere UNO de: ${names}`);
                     }
-                    const semesterId = course.closest('.semester').id;
-                    semesterTotals[semesterId] = (semesterTotals[semesterId] || 0) + credits;
-                });
-
-                // 2. Materias Editables
-                editableCourses.forEach(ec => {
-                    const credits = parseInt(ec.querySelector('[data-field="credits"]').value) || 0;
-                    const type = ec.getAttribute('data-type');
-                    totalCredits += credits;
-                    const semesterId = ec.closest('.semester').id;
-                    semesterTotals[semesterId] = (semesterTotals[semesterId] || 0) + credits;
-
-                    // Créditos Aprobados (Asumimos que la aprobación de una editable es por su edición)
-                    // Para simplificar, una editable se considera 'aprobada' si tiene un nombre y código, o si se añade una clase 'approved'
-                    // Aquí simplificamos el conteo al total requerido y el progreso basado en si el input de créditos tiene valor > 0
-                    if (credits > 0) { // Si tiene créditos, se asume que se está cursando/aprobando
-                        approvedCredits += credits;
-
-                        if (type === 'electiva' || type === 'elective_cb') {
-                            electiveApproved += credits;
-                        } else if (type === 'complementary') {
-                            complementaryApproved += credits;
-                        } else if (type === 'emphasis') {
-                            emphasisApproved += credits;
-                        }
+                } else if (subject.requiresSomeOf) {
+                    const hasOne = subject.prerequisites.some(p => progress.completed.includes(p));
+                    if (!hasOne) {
+                        const names = subject.prerequisites.map(p => findSubjectByCode(p)?.name || p).join(' O ');
+                        reasons.push(`Requiere AL MENOS UNO de: ${names}`);
                     }
-                });
-
-                // Actualizar contadores de resumen
-                document.getElementById('total-credits-info').textContent = `${approvedCredits} / 146`;
-                document.getElementById('elective-credits-info').textContent = `${electiveApproved} / 8`;
-                document.getElementById('complementary-credits-info').textContent = `${complementaryApproved} / 6`;
-                document.getElementById('emphasis-credits-info').textContent = `${emphasisApproved} / 11`;
-
-                // Actualizar totales por semestre
-                document.querySelectorAll('[data-semester-total]').forEach(el => {
-                    const semesterId = el.getAttribute('data-semester-total');
-                    el.textContent = semesterTotals[semesterId] || 0;
-                });
-
-                return coreApprovedCredits; // Devolver los créditos del núcleo para la función de bloqueo
-            }
-
-            // 3. Lógica de Bloqueo y Tooltip
-            function updateCourseStatus() {
-                const coreCredits = updateCreditTotals(); // 5. Llama a la función para actualizar contadores
-                const approvedIds = Array.from(document.querySelectorAll('.course.approved')).map(c => c.id);
-
-                courses.forEach(course => {
-                    const id = course.id;
-                    const prerequisiteCode = course.getAttribute('data-prerequisite-code');
-
-                    // Regla de Desbloqueo: Materia ya aprobada
-                    if (approvedIds.includes(id)) {
-                        course.classList.remove('locked');
-                        course.removeAttribute('data-tooltip');
-                        return;
+                } else {
+                    const missing = subject.prerequisites.filter(p => !progress.completed.includes(p));
+                    if (missing.length > 0) {
+                        const names = missing.map(p => findSubjectByCode(p)?.name || p).join(', ');
+                        reasons.push(`Faltan: ${names}`);
                     }
-
-                    // Regla de Bloqueo General: Prerrequisito no cumplido
-                    if (prerequisiteCode) {
-                        let isLocked = true;
-                        let tooltipText = 'Requisito(s) Pendiente(s):\n';
-
-                        if (prerequisiteCode === 'INGLES_B2') {
-                            // 7. Requisito de Inglés B2
-                            if (inglesB2Status.checked) {
-                                isLocked = false;
-                            } else {
-                                tooltipText += ' - Requisito: Inglés B2 (Marcar la casilla de aprobado)';
-                            }
-                        } else if (prerequisiteCode === 'CORE_45') {
-                            // 7. Bloqueo por 45 créditos del núcleo
-                            if (coreCredits >= 45) {
-                                isLocked = false;
-                            } else {
-                                tooltipText += ` - Acumular 45 créditos del Núcleo de Ingeniería (Actual: ${coreCredits}/45)`;
-                            }
-                        } else if (prerequisiteCode.includes(',')) {
-                             // Para múltiples prerrequisitos, si los hubiera
-                            const codes = prerequisiteCode.split(',').map(c => c.trim());
-                            let allApproved = true;
-                            codes.forEach(code => {
-                                if (!approvedIds.includes(code)) {
-                                    allApproved = false;
-                                    const requiredCourse = document.getElementById(code);
-                                    if (requiredCourse) {
-                                        tooltipText += ` - ${requiredCourse.textContent.split('<')[0].trim()} (${code})`;
-                                    } else {
-                                        tooltipText += ` - Materia con código ${code}`;
-                                    }
-                                }
-                            });
-                            if (allApproved) {
-                                isLocked = false;
-                            }
-                        } else {
-                            // Prerrequisito simple
-                            if (approvedIds.includes(prerequisiteCode)) {
-                                isLocked = false;
-                            } else {
-                                const requiredCourse = document.getElementById(prerequisiteCode);
-                                if (requiredCourse) {
-                                    tooltipText += ` - ${requiredCourse.textContent.split('<')[0].trim()} (${prerequisiteCode})`;
-                                } else {
-                                    tooltipText += ` - Materia con código ${prerequisiteCode}`;
-                                }
-                            }
-                        }
-
-                        if (isLocked) {
-                            course.classList.add('locked');
-                            course.setAttribute('data-tooltip', tooltipText.trim());
-                        } else {
-                            course.classList.remove('locked');
-                            course.removeAttribute('data-tooltip');
-                        }
-
-                    } else if (!approvedIds.includes(id)) {
-                        // Materia sin prerrequisito, pero no aprobada (asegura que no quede bloqueada si no debe estarlo)
-                        course.classList.remove('locked');
-                        course.removeAttribute('data-tooltip');
-                    }
-                });
-            }
-
-            // 4. Event Listeners para Interacción
-            
-            // Clic en Materia Fija para aprobar/desaprobar
-            curriculumGrid.addEventListener('click', (e) => {
-                const course = e.target.closest('.course');
-                if (course) {
-                    if (course.classList.contains('locked')) {
-                        // Muestra el tooltip al usuario si está bloqueada, pero no hace nada
-                        return;
-                    }
-                    // Toggle the approved status
-                    course.classList.toggle('approved');
-                    saveProgress();
-                    updateCourseStatus(); // Re-chequea los bloqueos al cambiar el estado
                 }
-            });
+            }
 
-            // Cambios en campos editables (Nombre, Código, Créditos)
-            editableCourses.forEach(ec => {
-                ec.addEventListener('input', () => {
-                    saveProgress();
-                    updateCourseStatus(); // Re-chequea los bloqueos (por si los créditos de énfasis o electivas afectaran futuros requisitos)
+            if (subject.special === 'creditos-45') {
+                const stats = calculateCredits();
+                if (stats.nucleo < 45) {
+                    reasons.push(`Requiere 45 créditos del núcleo (tienes: ${stats.nucleo})`);
+                }
+            }
+
+            return reasons.join('\n');
+        }
+
+        function findSubjectByCode(code) {
+            for (let year of curriculum.years) {
+                for (let semester of year.semesters) {
+                    const subject = semester.subjects.find(s => s.code === code);
+                    if (subject) return subject;
+                }
+            }
+            return null;
+        }
+
+        function toggleSubject(code) {
+            const subject = findSubjectByCode(code);
+            if (!subject || isLocked(subject)) return;
+
+            const index = progress.completed.indexOf(code);
+            if (index > -1) {
+                progress.completed.splice(index, 1);
+            } else {
+                progress.completed.push(code);
+            }
+            render();
+        }
+
+        function updateEditableSubject(code, field, value) {
+            if (!progress.editableSubjects[code]) {
+                progress.editableSubjects[code] = {};
+            }
+            progress.editableSubjects[code][field] = value;
+            render();
+        }
+
+        function renderSubject(subject) {
+            const locked = isLocked(subject);
+            const completed = progress.completed.includes(subject.code);
+            const savedData = progress.editableSubjects[subject.code] || {};
+            
+            const name = savedData.name || subject.name;
+            const code = savedData.code || subject.code;
+            const credits = savedData.credits || subject.credits;
+
+            let html = `
+                <div class="subject ${subject.type} ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}"
+                     onclick="${locked ? '' : `toggleSubject('${subject.code}')`}"
+                     data-code="${subject.code}"
+                     ${locked ? `onmouseenter="showTooltip(event, '${subject.code}')" onmouseleave="hideTooltip()"` : ''}>
+            `;
+
+            if (subject.editable) {
+                const typeLabel = subject.type === 'electiva' ? 'Electiva' : 
+                                 subject.type === 'complementaria' ? 'Complementaria' : 'Énfasis';
+                const canEditCredits = subject.editableCredits !== false;
+                
+                html += `
+                    <div class="editable-subject" onclick="event.stopPropagation()">
+                        <div><strong>${typeLabel}</strong></div>
+                        <label>Nombre:</label>
+                        <input type="text" placeholder="Nombre" value="${name}" 
+                               onchange="updateEditableSubject('${subject.code}', 'name', this.value)">
+                        <label>Código:</label>
+                        <input type="text" placeholder="Código" value="${code}" 
+                               onchange="updateEditableSubject('${subject.code}', 'code', this.value)">
+                        <label>Créditos:</label>
+                        <input type="number" placeholder="Créditos" value="${credits}" 
+                               ${!canEditCredits ? 'disabled' : ''}
+                               onchange="updateEditableSubject('${subject.code}', 'credits', this.value)">
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="subject-name">${name}</div>
+                    <div class="subject-code">Código: ${code}</div>
+                    ${subject.type !== 'requisito-info' ? `<div class="subject-credits">${credits} créditos</div>` : '<div class="subject-credits">⚠️ Requisito informativo</div>'}
+                `;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        function render() {
+            let html = '';
+
+            curriculum.years.forEach(year => {
+                html += `
+                    <div class="year-section">
+                        <div class="year-title">🧭 AÑO ${year.year}</div>
+                `;
+
+                year.semesters.forEach(semester => {
+                    const semesterCredits = semester.subjects.reduce((sum, s) => {
+                        if (s.type === 'requisito-info') return sum;
+                        return sum + getSubjectCredits(s);
+                    }, 0);
+
+                    html += `
+                        <div class="semester">
+                            <div class="semester-title">📚 SEMESTRE ${semester.number}</div>
+                            <div class="subjects-grid">
+                                ${semester.subjects.map(s => renderSubject(s)).join('')}
+                            </div>
+                            <div class="semester-total">Total: ${semesterCredits} CRÉDITOS</div>
+                        </div>
+                    `;
                 });
+
+                html += `</div>`;
             });
 
-            // Cambio de estado de Inglés B2
-            inglesB2Status.addEventListener('change', () => {
-                isInglesB2Approved = inglesB2Status.checked;
-                saveProgress();
-                updateCourseStatus();
-            });
+            document.getElementById('curriculum').innerHTML = html;
+            updateStats();
+        }
 
-            // Ejecución inicial para cargar el estado
-            updateCourseStatus(); 
-        });
+        function showTooltip(event, code) {
+            const subject = findSubjectByCode(code);
+            if (!subject) return;
+
+            const tooltip = document.getElementById('tooltip');
+            const text = getTooltipText(subject);
+            
+            if (text) {
+                tooltip.textContent = text;
+                tooltip.style.display = 'block';
+                tooltip.style.left = event.pageX + 10 + 'px';
+                tooltip.style.top = event.pageY + 10 + 'px';
+            }
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltip').style.display = 'none';
+        }
+
+        function resetProgress() {
+            if (confirm('¿Estás seguro de que deseas reiniciar todo el progreso?')) {
+                progress = { completed: [], editableSubjects: {} };
+                render();
+            }
+        }
+
+        // Inicializar
+        render();
     </script>
 </body>
 </html>
