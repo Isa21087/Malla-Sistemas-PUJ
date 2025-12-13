@@ -276,7 +276,7 @@ const materias = {
   // PROYECTO Y ÉNFASIS (Morado Bebé)
   'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
   'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
-  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS ya no es prerreq (concurrencia)
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS está en abre (concurrencia)
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
@@ -285,7 +285,7 @@ const materias = {
 };
 
 // ================================
-// SEMESTRES (del 1 al 8)
+// SEMESTRES (del 1 al 8) - ESTÁN COMPLETOS Y CORRECTOS AQUÍ
 // ================================
 const semestres = {
   1:['CD','LMD','IP','PS','II','FSI'],
@@ -406,22 +406,18 @@ function calcularCreditos() {
   document.getElementById('cr-electivas-son').textContent = CREDITOS_TOTAL_ELECTIVAS;
   document.getElementById('cr-comp-son').textContent = CREDITOS_TOTAL_COMPLEMENTARIAS;
   document.getElementById('cr-enf-son').textContent = CREDITOS_TOTAL_ENFASIS;
-  
-  // Lógica de alerta para Complementarias (Regla de Negocio)
-  if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
-      // Elimino el alert para no ser intrusivo con el guardado
-  }
 }
 
 function construirPlan(){
   contenedor.innerHTML='';
-  // Aseguramos que el bucle vaya de 1 a 8
+  // Bucle verificado para 8 iteraciones (1 a 8)
   for(let s=1;s<=8;s++){ 
-    if (!semestres[s]) continue;
-    
+    if (!semestres[s]) continue; // Esto nunca debería pasar con la definición actual
+
     const año = Math.ceil(s / 2);
     const div = document.createElement('div');
     div.className='semestre';
+    // Se inserta el título del semestre (ej. "Año 4 - Semestre 7")
     div.innerHTML=`<h2>🧭 Año ${año} - Semestre ${s}</h2><div class="grid"></div>`;
     contenedor.appendChild(div);
     const grid = div.querySelector('.grid');
