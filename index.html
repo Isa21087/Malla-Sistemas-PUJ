@@ -1,929 +1,657 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plan de Estudios – Ingeniería de Sistemas</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* =================== COLORES Y TEMAS =================== */
-:root{
-  --amarillo:#FFFDD0; /* Ciencias Básicas */
-  --rosado:#FFC0CB; /* Ingeniería y Programación */
-  --azul:#ADD8E6; /* Formación Humana */
-  --verde:#C1E1C1; /* Electivas Generales */
-  --morado:#E6E6FA; /* Proyecto Final y Énfasis */
-  --azulfuerte:#AEC6CF; /* Complementarias */
-  --rojo-advertencia:#FFA07A;
-  --bloqueado:#E0E0E0;
-  --bg-dark:#2c1b2f;
-  --text-dark:#fcdde1;
-  --card-dark:#4a284c;
-  --card-light:#ffffff;
-}
-body{
-  font-family:'Poppins',sans-serif;
-  margin:0;
-  padding:20px;
-  background:#fff0f5;
-  color:#333;
-  transition: background .5s, color .5s;
-}
-body.dark{
-  background:var(--bg-dark);
-  color:var(--text-dark);
-}
-/* Estilo de la Cabecera */
-header{
-  background:var(--card-light);
-  border-radius:18px;
-  padding:20px;
-  margin-bottom:25px;
-  box-shadow:0 8px 20px rgba(0,0,0,.08);
-  text-align:center;
-}
-body.dark header{background:var(--card-dark); box-shadow:none;}
-button{
-  margin:10px 5px;
-  padding:10px 18px;
-  border:none;
-  border-radius:12px;
-  cursor:pointer;
-  background:#f0f0f0;
-  font-weight:600;
-}
-body.dark button{background:#5a375c; color:var(--text-dark);}
-/* Resumen de Créditos */
-#credit-summary{
-  display:flex;
-  flex-wrap:wrap;
-  gap:15px;
-  justify-content:center;
-  margin-top:15px;
-  padding-top:15px;
-  border-top:1px solid #eee;
-}
-body.dark #credit-summary{border-top:1px solid #5a375c;}
-.credit-item{
-  background:#f9f9f9;
-  padding:10px 18px;
-  border-radius:10px;
-  font-weight:600;
-  box-shadow:0 2px 5px rgba(0,0,0,.05);
-}
-body.dark .credit-item{background:#5a375c; color:var(--text-dark);}
-
-/* Requisito de Inglés B2 */
-#b2-status-container {
-    display: flex;
-    align-items: center; 
-    justify-content: center; 
-    margin-top: 20px;
-    font-weight: 600;
-    gap: 10px; 
-}
-#b2-complete {
-    width: 18px;
-    height: 18px;
-}
-#b2-status {
-    padding: 8px 15px;
-    border-radius: 10px;
-    font-size: 0.9em;
-    background: #f0f0f0;
-    color: #cc3300; 
-    box-shadow: 0 2px 4px rgba(0,0,0,.1);
-}
-#b2-status.complete {
-    background: #4CAF50; 
-    color: white;
-    font-weight: 700;
-}
-
-
-/* Tarjeta de Advertencia (Afiche) */
-.afiche-requisito{
-  background:var(--rojo-advertencia);
-  padding:20px;
-  border-radius:15px;
-  border:3px solid #ff4500;
-  margin:30px 0;
-  font-weight:700;
-  text-align:center;
-  box-shadow:0 4px 15px rgba(255,69,0,.3);
-}
-body.dark .afiche-requisito{
-  background:#8b0000;
-  color:var(--text-dark);
-  border-color:#ff4500;
-}
-.ano{
-  margin-bottom:50px;
-}
-.ano h2{
-  text-align:center;
-  font-size:1.8em;
-  margin-bottom:30px;
-}
-.semestre{
-  margin-bottom:40px;
-}
-.semestre h3{
-  text-align:center;
-  font-size:1.5em;
-  margin-bottom:20px;
-}
-.total-semestre{
-  text-align:right;
-  font-weight:700;
-  font-size:1.2em;
-  margin-top:15px;
-  color:#d35400;
-}
-body.dark .total-semestre{color:#ff9f43;}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:18px;
-}
-/* Estilo de las tarjetas de las materias */
-.card{
-  border-radius:14px;
-  padding:18px;
-  box-shadow:0 4px 12px rgba(0,0,0,.1);
-  transition:transform .3s, box-shadow .3s;
-  background:var(--card-light);
-}
-.card-content {
-    /* Contenedor flexible para alinear checkbox y texto */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.card-info {
-    /* Ocupa el espacio restante para el texto de la materia */
-    flex-grow: 1; 
-}
-.card-checkbox {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    margin-left: 10px;
-    pointer-events: all !important; 
-}
-
-body.dark .card{
-  background:#3a1f3d;
-  box-shadow:0 4px 12px rgba(0,0,0,.3);
-}
-.card:hover{transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,.15);}
-
-/* Bloqueado visualmente: atenuado y sin interacción */
-.card.locked {
-  background:var(--bloqueado) !important;
-  opacity:0.6;
-  border: 3px dashed #999;
-}
-/* Evita la interacción con materias bloqueadas */
-.card.locked input:not(.card-checkbox),
-.card.locked strong,
-.card.locked small { 
-    pointer-events: none;
-    opacity: 0.8;
-}
-
-.card strong{font-size:1.1em; display:block; margin-bottom:8px;}
-.card small{font-size:0.85em; opacity:0.8; display:block; margin-bottom:6px;}
-.card input{
-  margin:6px 0;
-  padding:8px;
-  border-radius:8px;
-  border:1px solid #ccc;
-  font-family:inherit;
-  background:white;
-  color:#333;
-}
-body.dark .card input{
-  background:#200f22;
-  color:var(--text-dark);
-  border-color:#5a375c;
-}
-/* Ajustes para inputs de Electivas/Énfasis */
-.card .codigo, .card .nombre {
-    width: calc(100% - 16px);
-}
-.card input[type=number]{
-  text-align:center;
-  width: 50px; 
-  margin-left: 5px;
-}
-.amarillo{background:var(--amarillo);}
-.rosado{background:var(--rosado);}
-.azul{background:var(--azul);}
-.verde{background:var(--verde);}
-.morado{background:var(--morado);}
-.azulfuerte{background:var(--azulfuerte);}
-.lock-msg{
-  color:#c0392b;
-  font-weight:bold;
-  font-size:0.9em;
-  margin-top:10px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malla Curricular Interactiva - Ingeniería de Sistemas</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        body.dark {
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text: #e0e0e0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: float 6s ease-in-out infinite;
+        }
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .summary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        .summary-card {
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+            animation: pulse 4s infinite;
+        }
+        .year {
+            margin-bottom: 40px;
+        }
+        .year-title {
+            font-size: 2rem;
+            text-align: center;
+            margin: 30px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .year-title::before, .year-title::after {
+            content: "🧭";
+            font-size: 2rem;
+        }
+        .semester {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .semester-title {
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6c757d;
+            font-weight: bold;
+        }
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .subject {
+            padding: 15px;
+            border-radius: 12px;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .subject:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .subject.completed {
+            border-color: #28a745;
+            opacity: 1;
+        }
+        .subject.locked {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .subject.locked::after {
+            content: "🔒";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+        .subject.locked:hover::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            z-index: 10;
+            font-size: 0.9rem;
+        }
+        /* Colores suaves bebé */
+        .basica { background: #fff9c4; } /* Amarillo bebé */
+        .ingenieria { background: #ffcdd2; } /* Rosado bebé */
+        .humana { background: #bbdefb; } /* Azul bebé */
+        .electiva { background: #c8e6c9; } /* Verde bebé */
+        .proyecto { background: #e1bee7; } /* Morado bebé */
+        .complementaria { background: #90caf9; } /* Azul fuerte */
+        .creditos {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .editable {
+            display: block;
+            margin: 5px 0;
+        }
+        .editable input {
+            border: none;
+            border-bottom: 2px dotted #999;
+            background: transparent;
+            width: 100%;
+            font-size: inherit;
+            padding: 2px 0;
+        }
+        .total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px dashed #ccc;
+        }
+        .toggle-dark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .computer-animation {
+            position: fixed;
+            top: 50%;
+            left: -100px;
+            font-size: 4rem;
+            animation: moveComputer 20s linear infinite;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        @keyframes moveComputer {
+            0% { left: -100px; top: 20%; }
+            100% { left: 100%; top: 80%; }
+        }
+    </style>
 </head>
 <body>
+    <div class="computer-animation">💻</div>
+    <header>
+        <h1>Malla Curricular Interactiva</h1>
+        <p>Ingeniería de Sistemas</p>
+    </header>
 
-<header>
-  <h1>🧠 Plan de Estudios – Ingeniería de Sistemas</h1>
-  <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
-
-  <div id="credit-summary">
-    <div class="credit-item">Carrera total: <span id="cr-total">0</span> / 160</div>
-    <div class="credit-item">Núcleo: <span id="cr-core">0</span> / 113</div>
-    <div class="credit-item">Electivas: <span id="cr-elec">0</span> / 8</div>
-    <div class="credit-item">Complementarias: <span id="cr-comp">0</span> / 6</div>
-    <div class="credit-item">Énfasis: <span id="cr-enf">0</span> / 11</div>
-  </div>
-
-    <div id="b2-status-container">
-        <label for="b2-complete">Requisito Inglés B2:</label>
-        <input type="checkbox" id="b2-complete" onchange="updateCredits()">
-        <span id="b2-status">PENDIENTE</span>
+    <div class="summary" id="summary">
+        <div class="summary-card">Carrera total: <span id="total-cursados">0</span> / <span id="total-creditos">156</span> créditos</div>
+        <div class="summary-card">Electivas: <span id="elect-cursados">0</span> / 8</div>
+        <div class="summary-card">Complementarias: <span id="comp-cursados">0</span> / 6</div>
+        <div class="summary-card">Énfasis: <span id="enf-cursados">0</span> / 11</div>
     </div>
 
-</header>
+    <div class="warning">
+        ADVERTENCIA IMPORTANTE<br>
+        El requisito de Inglés B2 debe completarse a más tardar en el Semestre 6.<br>
+        Es prerrequisito obligatorio para cursar Planeación de Proyecto Final.
+    </div>
 
-<div class="afiche-requisito">
-  ⚠️ ADVERTENCIA IMPORTANTE<br>
-  El requisito de Inglés B2 debe completarse a más tardar en el Semestre 6.<br>
-  Es prerrequisito obligatorio para cursar Planeación de Proyecto Final.
-</div>
+    <div class="year">
+        <div class="year-title">AÑO 1</div>
 
-<main>
-
-<div class="ano">
-  <h2>🧭 AÑO 1</h2>
-
-  <div class="semestre" data-semestre="1">
-    <h3>SEMESTRE 1</h3>
-    <div class="grid">
-            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1295">
-          <div class="card-content">
-            <div class="card-info"><strong>Cálculo Diferencial</strong><small>1295</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-33518">
-          <div class="card-content">
-            <div class="card-info"><strong>Lógica y Matemáticas Discretas</strong><small>33518</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-33698">
-          <div class="card-content">
-            <div class="card-info"><strong>Introducción a la Programación</strong><small>33698</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4075">
-          <div class="card-content">
-            <div class="card-info"><strong>Pensamiento Sistémico</strong><small>4075</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-33763">
-          <div class="card-content">
-            <div class="card-info"><strong>Introducción a la Ingeniería</strong><small>33763</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34809">
-          <div class="card-content">
-            <div class="card-info"><strong>Fundamentos Seguridad de la Información</strong><small>34809</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
-
-  <div class="semestre" data-semestre="2">
-    <h3>SEMESTRE 2</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1297" data-prereq="1295">
-          <div class="card-content">
-            <div class="card-info"><strong>Cálculo Integral</strong><small>1297</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1290">
-          <div class="card-content">
-            <div class="card-info"><strong>Álgebra Lineal</strong><small>1290</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-33699" data-prereq="33698">
-          <div class="card-content">
-            <div class="card-info"><strong>Programación Avanzada</strong><small>33699</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34816">
-          <div class="card-content">
-            <div class="card-info"><strong>Gestión Financiera de Proyectos de TI</strong><small>34816</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-33733">
-          <div class="card-content">
-            <div class="card-info"><strong>Proyecto de Diseño en Ingeniería</strong><small>33733</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34580">
-          <div class="card-content">
-            <div class="card-info"><strong>Arquitectura y Organización del Computador</strong><small>34580</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Electiva</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-              Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 1</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1295" data-credits="3" data-type="basica">
+                    <strong>Cálculo Diferencial</strong> (1295)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject basica" data-code="33518" data-credits="3" data-type="basica">
+                    <strong>Lógica y Matemáticas Discretas</strong> (33518)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="33698" data-credits="3" data-type="ingenieria">
+                    <strong>Introducción a la Programación</strong> (33698)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4075" data-credits="3" data-type="ingenieria">
+                    <strong>Pensamiento Sistémico</strong> (4075)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="33763" data-credits="2" data-type="ingenieria">
+                    <strong>Introducción a la Ingeniería</strong> (33763)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34809" data-credits="2" data-type="ingenieria">
+                    <strong>Fundamentos Seguridad de la Información</strong> (34809)
+                    <div class="creditos">2 créditos</div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 16 CRÉDITOS</div>
         </div>
-      </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
-</div>
 
-<div class="ano">
-  <h2>🧭 AÑO 2</h2>
-
-  <div class="semestre" data-semestre="3">
-    <h3>SEMESTRE 3</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1299" data-prereq="1297">
-          <div class="card-content">
-            <div class="card-info"><strong>Cálculo Vectorial</strong><small>1299</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA" id="mat-33700" data-prereq="33699">
-          <div class="card-content">
-            <div class="card-info"><strong>Bases de Datos</strong><small>33700</small><p>4 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34805" data-prereq="33699">
-          <div class="card-content">
-            <div class="card-info"><strong>Análisis y Diseño de Software</strong><small>34805</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA" id="mat-4190">
-          <div class="card-content">
-            <div class="card-info"><strong>Comunicaciones y Redes</strong><small>4190</small><p>4 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2544">
-          <div class="card-content">
-            <div class="card-info"><strong>Significación teológica</strong><small>2544</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Electiva</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-              Créditos: <input type="number" class="creditos elec-cred" min="1" value="2">
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 2</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1297" data-credits="3" data-type="basica">
+                    <strong>Cálculo Integral</strong> (1297)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject basica" data-code="1290" data-credits="3" data-type="basica">
+                    <strong>Álgebra Lineal</strong> (1290)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="33699" data-credits="3" data-type="ingenieria">
+                    <strong>Programación Avanzada</strong> (33699)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34816" data-credits="2" data-type="ingenieria">
+                    <strong>Gestión Financiera de Proyectos de TI</strong> (34816)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="33733" data-credits="2" data-type="ingenieria">
+                    <strong>Proyecto de Diseño en Ingeniería</strong> (33733)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34580" data-credits="2" data-type="ingenieria">
+                    <strong>Arquitectura y Organización del Computador</strong> (34580)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject electiva editable-field" data-credits="3" data-type="electiva">
+                    <strong>• Electiva</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Electiva"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 18 CRÉDITOS</div>
         </div>
-      </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
+    </div>
 
-  <div class="semestre" data-semestre="4">
-    <h3>SEMESTRE 4</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1340" data-prereq="1299">
-          <div class="card-content">
-            <div class="card-info"><strong>Física Mecánica</strong><small>1340</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4196" data-prereq="33699">
-          <div class="card-content">
-            <div class="card-info"><strong>Estructuras de Datos</strong><small>4196</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4082" data-prereq="33700">
-          <div class="card-content">
-            <div class="card-info"><strong>Sistemas de Información</strong><small>4082</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34803" data-prereq="33733">
-          <div class="card-content">
-            <div class="card-info"><strong>Gestión de Proyectos de Innovación y Emprendimiento de TI</strong><small>34803</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34806" data-prereq="34805">
-          <div class="card-content">
-            <div class="card-info"><strong>Fundamentos de Ingeniería de Software</strong><small>34806</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4085" data-prereq="34580">
-          <div class="card-content">
-            <div class="card-info"><strong>Sistemas Operativos</strong><small>4085</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
-</div>
+    <!-- AÑO 2 -->
+    <div class="year">
+        <div class="year-title">AÑO 2</div>
 
-<div class="ano">
-  <h2>🧭 AÑO 3</h2>
-
-  <div class="semestre" data-semestre="5">
-    <h3>SEMESTRE 5</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-33732" data-prereq="1290,1297">
-          <div class="card-content">
-            <div class="card-info"><strong>Probabilidad y Estadística</strong><small>33732</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34801" data-prereq="4196,33518">
-          <div class="card-content">
-            <div class="card-info"><strong>Teoría de la Computación</strong><small>34801</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34810" data-prereq="34803">
-          <div class="card-content">
-            <div class="card-info"><strong>Proyecto de Innovación y Emprendimiento</strong><small>34810</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-22586" data-prereq="4190,4085">
-          <div class="card-content">
-            <div class="card-info"><strong>Introducción a los Sistemas Distribuidos</strong><small>22586</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-16143">
-          <div class="card-content">
-            <div class="card-info"><strong>Constitución y Derecho Civil</strong><small>16143</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azulfuerte" data-tipo="COMPLEMENTARIA">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Complementaria</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-              Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 3</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1299" data-credits="3" data-type="basica">
+                    <strong>Cálculo Vectorial</strong> (1299)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="33700" data-credits="4" data-type="ingenieria">
+                    <strong>Bases de Datos</strong> (33700)
+                    <div class="creditos">4 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34805" data-credits="3" data-type="ingenieria">
+                    <strong>Análisis y Diseño de Software</strong> (34805)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4190" data-credits="4" data-type="ingenieria">
+                    <strong>Comunicaciones y Redes</strong> (4190)
+                    <div class="creditos">4 créditos</div>
+                </div>
+                <div class="subject humana" data-code="2544" data-credits="2" data-type="humana">
+                    <strong>Significación teológica</strong> (2544)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject electiva editable-field" data-credits="2" data-type="electiva">
+                    <strong>• Electiva</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Electiva"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="2" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 18 CRÉDITOS</div>
         </div>
-      </div>
-      <div class="card verde" data-tipo="ELECTIVA_GEN">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Electiva</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-              Créditos: <input type="number" class="creditos elec-cred" min="1" value="3">
+
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 4</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1340" data-credits="3" data-type="basica">
+                    <strong>Física Mecánica</strong> (1340)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4196" data-credits="3" data-type="ingenieria">
+                    <strong>Estructuras de Datos</strong> (4196)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4082" data-credits="3" data-type="ingenieria">
+                    <strong>Sistemas de Información</strong> (4082)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34803" data-credits="3" data-type="ingenieria">
+                    <strong>Gestión de Proyectos de Innovación y Emprendimiento de TI</strong> (34803)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34806" data-credits="3" data-type="ingenieria">
+                    <strong>Fundamentos de Ingeniería de Software</strong> (34806)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4085" data-credits="3" data-type="ingenieria">
+                    <strong>Sistemas Operativos</strong> (4085)
+                    <div class="creditos">3 créditos</div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 18 CRÉDITOS</div>
         </div>
-      </div>
-      
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
+    </div>
 
-  <div class="semestre" data-semestre="6">
-    <h3>SEMESTRE 6</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1300" data-prereq="1299">
-          <div class="card-content">
-            <div class="card-info"><strong>Ecuaciones Diferenciales</strong><small>1300</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34866" data-prereq="33732,4196">
-          <div class="card-content">
-            <div class="card-info"><strong>Optimización y Simulación</strong><small>34866</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-3194" data-prereq="4196,34801">
-          <div class="card-content">
-            <div class="card-info"><strong>Análisis de Algoritmos</strong><small>3194</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34807" data-prereq="33700,4196">
-          <div class="card-content">
-            <div class="card-info"><strong>Desarrollo Web</strong><small>34807</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34808" data-prereq="4196">
-          <div class="card-content">
-            <div class="card-info"><strong>Introducción a la Computación Móvil</strong><small>34808</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2476">
-          <div class="card-content">
-            <div class="card-info"><strong>Fe y compromiso del ingeniero</strong><small>2476</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azulfuerte" data-tipo="COMPLEMENTARIA">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Complementaria</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-              Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
+    <!-- AÑO 3 -->
+    <div class="year">
+        <div class="year-title">AÑO 3</div>
+
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 5</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="33732" data-credits="3" data-type="basica">
+                    <strong>Probabilidad y Estadística</strong> (33732)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34801" data-credits="2" data-type="ingenieria">
+                    <strong>Teoría de la Computación</strong> (34801)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34810" data-credits="3" data-type="ingenieria">
+                    <strong>Proyecto de Innovación y Emprendimiento</strong> (34810)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="22586" data-credits="2" data-type="ingenieria">
+                    <strong>Introducción a los Sistemas Distribuidos</strong> (22586)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject humana" data-code="16143" data-credits="2" data-type="humana">
+                    <strong>Constitución y Derecho Civil</strong> (16143)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject complementaria editable-field" data-credits="3" data-type="complementaria">
+                    <strong>• Complementaria</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Complementaria"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
+                <div class="subject electiva editable-field" data-credits="3" data-type="electiva">
+                    <strong>• Electiva</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Electiva"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 18 CRÉDITOS</div>
         </div>
-      </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
-</div>
 
-<div class="ano">
-  <h2>🧭 AÑO 4</h2>
-
-  <div class="semestre" data-semestre="7">
-    <h3>SEMESTRE 7</h3>
-    <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1291" data-prereq="1300">
-          <div class="card-content">
-            <div class="card-info"><strong>Análisis Numérico</strong><small>1291</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4084" data-prereq="33518,4196">
-          <div class="card-content">
-            <div class="card-info"><strong>Introducción a la Inteligencia Artificial</strong><small>4084</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-            <div class="card morado locked" data-creditos-fijos="2" data-tipo="PROYECTO_ENF" id="ppf"> 
-          <div class="card-content">
-            <div class="card-info">
-              <strong>Planeación de Proyecto Final</strong><small>31339</small><p>2 créditos</p>
-              <div class="lock-msg">Requiere completar Inglés B2</div>
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 6</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1300" data-credits="3" data-type="basica">
+                    <strong>Ecuaciones Diferenciales</strong> (1300)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34866" data-credits="2" data-type="ingenieria">
+                    <strong>Optimización y Simulación</strong> (34866)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="3194" data-credits="2" data-type="ingenieria">
+                    <strong>Análisis de Algoritmos</strong> (3194)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34807" data-credits="3" data-type="ingenieria">
+                    <strong>Desarrollo Web</strong> (34807)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34808" data-credits="2" data-type="ingenieria">
+                    <strong>Introducción a la Computación Móvil</strong> (34808)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject humana" data-code="2476" data-credits="2" data-type="humana">
+                    <strong>Fe y compromiso del ingeniero</strong> (2476)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject complementaria editable-field" data-credits="3" data-type="complementaria">
+                    <strong>• Complementaria</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Complementaria"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-      </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4185" data-prereq="34806">
-          <div class="card-content">
-            <div class="card-info"><strong>Arquitectura de Software</strong><small>4185</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
+            <div class="total">Total: 17 CRÉDITOS</div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-5100">
-          <div class="card-content">
-            <div class="card-info"><strong>Proyecto Social Universitario</strong><small>5100</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-34863">
-          <div class="card-content">
-            <div class="card-info"><strong>Ética en la Era de la Información</strong><small>34863</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card morado" data-tipo="ENFASIS">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Énfasis</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-              Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
+    </div>
+
+    <!-- AÑO 4 -->
+    <div class="year">
+        <div class="year-title">AÑO 4</div>
+
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 7</div>
+            <div class="subjects">
+                <div class="subject basica" data-code="1291" data-credits="3" data-type="basica">
+                    <strong>Análisis Numérico</strong> (1291)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4084" data-credits="3" data-type="ingenieria">
+                    <strong>Introducción a la Inteligencia Artificial</strong> (4084)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject proyecto" data-code="31339" data-credits="2" data-type="proyecto">
+                    <strong>Planeación de Proyecto Final</strong> (31339)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="4185" data-credits="3" data-type="ingenieria">
+                    <strong>Arquitectura de Software</strong> (4185)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject humana" data-code="5100" data-credits="2" data-type="humana">
+                    <strong>Proyecto Social Universitario</strong> (5100)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject humana" data-code="34863" data-credits="2" data-type="humana">
+                    <strong>Ética en la Era de la Información</strong> (34863)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject proyecto editable-field" data-credits="3" data-type="enfasis">
+                    <strong>• Énfasis</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Énfasis"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
+            <div class="total">Total: 18 CRÉDITOS</div>
         </div>
-      </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
 
-  <div class="semestre" data-semestre="8">
-    <h3>SEMESTRE 8</h3>
-    <div class="grid">
-            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-electiva-cb">
-          <div class="card-content">
-            <div class="card-info">
-              <strong>• Electiva de Ciencias Básicas</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="C. Básicas" disabled></small>
-              Nombre: <input type="text" class="nombre" placeholder="Electiva Fija" disabled>
-              Créditos: <input type="number" class="creditos" min="3" value="3" disabled>
-              <p style="margin: 5px 0 0 0; font-size: 11px;">Créditos fijos por plan de estudios.</p>
+        <div class="semester">
+            <div class="semester-title">SEMESTRE 8</div>
+            <div class="subjects">
+                <div class="subject basica" data-credits="3" data-type="basica">
+                    <strong>Electiva de Ciencias Básicas</strong>
+                    <div class="creditos">3 créditos (fijos)</div>
+                </div>
+                <div class="subject ingenieria locked" id="tecnologias-emergentes" data-code="34802" data-credits="2" data-type="ingenieria" data-tooltip="Requiere 45 créditos del núcleo de ingeniería aprobados">
+                    <strong>Tecnologías Digitales Emergentes</strong> (34802)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject proyecto" data-code="34814" data-credits="3" data-type="proyecto">
+                    <strong>Proyecto de Grado</strong> (34814)
+                    <div class="creditos">3 créditos</div>
+                </div>
+                <div class="subject ingenieria" data-code="34804" data-credits="2" data-type="ingenieria">
+                    <strong>Gerencia Estratégica de TI</strong> (34804)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject humana" data-code="2356" data-credits="2" data-type="humana">
+                    <strong>Epistemología de la Ingeniería</strong> (2356)
+                    <div class="creditos">2 créditos</div>
+                </div>
+                <div class="subject proyecto editable-field" data-credits="3" data-type="enfasis">
+                    <strong>• Énfasis</strong>
+                    <div class="editable">Nombre: <input type="text" class="name" value="Énfasis"></div>
+                    <div class="editable">Código: <input type="text" class="code" value=""></div>
+                    <div class="editable">Créditos: <input type="number" class="credits" value="3" min="1"></div>
+                </div>
             </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
+            <div class="total">Total: 15 CRÉDITOS</div>
         </div>
-            <div class="card rosado locked" data-creditos-fijos="2" data-tipo="INGENIERIA" id="tde" data-prereq="4196">
-          <div class="card-content">
-            <div class="card-info">
-              <strong>Tecnologías Digitales Emergentes</strong><small>34802</small><p>2 créditos</p>
-              <div class="lock-msg">Bloqueada hasta acumular 45 créditos del núcleo</div>
-            </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-      </div>
-      <div class="card morado" data-creditos-fijos="3" data-tipo="PROYECTO_ENF" id="mat-34814" data-prereq="31339">
-          <div class="card-content">
-            <div class="card-info"><strong>Proyecto de Grado</strong><small>34814</small><p>3 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34804" data-prereq="34810,4185">
-          <div class="card-content">
-            <div class="card-info"><strong>Gerencia Estratégica de TI</strong><small>34804</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2356">
-          <div class="card-content">
-            <div class="card-info"><strong>Epistemología de la Ingeniería</strong><small>2356</small><p>2 créditos</p></div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-          </div>
-        </div>
-      <div class="card morado" data-tipo="ENFASIS">
-        <div class="card-content">
-            <div class="card-info">
-              <strong>• Énfasis</strong>
-              <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
-              Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-              Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
-            </div>
-            <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
-        </div>
-      </div>
-    </div>
-    <div class="total-semestre">Total: <span class="semestre-total-creditos">0</span> CRÉDITOS</div>
-  </div>
-</div>
+    </div>
 
-</main>
+    <button class="toggle-dark" onclick="document.body.classList.toggle('dark')">🌙</button>
 
-<script>
-// Créditos requeridos (Máximos)
-const REQUERIDOS = {
-    TOTAL: 160,
-    CORE: 113, 
-    ELECTIVAS: 8,
-    COMPLEMENTARIAS: 6,
-    ENFASIS: 11
-};
+    <script>
+        const STORAGE_KEY = 'malla_sistemas_progress';
 
-// Asignar los valores requeridos en la carga inicial (Denominadores)
-document.getElementById('cr-total').nextElementSibling.textContent = REQUERIDOS.TOTAL;
-document.getElementById('cr-elec').nextElementSibling.textContent = REQUERIDOS.ELECTIVAS;
-document.getElementById('cr-comp').nextElementSibling.textContent = REQUERIDOS.COMPLEMENTARIAS;
-document.getElementById('cr-enf').nextElementSibling.textContent = REQUERIDOS.ENFASIS;
-document.getElementById('cr-core').nextElementSibling.textContent = REQUERIDOS.CORE;
-
-
-function updateCredits() {
-    let coreLlevado = 0;
-    let elecLlevado = 0;
-    let compLlevado = 0;
-    let enfLlevado = 0;
-    let totalLlevado = 0;
-
-    // 1. Obtener la lista de códigos de materias ya completadas
-    const completedCodes = new Set();
-    document.querySelectorAll('.card').forEach(card => {
-        const checkbox = card.querySelector('.card-checkbox');
-        // Para materias fijas, el código es el que está en la etiqueta <small>
-        const materiaCode = card.querySelector('.card-info small')?.textContent.trim(); 
-        
-        if (checkbox?.checked && materiaCode && !isNaN(parseInt(materiaCode))) {
-             completedCodes.add(materiaCode);
-        }
-        
-        // Manejar materias custom (electivas/énfasis)
-        if (checkbox?.checked && !card.hasAttribute('data-creditos-fijos')) {
-             // El checkbox está marcado, el crédito se cuenta en el paso 2
-        }
-    });
-
-    // 2. Conteo de créditos por semestre y aplicación de bloqueos por prerrequisito
-    const b2Complete = document.getElementById('b2-complete').checked;
-
-    document.querySelectorAll('.semestre').forEach(semestreDiv => {
-        let semestreTotal = 0;
-        
-        semestreDiv.querySelectorAll('.card').forEach(card => {
-            const checkbox = card.querySelector('.card-checkbox');
-            const prereqsStr = card.dataset.prereq;
-            const lockMsgDiv = card.querySelector('.lock-msg');
-            let isCompleted = checkbox?.checked || false;
-            let isPrereqMet = true; 
-            let neededPrereqs = [];
-
-            // Reiniciar el bloqueo visual por prerrequisitos fijos (si es que existe)
-            if (card.hasAttribute('data-prereq')) {
-                const prereqs = prereqsStr.split(',').map(p => p.trim());
-                
-                neededPrereqs = prereqs.filter(code => !completedCodes.has(code));
-                isPrereqMet = neededPrereqs.length === 0;
-
-                if (isCompleted) {
-                    // Si ya está completada, no importa el prerrequisito
-                    card.classList.remove('locked');
-                    if (lockMsgDiv) lockMsgDiv.style.display = 'none';
-                    checkbox.disabled = false; // Asegurar que no quede deshabilitado si ya está marcada
-                } else if (!isPrereqMet) {
-                    // Bloquear si el prerrequisito no se cumple
-                    card.classList.add('locked');
-                    if (lockMsgDiv) {
-                        // Crear mensaje de prerrequisitos
-                        const prereqNames = neededPrereqs.map(code => {
-                            // Buscar el nombre de la materia faltante (por ID)
-                            const prereqCard = document.getElementById(`mat-${code}`);
-                            if (prereqCard) {
-                                return prereqCard.querySelector('strong').textContent;
-                            }
-                            return code; 
-                        });
-
-                        lockMsgDiv.textContent = `Requiere: ${prereqNames.join(' y ')}`;
-                        lockMsgDiv.style.display = 'block';
+        // Cargar progreso
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.querySelectorAll('.subject').forEach(sub => {
+                    if (data.completed.includes(sub.dataset.code || sub.querySelector('.code')?.value || sub.innerText)) {
+                        sub.classList.add('completed');
                     }
-                    checkbox.disabled = true; // Deshabilita el checkbox si está bloqueada
-                } else {
-                    // Si el prerrequisito se cumple, desbloquear y habilitar
-                    card.classList.remove('locked');
-                    if (lockMsgDiv) lockMsgDiv.style.display = 'none';
-                    checkbox.disabled = false;
-                }
-            } else if (card.id !== 'ppf' && card.id !== 'tde') {
-                 // Si no tiene prerrequisito de código y no es PPF/TDE, desbloquear.
-                 card.classList.remove('locked');
-                 if (lockMsgDiv) lockMsgDiv.style.display = 'none';
-                 checkbox.disabled = false;
+                });
+                document.querySelectorAll('.editable-field input').forEach(input => {
+                    const key = input.className + '_' + input.closest('.subject').dataset.type;
+                    if (data.editable && data.editable[key]) {
+                        input.value = data.editable[key];
+                    }
+                });
             }
+            updateAll();
+        }
 
-            // Lógica de conteo de créditos
-            let currentCreditos = 0;
-            let tipo = card.dataset.tipo;
+        // Guardar progreso
+        function saveProgress() {
+            const completed = [];
+            document.querySelectorAll('.subject.completed').forEach(s => {
+                const code = s.dataset.code || s.querySelector('.code')?.value || '';
+                if (code) completed.push(code);
+            });
 
-            // Suma de Créditos (SOLO si está completada Y no es materia bloqueada por prerrequisito)
-            // Nota: El checkbox de una materia con prerrequisito NO cumplido estará deshabilitado.
-            if (isCompleted && !checkbox.disabled) {
-                if (card.hasAttribute('data-creditos-fijos')) {
-                    currentCreditos = parseInt(card.dataset.creditosFijos) || 0;
-                } else {
-                    const inputCreditos = card.querySelector('.creditos');
-                    currentCreditos = parseInt(inputCreditos ? inputCreditos.value : 0) || 0;
+            const editable = {};
+            document.querySelectorAll('.editable-field input').forEach(input => {
+                const key = input.className + '_' + input.closest('.subject').dataset.type;
+                editable[key] = input.value;
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ completed, editable }));
+        }
+
+        // Calcular créditos del núcleo de ingeniería aprobados
+        function getNucleoCredits() {
+            let credits = 0;
+            document.querySelectorAll('.subject.completed').forEach(sub => {
+                const type = sub.dataset.type;
+                if (type === 'ingenieria' || type === 'basica' || type === 'humana') {
+                    const cred = parseInt(sub.dataset.credits || sub.querySelector('.credits input')?.value || 0);
+                    credits += cred;
                 }
+            });
+            return credits;
+        }
 
-                totalLlevado += currentCreditos;
-                semestreTotal += currentCreditos;
-
-                if (tipo === 'C_BASICAS' || tipo === 'INGENIERIA' || tipo === 'HUMANA' || tipo === 'PROYECTO_ENF') {
-                    coreLlevado += currentCreditos;
-                } else if (tipo === 'ELECTIVA_GEN') {
-                    elecLlevado += currentCreditos;
-                } else if (tipo === 'COMPLEMENTARIA') {
-                    compLlevado += currentCreditos;
-                } else if (tipo === 'ENFASIS') {
-                    enfLlevado += currentCreditos;
-                }
+        // Actualizar bloqueo de Tecnologías Digitales Emergentes
+        function updateLock() {
+            const nucleo = getNucleoCredits();
+            const tech = document.getElementById('tecnologias-emergentes');
+            if (nucleo >= 45) {
+                tech.classList.remove('locked');
+                tech.dataset.tooltip = "Desbloqueada";
+            } else {
+                tech.classList.add('locked');
+                tech.dataset.tooltip = `Faltan ${45 - nucleo} créditos del núcleo de ingeniería`;
             }
+        }
+
+        // Actualizar contadores
+        function updateSummary() {
+            let totalCursados = 0;
+            let electCursados = 0;
+            let compCursados = 0;
+            let enfCursados = 0;
+
+            document.querySelectorAll('.subject.completed').forEach(sub => {
+                let credits = 0;
+                if (sub.querySelector('.credits input')) {
+                    credits = parseInt(sub.querySelector('.credits input').value) || 0;
+                } else {
+                    credits = parseInt(sub.dataset.credits) || 0;
+                }
+                totalCursados += credits;
+
+                const type = sub.dataset.type;
+                if (type === 'electiva') electCursados += credits;
+                if (type === 'complementaria') compCursados += credits;
+                if (type === 'enfasis') enfCursados += credits;
+            });
+
+            document.getElementById('total-cursados').textContent = totalCursados;
+            document.getElementById('elect-cursados').textContent = electCursados;
+            document.getElementById('comp-cursados').textContent = compCursados;
+            document.getElementById('enf-cursados').textContent = enfCursados;
+        }
+
+        function updateAll() {
+            updateSummary();
+            updateLock();
+        }
+
+        // Eventos
+        document.querySelectorAll('.subject').forEach(subject => {
+            subject.addEventListener('click', () => {
+                if (!subject.classList.contains('locked')) {
+                    subject.classList.toggle('completed');
+                    saveProgress();
+                    updateAll();
+                }
+            });
         });
-        
-        // Actualiza el total de créditos del semestre
-        // *** ESTA ES LA LÍNEA CRÍTICA QUE ESTABA CAUSANDO EL ERROR:
-        // *** LA VERSIÓN ANTERIOR NO VERIFICABA si el elemento existía.
-        const totalCreditosSpan = semestreDiv.querySelector('.semestre-total-creditos');
-        if (totalCreditosSpan) {
-            totalCreditosSpan.textContent = semestreTotal;
-        }
 
-    });
+        document.querySelectorAll('.editable-field input').forEach(input => {
+            input.addEventListener('change', () => {
+                saveProgress();
+                updateAll();
+            });
+        });
 
-    // 3. Actualizar contadores globales (header)
-    document.getElementById('cr-core').textContent = coreLlevado;
-    document.getElementById('cr-elec').textContent = elecLlevado;
-    document.getElementById('cr-comp').textContent = compLlevado;
-    document.getElementById('cr-enf').textContent = enfLlevado;
-    document.getElementById('cr-total').textContent = totalLlevado;
-
-
-    // 4. Lógica de BLOQUEO / DESBLOQUEO de reglas especiales (PPF y TDE)
-
-    // A. Estado de Inglés B2 (Header)
-    const b2StatusSpan = document.getElementById('b2-status');
-    if (b2Complete) {
-        b2StatusSpan.textContent = 'COMPLETO';
-        b2StatusSpan.classList.add('complete');
-    } else {
-        b2StatusSpan.textContent = 'PENDIENTE';
-        b2StatusSpan.classList.remove('complete');
-    }
-
-    // B. Bloqueo PPF (Requisito Inglés B2)
-    const ppfCard = document.getElementById('ppf');
-    if (ppfCard) {
-        const isPpfCompleted = ppfCard.querySelector('.card-checkbox')?.checked || false;
-        const checkbox = ppfCard.querySelector('.card-checkbox');
-
-        if (b2Complete || isPpfCompleted) {
-            ppfCard.classList.remove('locked');
-            ppfCard.querySelector('.lock-msg').style.display = 'none';
-            checkbox.disabled = false;
-        } else {
-            ppfCard.classList.add('locked');
-            ppfCard.querySelector('.lock-msg').textContent = 'Requiere completar Inglés B2';
-            ppfCard.querySelector('.lock-msg').style.display = 'block';
-            checkbox.disabled = true;
-        }
-    }
-
-    // C. Bloqueo TDE (45 Créditos Núcleo)
-    const tdeCard = document.getElementById('tde');
-    if (tdeCard) {
-        const isTdeCompleted = tdeCard.querySelector('.card-checkbox')?.checked || false;
-        const checkbox = tdeCard.querySelector('.card-checkbox');
-        
-        // Requisito: 45 créditos de núcleo *Y* cumplir prerrequisitos (si los tiene, en este caso 4196)
-        
-        // Verificar si la tarjeta TDE está bloqueada SÓLO por prerrequisito de código (4196)
-        let isCodePrereqMet = true; 
-        const prereqsStr = tdeCard.dataset.prereq;
-
-        if (tdeCard.hasAttribute('data-prereq')) {
-            const prereqs = prereqsStr.split(',').map(p => p.trim());
-            const neededPrereqs = prereqs.filter(code => !completedCodes.has(code));
-            isCodePrereqMet = neededPrereqs.length === 0;
-        }
-
-        if ((coreLlevado >= 45 && isCodePrereqMet) || isTdeCompleted) {
-            tdeCard.classList.remove('locked');
-            tdeCard.querySelector('.lock-msg').style.display = 'none';
-            checkbox.disabled = false;
-        } else {
-            tdeCard.classList.add('locked');
-            
-            let message = '';
-            if (!isCodePrereqMet) {
-                message += 'Requiere Estructuras de Datos (4196). ';
-            }
-            if (coreLlevado < 45) {
-                message += `Llevas ${coreLlevado} / 45 créditos de núcleo.`;
-            }
-            
-            tdeCard.querySelector('.lock-msg').textContent = message.trim();
-            tdeCard.querySelector('.lock-msg').style.display = 'block';
-            checkbox.disabled = true;
-        }
-    }
-}
-
-
-// 5. Inicialización y Event Listeners
-document.addEventListener('DOMContentLoaded', () => {
-    // Inicializa el estado visual y los contadores
-    updateCredits(); 
-});
-
-document.querySelectorAll('input').forEach(input => {
-    // Escuchar cambios en créditos, checkboxes y B2
-    input.addEventListener('input', updateCredits);
-    input.addEventListener('change', updateCredits); 
-});
-</script>
-
+        // Inicializar
+        loadProgress();
+    </script>
 </body>
 </html>
