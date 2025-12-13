@@ -218,7 +218,7 @@ const STORAGE_KEY_ESTADO = 'planEstudiosEstado';
 const STORAGE_KEY_EDITABLES = 'planEstudiosEditables';
 
 // ================================
-// LISTADO DE MATERIAS Y CÓDIGOS (AJUSTADOS)
+// LISTADO DE MATERIAS Y CÓDIGOS
 // ================================
 const materias = {
   // CIENCIAS BÁSICAS (Amarillo Bebé)
@@ -241,11 +241,11 @@ const materias = {
   'GFTI':{nombre:'Gestión Financiera de Proyectos de TI',codigo:34816,creditos:2,pre:[],abre:['GPI'],color:'rosado',tipo:'ING'},
   'PDI':{nombre:'Proyecto de Diseño en Ingeniería',codigo:33733,creditos:2,pre:['II'],abre:['PIE','ST'],color:'rosado',tipo:'ING'},
   'AOC':{nombre:'Arquitectura y Organización del Computador',codigo:34580,creditos:2,pre:['IP'],abre:['SO'],color:'rosado',tipo:'ING'},
-  'BD':{nombre:'Bases de Datos',codigo:33700,creditos:4,pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado',tipo:'ING'},
+  'BD':{nombre:'Bases de Datos',codigo:33700,creditos:4,pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado',tipo:'ING'}, // SI está en abre (concurrencia)
   'ADS':{nombre:'Análisis y Diseño de Software',codigo:34805,creditos:3,pre:['PA'],abre:['FIS','ISD'],color:'rosado',tipo:'ING'},
   'CR':{nombre:'Comunicaciones y Redes',codigo:4190,creditos:4,pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado',tipo:'ING'},
   'EDT':{nombre:'Estructuras de Datos',codigo:4196,creditos:3,pre:['LMD','PA'],abre:['IA','AA'],color:'rosado',tipo:'ING'},
-  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // Eliminada dependencia directa a BD
+  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // BD ya no es prerreq
   'GPI':{nombre:'Gestión de Proyectos de Innovación y Emprendimiento',codigo:34803,creditos:3,pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado',tipo:'ING'},
   'FIS':{nombre:'Fundamentos de Ingeniería de Software',codigo:34806,creditos:3,pre:['ADS'],abre:['ICM','PSU'],color:'rosado',tipo:'ING'},
   'SO':{nombre:'Sistemas Operativos',codigo:4085,creditos:3,pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado',tipo:'ING'},
@@ -256,8 +256,8 @@ const materias = {
   'DW':{nombre:'Desarrollo Web',codigo:34807,creditos:3,pre:['BD','CR','TC'],abre:['AS'],color:'rosado',tipo:'ING'},
   'ICM':{nombre:'Introducción a la Computación Móvil',codigo:34808,creditos:2,pre:['BD','CR','FIS'],abre:['AS'],color:'rosado',tipo:'ING'},
   'IA':{nombre:'Introducción a la Inteligencia Artificial',codigo:4084,creditos:3,pre:['EDT'],abre:[],color:'rosado',tipo:'ING'},
-  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:['PG'],color:'rosado',tipo:'ING'}, // PG está en abre
-  'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE}, // Prerreq de 45 créditos
+  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:['PG'],color:'rosado',tipo:'ING'}, // PG está en abre (concurrencia)
+  'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE},
   'GETI':{nombre:'Gerencia Estratégica de TI',codigo:34804,creditos:2,pre:['PIE'],abre:[],color:'rosado',tipo:'ING'},
   // FORMACIÓN HUMANA (Azul Bebé)
   'ST':{nombre:'Significación Teológica',codigo:2544,creditos:2,pre:['PDI'],abre:['PSU'],color:'azul',tipo:'HUM'},
@@ -276,7 +276,7 @@ const materias = {
   // PROYECTO Y ÉNFASIS (Morado Bebé)
   'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
   'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
-  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // Eliminada dependencia directa a AS
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS ya no es prerreq
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
@@ -341,6 +341,7 @@ function cargarEstado() {
                 if (valoresEditables.hasOwnProperty(id)) {
                     valoresEditables[id].nombre = loadedEditables[id].nombre || materias[id].nombre;
                     valoresEditables[id].codigo = loadedEditables[id].codigo || materias[id].codigo;
+                    // Asegurar que el crédito sea un número
                     valoresEditables[id].creditos = parseInt(loadedEditables[id].creditos) || materias[id].creditos;
                 }
             });
@@ -374,6 +375,7 @@ function calcularCreditos() {
       
       // Usar el valor editable si existe
       if (mat.editable && valoresEditables[id]) {
+          // Usar el valor del estado editable, asegurando que sea un número
           creditos = valoresEditables[id].creditos || 0;
       }
       
@@ -415,7 +417,8 @@ function calcularCreditos() {
 
 function construirPlan(){
   contenedor.innerHTML='';
-  for(let s=1;s<=8;s++){
+  // Aseguramos que el bucle vaya de 1 a 8
+  for(let s=1;s<=8;s++){ 
     if (!semestres[s]) continue;
     
     const año = Math.ceil(s / 2);
@@ -481,12 +484,13 @@ function construirPlan(){
                     e.stopPropagation();
                     let value = input.value;
                     if (input.name === 'creditos') {
-                       value = parseInt(value) || 0;
+                       // Convertir a número y manejar NaN
+                       value = parseInt(value) || 0; 
                     }
                     valoresEditables[id][input.name] = value;
                     calcularCreditos();
                     actualizarBloqueos(); 
-                    guardarEstado(); // Guardar al editar valores
+                    guardarEstado(); 
                 });
                 input.addEventListener('click', e => e.stopPropagation());
             });
@@ -548,6 +552,8 @@ function toggleMateria(id,el){
 }
 
 function actualizarBloqueos(){
+  // Ejecutar el cálculo de créditos justo antes para tener el valor actualizado
+  calcularCreditos(); 
   const coreLlevo = parseInt(document.body.dataset.coreCredits) || 0;
 
   document.querySelectorAll('.card').forEach(card=>{
@@ -562,7 +568,7 @@ function actualizarBloqueos(){
 
     let isLocked = false;
     
-    // 1. Bloqueo por Créditos (TDE): Si no estoy TDE Y el contador es menor al requisito
+    // 1. Bloqueo por Créditos (TDE): Si es TDE y el contador es menor al requisito
     if (mat.req_credito && coreLlevo < mat.req_credito) {
         isLocked = true;
     }
