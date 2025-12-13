@@ -33,6 +33,7 @@ body.dark{
   background:var(--bg-dark);
   color:var(--text-dark);
 }
+/* Estilo de la Cabecera (el que hace que se vea 'lindo') */
 header{
   background:var(--card-light);
   border-radius:18px;
@@ -52,6 +53,7 @@ button{
   font-weight:600;
 }
 body.dark button{background:#5a375c; color:var(--text-dark);}
+/* Resumen de Créditos */
 #credit-summary{
   display:flex;
   flex-wrap:wrap;
@@ -70,6 +72,36 @@ body.dark #credit-summary{border-top:1px solid #5a375c;}
   box-shadow:0 2px 5px rgba(0,0,0,.05);
 }
 body.dark .credit-item{background:#5a375c; color:var(--text-dark);}
+
+/* Requisito de Inglés B2 (Ajustado para verse centrado y elegante) */
+#b2-status-container {
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    margin-top: 20px;
+    font-weight: 600;
+    gap: 10px; 
+}
+#b2-complete {
+    width: 18px;
+    height: 18px;
+}
+#b2-status {
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    background: #f0f0f0;
+    color: #cc3300; 
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+#b2-status.complete {
+    background: #4CAF50; 
+    color: white;
+    font-weight: 700;
+}
+
+
+/* Tarjeta de Advertencia (Afiche) */
 .afiche-requisito{
   background:var(--rojo-advertencia);
   padding:20px;
@@ -101,7 +133,6 @@ body.dark .afiche-requisito{
   font-size:1.5em;
   margin-bottom:20px;
 }
-/* CAMBIO: CLASE PARA PODER IDENTIFICARLA EN JS */
 .total-semestre{
   text-align:right;
   font-weight:700;
@@ -115,6 +146,7 @@ body.dark .total-semestre{color:#ff9f43;}
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:18px;
 }
+/* Estilo de las tarjetas de las materias */
 .card{
   border-radius:14px;
   padding:18px;
@@ -130,13 +162,11 @@ body.dark .card{
 .card.locked{
   background:var(--bloqueado) !important;
   opacity:0.6;
-  /* pointer-events:none; */ /* Lo quitamos para permitir ver el mensaje de bloqueo y completar B2 */
   border: 3px dashed #999;
 }
 .card strong{font-size:1.1em; display:block; margin-bottom:8px;}
 .card small{font-size:0.85em; opacity:0.8; display:block; margin-bottom:6px;}
 .card input{
-  width:100%;
   margin:6px 0;
   padding:8px;
   border-radius:8px;
@@ -150,13 +180,13 @@ body.dark .card input{
   color:var(--text-dark);
   border-color:#5a375c;
 }
-/* CAMBIO: Permitir que los inputs de las electivas/énfasis tengan más ancho */
-.card .nombre{
+/* Ajustes para inputs de Electivas/Énfasis */
+.card .codigo, .card .nombre {
     width: calc(100% - 16px);
 }
 .card input[type=number]{
   text-align:center;
-  width: 50px; /* Ancho fijo para créditos */
+  width: 50px; 
   margin-left: 5px;
 }
 .amarillo{background:var(--amarillo);}
@@ -171,27 +201,6 @@ body.dark .card input{
   font-size:0.9em;
   margin-top:10px;
 }
-
-/* Nuevo estilo para el requisito B2 */
-#b2-status-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 15px;
-    font-weight: 600;
-}
-#b2-status {
-    margin-left: 10px;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: #f0f0f0;
-    color: #333;
-}
-#b2-status.complete {
-    background: #4CAF50;
-    color: white;
-}
-
 </style>
 </head>
 <body>
@@ -401,13 +410,13 @@ body.dark .card input{
 // Créditos requeridos (Regla 6)
 const REQUERIDOS = {
     TOTAL: 160,
-    CORE: 113, // Incluye Ciencias Básicas, Ingeniería y Formación Humana
+    CORE: 113, 
     ELECTIVAS: 8,
     COMPLEMENTARIAS: 6,
     ENFASIS: 11
 };
 
-// Asignar los valores requeridos en la carga inicial
+// Asignar los valores requeridos en la carga inicial (Denominadores)
 document.getElementById('cr-total').nextElementSibling.textContent = REQUERIDOS.TOTAL;
 document.getElementById('cr-elec').nextElementSibling.textContent = REQUERIDOS.ELECTIVAS;
 document.getElementById('cr-comp').nextElementSibling.textContent = REQUERIDOS.COMPLEMENTARIAS;
@@ -440,7 +449,6 @@ function updateCredits() {
         totalLlevado += currentCreditos;
 
         if (tipo === 'C_BASICAS' || tipo === 'INGENIERIA' || tipo === 'HUMANA' || tipo === 'PROYECTO_ENF') {
-            // El Proyecto de Grado/Planeación cuenta para el núcleo de ingeniería
             coreLlevado += currentCreditos;
         } else if (tipo === 'ELECTIVA_GEN') {
             elecLlevado += currentCreditos;
@@ -474,9 +482,9 @@ function updateCredits() {
         semestreDiv.querySelector('.semestre-total-creditos').textContent = semestreTotal;
     });
 
-    // 5. Bloqueos especiales (Regla 7)
+    // 5. Bloqueos especiales
 
-    // Bloqueo Tecnologías Digitales Emergentes (TDE)
+    // Bloqueo TDE (45 Créditos Núcleo)
     const tdeCard = document.getElementById('tde');
     if (coreLlevado >= 45) {
         tdeCard.classList.remove('locked');
@@ -488,33 +496,32 @@ function updateCredits() {
         tdeCard.querySelector('.lock-msg').style.display = 'block';
     }
 
-    // Bloqueo Planeación de Proyecto Final (PPF) - Requisito Inglés B2
+    // Bloqueo PPF (Requisito Inglés B2)
     const ppfCard = document.getElementById('ppf');
     const b2Complete = document.getElementById('b2-complete').checked;
+    const ppfLockMsg = ppfCard.querySelector('.lock-msg');
     const b2StatusSpan = document.getElementById('b2-status');
 
     if (b2Complete) {
         ppfCard.classList.remove('locked');
-        ppfCard.querySelector('.lock-msg').style.display = 'none';
+        ppfLockMsg.style.display = 'none';
         b2StatusSpan.textContent = 'COMPLETO';
         b2StatusSpan.classList.add('complete');
     } else {
         ppfCard.classList.add('locked');
-        ppfCard.querySelector('.lock-msg').style.display = 'block';
+        ppfLockMsg.style.display = 'block';
         b2StatusSpan.textContent = 'PENDIENTE';
         b2StatusSpan.classList.remove('complete');
     }
 }
 
-// Ejecutar al cargar
+// Ejecutar al cargar y en cada cambio
 document.addEventListener('DOMContentLoaded', updateCredits);
-
-// Ejecutar en cada cambio de input de créditos editables
 document.querySelectorAll('input.creditos').forEach(input => {
     input.addEventListener('input', updateCredits);
 });
-
-// Nota: Las validaciones de créditos requeridos (ej. 113/113) son solo informativas. Las reglas complejas (ej. 6 créditos del mismo departamento) requerirían una base de datos.
+// También se debe escuchar el cambio en el checkbox de B2
+document.getElementById('b2-complete').addEventListener('change', updateCredits);
 </script>
 
 </body>
