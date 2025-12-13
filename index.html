@@ -220,13 +220,13 @@ const CREDITOS_TOTAL_CORE = 113;
 const CREDITOS_TOTAL_ELECTIVAS = 8;
 const CREDITOS_TOTAL_COMPLEMENTARIAS = 6;
 const CREDITOS_TOTAL_ENFASIS = 11;
-const CREDITOS_MIN_TDE = 45; // Requisito estricto para TDE
+const CREDITOS_MIN_TDE = 45; // Requisito estricto para TDE (Tecnologías Digitales Emergentes)
 
 const STORAGE_KEY_ESTADO = 'planEstudiosEstado';
 const STORAGE_KEY_EDITABLES = 'planEstudiosEditables';
 
 // ================================
-// LISTADO DE MATERIAS Y CÓDIGOS
+// LISTADO DE MATERIAS Y CÓDIGOS (INCLUYE TODAS LAS CORRECCIONES DE PRERREQUISITOS)
 // ================================
 const materias = {
   // CIENCIAS BÁSICAS (Amarillo Bebé)
@@ -249,11 +249,11 @@ const materias = {
   'GFTI':{nombre:'Gestión Financiera de Proyectos de TI',codigo:34816,creditos:2,pre:[],abre:['GPI'],color:'rosado',tipo:'ING'},
   'PDI':{nombre:'Proyecto de Diseño en Ingeniería',codigo:33733,creditos:2,pre:['II'],abre:['PIE','ST'],color:'rosado',tipo:'ING'},
   'AOC':{nombre:'Arquitectura y Organización del Computador',codigo:34580,creditos:2,pre:['IP'],abre:['SO'],color:'rosado',tipo:'ING'},
-  'BD':{nombre:'Bases de Datos',codigo:33700,creditos:4,pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado',tipo:'ING'}, // SI está en abre (concurrencia)
+  'BD':{nombre:'Bases de Datos',codigo:33700,creditos:4,pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado',tipo:'ING'},
   'ADS':{nombre:'Análisis y Diseño de Software',codigo:34805,creditos:3,pre:['PA'],abre:['FIS','ISD'],color:'rosado',tipo:'ING'},
   'CR':{nombre:'Comunicaciones y Redes',codigo:4190,creditos:4,pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado',tipo:'ING'},
   'EDT':{nombre:'Estructuras de Datos',codigo:4196,creditos:3,pre:['LMD','PA'],abre:['IA','AA'],color:'rosado',tipo:'ING'},
-  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // BD ya no es prerreq (concurrencia)
+  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, 
   'GPI':{nombre:'Gestión de Proyectos de Innovación y Emprendimiento',codigo:34803,creditos:3,pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado',tipo:'ING'},
   'FIS':{nombre:'Fundamentos de Ingeniería de Software',codigo:34806,creditos:3,pre:['ADS'],abre:['ICM','PSU'],color:'rosado',tipo:'ING'},
   'SO':{nombre:'Sistemas Operativos',codigo:4085,creditos:3,pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado',tipo:'ING'},
@@ -264,8 +264,8 @@ const materias = {
   'DW':{nombre:'Desarrollo Web',codigo:34807,creditos:3,pre:['BD','CR','TC'],abre:['AS'],color:'rosado',tipo:'ING'},
   'ICM':{nombre:'Introducción a la Computación Móvil',codigo:34808,creditos:2,pre:['BD','CR','FIS'],abre:['AS'],color:'rosado',tipo:'ING'},
   'IA':{nombre:'Introducción a la Inteligencia Artificial',codigo:4084,creditos:3,pre:['EDT'],abre:[],color:'rosado',tipo:'ING'},
-  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:['PG'],color:'rosado',tipo:'ING'}, // PG está en abre (concurrencia)
-  'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE},
+  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:['PG'],color:'rosado',tipo:'ING'},
+  'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE}, // Requiere 45 créditos de Núcleo
   'GETI':{nombre:'Gerencia Estratégica de TI',codigo:34804,creditos:2,pre:['PIE'],abre:[],color:'rosado',tipo:'ING'},
   // FORMACIÓN HUMANA (Azul Bebé)
   'ST':{nombre:'Significación Teológica',codigo:2544,creditos:2,pre:['PDI'],abre:['PSU'],color:'azul',tipo:'HUM'},
@@ -474,8 +474,6 @@ function construirPlan(){
             <p>Requisito: **${mat.nombre}**</p>
             <small>Este requisito abre ${mat.abre.join(', ')}.</small>
         `;
-        // NO se le pone el listener para toggleMateria aquí ya que es un "afiche"
-        // PERO el código anterior SÍ lo tenía. Lo mantendré para que funcione igual:
         card.addEventListener('click',()=>toggleMateria(id,card, true));
         card.querySelector('p').style.margin = '5px 0';
 
