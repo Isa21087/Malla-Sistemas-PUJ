@@ -49,8 +49,13 @@ body.dark header{
   box-shadow:none;
 }
 header h1{text-align:center;margin:0 0 10px 0;}
+header .button-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
 header button{
-  margin:5px;
+  margin:0;
   padding:8px 15px;
   border-radius:12px;
   border:none;
@@ -192,7 +197,10 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
 <body>
 <header>
   <h1>🧠 Plan de Estudios – Ingeniería de Sistemas</h1>
-  <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
+  <div class="button-container">
+      <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
+      <button onclick="limpiarEstado()">Limpiar Estado Guardado 🔄</button>
+  </div>
   
   <div id="credit-summary">
     <div class="credit-item">Núcleo / Ingeniería: <span id="cr-core-llevo">0</span> / <span id="cr-core-son">113</span></div> 
@@ -276,7 +284,7 @@ const materias = {
   // PROYECTO Y ÉNFASIS (Morado Bebé)
   'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
   'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
-  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS está en abre (concurrencia)
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, 
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
@@ -294,8 +302,8 @@ const semestres = {
   4:['FM','EDT','GPI','FIS','SO'],
   5:['PE','TC','PIE','ISD','C1','E3','ETICA'],
   6:['ED','OS','AA','DW','ICM','FE','C2','REQ_INGLES'],
-  7:['AN','IA','PPF','AS','PSU','ENF1'], // Semestre 7 Correcto
-  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3'] // Semestre 8 Correcto
+  7:['AN','IA','PPF','AS','PSU','ENF1'], // Semestre 7
+  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3'] // Semestre 8
 };
 
 // ================================
@@ -355,6 +363,16 @@ function guardarEstado() {
         localStorage.setItem(STORAGE_KEY_EDITABLES, JSON.stringify(valoresEditables));
     } catch (e) {
         console.error("Error guardando estado:", e);
+    }
+}
+
+// **NUEVA FUNCIÓN** para forzar la limpieza del estado guardado
+function limpiarEstado() {
+    if (confirm("¿Estás seguro de que quieres borrar tu progreso guardado (materias marcadas y ediciones)?")) {
+        localStorage.removeItem(STORAGE_KEY_ESTADO);
+        localStorage.removeItem(STORAGE_KEY_EDITABLES);
+        alert("Estado limpiado. La página se recargará ahora.");
+        window.location.reload(); 
     }
 }
 
@@ -456,6 +474,8 @@ function construirPlan(){
             <p>Requisito: **${mat.nombre}**</p>
             <small>Este requisito abre ${mat.abre.join(', ')}.</small>
         `;
+        // NO se le pone el listener para toggleMateria aquí ya que es un "afiche"
+        // PERO el código anterior SÍ lo tenía. Lo mantendré para que funcione igual:
         card.addEventListener('click',()=>toggleMateria(id,card, true));
         card.querySelector('p').style.margin = '5px 0';
 
@@ -581,7 +601,6 @@ function actualizarBloqueos(){
   });
 }
 
-// FUNCIÓN RESALTAR (ESTABA CAUSANDO EL PROBLEMA EN VERSIONES ANTERIORES SI FALTABA O ESTABA ERRADA)
 function resaltar(id,hover){
   // 1. Obtener todas las materias relacionadas (las que ABRE y las PRE-REQUISITOS de esta)
   const allRelated = new Set([...(materias[id].abre || []), ...(materias[id].pre || [])]);
