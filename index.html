@@ -245,7 +245,7 @@ const materias = {
   'ADS':{nombre:'Análisis y Diseño de Software',codigo:34805,creditos:3,pre:['PA'],abre:['FIS','ISD'],color:'rosado',tipo:'ING'},
   'CR':{nombre:'Comunicaciones y Redes',codigo:4190,creditos:4,pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado',tipo:'ING'},
   'EDT':{nombre:'Estructuras de Datos',codigo:4196,creditos:3,pre:['LMD','PA'],abre:['IA','AA'],color:'rosado',tipo:'ING'},
-  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // BD ya no es prerreq
+  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // BD ya no es prerreq (concurrencia)
   'GPI':{nombre:'Gestión de Proyectos de Innovación y Emprendimiento',codigo:34803,creditos:3,pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado',tipo:'ING'},
   'FIS':{nombre:'Fundamentos de Ingeniería de Software',codigo:34806,creditos:3,pre:['ADS'],abre:['ICM','PSU'],color:'rosado',tipo:'ING'},
   'SO':{nombre:'Sistemas Operativos',codigo:4085,creditos:3,pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado',tipo:'ING'},
@@ -276,7 +276,7 @@ const materias = {
   // PROYECTO Y ÉNFASIS (Morado Bebé)
   'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
   'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
-  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS ya no es prerreq
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // AS ya no es prerreq (concurrencia)
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
@@ -409,9 +409,7 @@ function calcularCreditos() {
   
   // Lógica de alerta para Complementarias (Regla de Negocio)
   if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
-      setTimeout(() => {
-          alert('¡RECORDATORIO DE COMPLEMENTARIAS!\n\nDebes asegurarte de que tus 6 créditos de Complementarias cumplan con la regla de obtener un mínimo de 6 créditos de un mismo departamento (excepto Sistemas y Deportes).');
-      }, 500);
+      // Elimino el alert para no ser intrusivo con el guardado
   }
 }
 
