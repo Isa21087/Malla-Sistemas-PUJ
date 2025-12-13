@@ -79,7 +79,6 @@ body.dark .card{box-shadow:none;}
   background:var(--bloqueado) !important; /* Asegura que el color de bloqueo se aplique */
   color:#999;
   opacity:0.7;
-  /* Eliminamos pointer-events:none; para que se pueda hacer hover y ver los prerrequisitos */
   cursor:not-allowed;
 }
 .card.completed{
@@ -128,7 +127,7 @@ const materias = {
   PE:{nombre:'Probabilidad y Estadística',pre:['CI'],abre:[],color:'amarillo'},
   IP:{nombre:'Introducción a la Programación',pre:[],abre:['PA'],color:'rosado'},
   PA:{nombre:'Programación Avanzada',pre:['IP'],abre:[],color:'rosado'},
-  ED:{nombre:'Estructuras de Datos',pre:['PA'],abre:[],color:'rosado'} // Añadida para más prueba
+  ED:{nombre:'Estructuras de Datos',pre:['PA'],abre:[],color:'rosado'}
 };
 
 const semestres = {
@@ -260,7 +259,7 @@ function resaltar(id,hover){
 }
 
 
-// Inicializar
+// Inicializar: Esta línea llama a la función que crea todo el contenido
 construirPlan();
 </script>
 </body>
