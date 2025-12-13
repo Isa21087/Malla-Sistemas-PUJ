@@ -285,7 +285,7 @@ const materias = {
 };
 
 // ================================
-// SEMESTRES (del 1 al 8) - ESTÁN COMPLETOS Y CORRECTOS AQUÍ
+// SEMESTRES (del 1 al 8) - DEFINICIÓN COMPLETA Y CORRECTA
 // ================================
 const semestres = {
   1:['CD','LMD','IP','PS','II','FSI'],
@@ -294,8 +294,8 @@ const semestres = {
   4:['FM','EDT','GPI','FIS','SO'],
   5:['PE','TC','PIE','ISD','C1','E3','ETICA'],
   6:['ED','OS','AA','DW','ICM','FE','C2','REQ_INGLES'],
-  7:['AN','IA','PPF','AS','PSU','ENF1'],
-  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3']
+  7:['AN','IA','PPF','AS','PSU','ENF1'], // Semestre 7 Correcto
+  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3'] // Semestre 8 Correcto
 };
 
 // ================================
@@ -410,9 +410,9 @@ function calcularCreditos() {
 
 function construirPlan(){
   contenedor.innerHTML='';
-  // Bucle verificado para 8 iteraciones (1 a 8)
+  // Bucle **Garantizado** para 8 iteraciones (1 a 8)
   for(let s=1;s<=8;s++){ 
-    if (!semestres[s]) continue; // Esto nunca debería pasar con la definición actual
+    if (!semestres[s]) continue; 
 
     const año = Math.ceil(s / 2);
     const div = document.createElement('div');
@@ -581,14 +581,19 @@ function actualizarBloqueos(){
   });
 }
 
+// FUNCIÓN RESALTAR (ESTABA CAUSANDO EL PROBLEMA EN VERSIONES ANTERIORES SI FALTABA O ESTABA ERRADA)
 function resaltar(id,hover){
+  // 1. Obtener todas las materias relacionadas (las que ABRE y las PRE-REQUISITOS de esta)
   const allRelated = new Set([...(materias[id].abre || []), ...(materias[id].pre || [])]);
+  
+  // 2. Encontrar materias para las cuales la materia actual (id) es PRERREQUISITO
   Object.keys(materias).forEach(mId => {
     if (materias[mId].pre && materias[mId].pre.includes(id)) {
       allRelated.add(mId);
     }
   });
 
+  // 3. Aplicar/Remover el resalte a todas las tarjetas relacionadas
   document.querySelectorAll('.card').forEach(c=>{
     if(c.dataset.id !== id && allRelated.has(c.dataset.id)) {
       c.classList.toggle('related',hover);
