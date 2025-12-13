@@ -6,122 +6,139 @@
 <title>Plan de Estudios – Ingeniería de Sistemas</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* =================== COLORES SUAVES "BEBÉ" =================== */
 :root{
-  --amarillo:#FFFDD0;     /* Amarillo Bebé - Ciencias básicas */
-  --rosado:#FFC0CB;       /* Rosado Bebé - Ingeniería y programación */
-  --azul:#ADD8E6;         /* Azul Bebé - Formación humana */
-  --verde:#C1E1C1;        /* Verde Bebé Tierno - Electivas generales */
-  --morado:#E6E6FA;       /* Morado Bebé - Proyecto final y énfasis */
-  --azulfuerte:#AEC6CF;   /* Azul fuerte - Complementarias */
+  --amarillo:#FFFDD0;
+  --rosado:#FFC0CB;
+  --azul:#ADD8E6;
+  --verde:#C1E1C1;
+  --morado:#E6E6FA;
+  --azulfuerte:#AEC6CF;
   --rojo-advertencia:#FFA07A;
-  --bloqueado:#F0F0F0;
+  --bloqueado:#E0E0E0;
   --bg-dark:#2c1b2f;
   --text-dark:#fcdde1;
   --card-dark:#4a284c;
+  --card-light:#ffffff;
 }
-
-/* =================== ESTILOS GENERALES =================== */
 body{
   font-family:'Poppins',sans-serif;
   margin:0;
   padding:20px;
   background:#fff0f5;
   color:#333;
-  transition: background .5s,color .5s;
+  transition: background .5s, color .5s;
 }
 body.dark{
   background:var(--bg-dark);
   color:var(--text-dark);
 }
 header{
-  background:white;
+  background:var(--card-light);
   border-radius:18px;
   padding:20px;
   margin-bottom:25px;
   box-shadow:0 8px 20px rgba(0,0,0,.08);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  text-align:center;
 }
-body.dark header{
-  background:var(--card-dark);
-  box-shadow:none;
-}
-header h1{text-align:center;margin:0 0 10px 0;}
-header button{
-  margin:5px;
-  padding:8px 15px;
-  border-radius:12px;
+body.dark header{background:var(--card-dark); box-shadow:none;}
+button{
+  margin:10px 5px;
+  padding:10px 18px;
   border:none;
+  border-radius:12px;
   cursor:pointer;
   background:#f0f0f0;
-  transition:background .3s;
+  font-weight:600;
 }
-body.dark header button{background:#5a375c;color:var(--text-dark);}
-
-/* Contenedor de Créditos */
-#credit-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  width: 100%;
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid #eee;
+body.dark button{background:#5a375c; color:var(--text-dark);}
+#credit-summary{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+  margin-top:15px;
+  padding-top:15px;
+  border-top:1px solid #eee;
 }
-body.dark #credit-summary {border-top: 1px solid #5a375c;}
-.credit-item {
-  padding: 8px 15px;
-  border-radius: 8px;
-  background: #f9f9f9;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+body.dark #credit-summary{border-top:1px solid #5a375c;}
+.credit-item{
+  background:#f9f9f9;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  box-shadow:0 2px 5px rgba(0,0,0,.05);
 }
-body.dark .credit-item {background:#5a375c; color:var(--text-dark);}
-
-.ano {margin-bottom:40px;}
-.ano h2 {font-size:1.6em; text-align:center; margin-bottom:20px;}
-.semestre {margin-bottom:30px;}
-.semestre h3 {font-size:1.4em; margin-bottom:15px; text-align:center;}
-.total-semestre {text-align:right; font-weight:600; margin-top:10px; font-size:1.1em;}
-
+body.dark .credit-item{background:#5a375c;}
+.afiche-requisito{
+  background:var(--rojo-advertencia);
+  padding:20px;
+  border-radius:15px;
+  border:3px solid #ff4500;
+  margin:30px 0;
+  font-weight:700;
+  text-align:center;
+  box-shadow:0 4px 15px rgba(255,69,0,.3);
+}
+body.dark .afiche-requisito{
+  background:#8b0000;
+  color:var(--text-dark);
+  border-color:#ff4500;
+}
+.ano{
+  margin-bottom:50px;
+}
+.ano h2{
+  text-align:center;
+  font-size:1.8em;
+  margin-bottom:30px;
+}
+.semestre{
+  margin-bottom:40px;
+}
+.semestre h3{
+  text-align:center;
+  font-size:1.5em;
+  margin-bottom:20px;
+}
+.total-semestre{
+  text-align:right;
+  font-weight:700;
+  font-size:1.2em;
+  margin-top:15px;
+  color:#d35400;
+}
+body.dark .total-semestre{color:#ff9f43;}
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:15px;
+  gap:18px;
 }
 .card{
-  border-radius:12px;
-  padding:15px;
-  box-shadow:0 3px 10px rgba(0,0,0,.1);
-  transition: transform .3s, opacity .3s, box-shadow .3s, background .3s;
-  display:flex;
-  flex-direction:column;
-  min-height:120px;
-  justify-content:space-between;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  transition:transform .3s, box-shadow .3s;
+  background:var(--card-light);
 }
-body.dark .card {box-shadow:none;}
+body.dark .card{
+  background:#3a1f3d;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.card:hover{transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,.15);}
 .card.locked{
   background:var(--bloqueado) !important;
-  opacity:0.7;
-  cursor:not-allowed;
+  opacity:0.6;
+  pointer-events:none;
 }
-.card.completed{
-  outline:4px solid #4CAF50;
-  box-shadow:0 5px 15px rgba(0,128,0,.2);
-  transform:scale(1.03);
-}
+.card strong{font-size:1.1em; display:block; margin-bottom:8px;}
+.card small{font-size:0.85em; opacity:0.8; display:block; margin-bottom:6px;}
 .card input{
   width:100%;
-  border:1px solid #ddd;
-  padding:4px;
-  margin:4px 0;
-  border-radius:5px;
+  margin:6px 0;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
   font-family:inherit;
-  font-size:13px;
   background:white;
   color:#333;
 }
@@ -130,35 +147,20 @@ body.dark .card input{
   color:var(--text-dark);
   border-color:#5a375c;
 }
-.card input[type="number"] {
-  max-width:60px;
+.card input[type=number]{
   text-align:center;
 }
-.card small{font-size:11px;opacity:.8;display:block;margin-bottom:5px;}
-
-/* Clases de color */
 .amarillo{background:var(--amarillo);}
 .rosado{background:var(--rosado);}
 .azul{background:var(--azul);}
 .verde{background:var(--verde);}
 .morado{background:var(--morado);}
 .azulfuerte{background:var(--azulfuerte);}
-
-/* Advertencia Inglés B2 */
-.afiche-requisito {
-  background: var(--rojo-advertencia) !important;
-  cursor: default;
-  box-shadow: 0 4px 12px rgba(255, 160, 122, 0.5);
-  border: 3px solid #ff4500;
-  color: #333 !important;
-  font-weight: bold;
-  text-align: center;
-  grid-column: 1 / -1;
-}
-body.dark .afiche-requisito {
-  background: #8b0000 !important;
-  color: var(--text-dark) !important;
-  border: 3px solid #ff4500;
+.lock-msg{
+  color:#c0392b;
+  font-weight:bold;
+  font-size:0.9em;
+  margin-top:10px;
 }
 </style>
 </head>
@@ -169,245 +171,242 @@ body.dark .afiche-requisito {
   <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
 
   <div id="credit-summary">
-    <div class="credit-item">Carrera total: <span id="cr-total-llevo">0</span> / <span id="cr-total-son">160</span></div>
-    <div class="credit-item">Electivas: <span id="cr-electivas-llevo">0</span> / <span id="cr-electivas-son">8</span></div>
-    <div class="credit-item">Complementarias: <span id="cr-comp-llevo">0</span> / <span id="cr-comp-son">6</span></div>
-    <div class="credit-item">Énfasis: <span id="cr-enf-llevo">0</span> / <span id="cr-enf-son">11</span></div>
+    <div class="credit-item">Carrera total: <span id="cr-total">0</span> / 160</div>
+    <div class="credit-item">Electivas: <span id="cr-elec">0</span> / 8</div>
+    <div class="credit-item">Complementarias: <span id="cr-comp">0</span> / 6</div>
+    <div class="credit-item">Énfasis: <span id="cr-enf">0</span> / 11</div>
+    <div class="credit-item">Núcleo: <span id="cr-core">0</span> / 113</div>
   </div>
 </header>
 
+<div class="afiche-requisito">
+  ⚠️ ADVERTENCIA IMPORTANTE<br>
+  El requisito de Inglés B2 debe completarse a más tardar en el Semestre 6.<br>
+  Es prerrequisito obligatorio para cursar Planeación de Proyecto Final.
+</div>
+
 <main>
 
-  <!-- Advertencia permanente Inglés B2 -->
-  <div class="grid">
-    <div class="card afiche-requisito">
-      <strong>ADVERTENCIA IMPORTANTE</strong>
-      <p>El requisito de Inglés B2 debe completarse a más tardar en el Semestre 6.<br>
-      Es prerrequisito obligatorio para cursar Planeación de Proyecto Final.</p>
+<!-- AÑO 1 -->
+<div class="ano">
+  <h2>🧭 AÑO 1</h2>
+
+  <div class="semestre">
+    <h3>SEMESTRE 1</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Cálculo Diferencial</strong><small>1295</small><p>3 créditos</p></div>
+      <div class="card amarillo" data-core="3"><strong>Lógica y Matemáticas Discretas</strong><small>33518</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Introducción a la Programación</strong><small>33698</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Pensamiento Sistémico</strong><small>4075</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Introducción a la Ingeniería</strong><small>33763</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Fundamentos Seguridad de la Información</strong><small>34809</small><p>2 créditos</p></div>
     </div>
+    <div class="total-semestre">Total: 16 CRÉDITOS</div>
   </div>
 
-  <!-- AÑO 1 -->
-  <div class="ano">
-    <h2>🧭 AÑO 1</h2>
-
-    <div class="semestre">
-      <h3>SEMESTRE 1</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Cálculo Diferencial</strong><small>1295</small><p>3 créditos</p></div>
-        <div class="card amarillo"><strong>Lógica y Matemáticas Discretas</strong><small>33518</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Introducción a la Programación</strong><small>33698</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Pensamiento Sistémico</strong><small>4075</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Introducción a la Ingeniería</strong><small>33763</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Fundamentos Seguridad de la Información</strong><small>34809</small><p>2 créditos</p></div>
+  <div class="semestre">
+    <h3>SEMESTRE 2</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Cálculo Integral</strong><small>1297</small><p>3 créditos</p></div>
+      <div class="card amarillo" data-core="3"><strong>Álgebra Lineal</strong><small>1290</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Programación Avanzada</strong><small>33699</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Gestión Financiera de Proyectos de TI</strong><small>34816</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Proyecto de Diseño en Ingeniería</strong><small>33733</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Arquitectura y Organización del Computador</strong><small>34580</small><p>2 créditos</p></div>
+      <div class="card verde">
+        <strong>• Electiva</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre de la electiva">
+        <input type="number" class="creditos elec-cred" min="1" value="3">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">16</span> CRÉDITOS</div>
     </div>
+    <div class="total-semestre">Total: 18 CRÉDITOS</div>
+  </div>
+</div>
 
-    <div class="semestre">
-      <h3>SEMESTRE 2</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Cálculo Integral</strong><small>1297</small><p>3 créditos</p></div>
-        <div class="card amarillo"><strong>Álgebra Lineal</strong><small>1290</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Programación Avanzada</strong><small>33699</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Gestión Financiera de Proyectos de TI</strong><small>34816</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Proyecto de Diseño en Ingeniería</strong><small>33733</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Arquitectura y Organización del Computador</strong><small>34580</small><p>2 créditos</p></div>
-        <div class="card verde">
-          <strong>Electiva</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-          Créditos: <input type="number" class="creditos electiva-cred" min="1" value="3">
-        </div>
+<!-- AÑO 2 -->
+<div class="ano">
+  <h2>🧭 AÑO 2</h2>
+
+  <div class="semestre">
+    <h3>SEMESTRE 3</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Cálculo Vectorial</strong><small>1299</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="4"><strong>Bases de Datos</strong><small>33700</small><p>4 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Análisis y Diseño de Software</strong><small>34805</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="4"><strong>Comunicaciones y Redes</strong><small>4190</small><p>4 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Significación teológica</strong><small>2544</small><p>2 créditos</p></div>
+      <div class="card verde">
+        <strong>• Electiva</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre de la electiva">
+        <input type="number" class="creditos elec-cred" min="1" value="2">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">18</span> CRÉDITOS</div>
     </div>
+    <div class="total-semestre">Total: 18 CRÉDITOS</div>
   </div>
 
-  <!-- AÑO 2 -->
-  <div class="ano">
-    <h2>🧭 AÑO 2</h2>
-
-    <div class="semestre">
-      <h3>SEMESTRE 3</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Cálculo Vectorial</strong><small>1299</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Bases de Datos</strong><small>33700</small><p>4 créditos</p></div>
-        <div class="card rosado"><strong>Análisis y Diseño de Software</strong><small>34805</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Comunicaciones y Redes</strong><small>4190</small><p>4 créditos</p></div>
-        <div class="card azul"><strong>Significación teológica</strong><small>2544</small><p>2 créditos</p></div>
-        <div class="card verde">
-          <strong>Electiva</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-          Créditos: <input type="number" class="creditos electiva-cred" min="1" value="2">
-        </div>
-      </div>
-      <div class="total-semestre">Total: <span class="sem-total">18</span> CRÉDITOS</div>
+  <div class="semestre">
+    <h3>SEMESTRE 4</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Física Mecánica</strong><small>1340</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Estructuras de Datos</strong><small>4196</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Sistemas de Información</strong><small>4082</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Gestión de Proyectos de Innovación y Emprendimiento de TI</strong><small>34803</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Fundamentos de Ingeniería de Software</strong><small>34806</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Sistemas Operativos</strong><small>4085</small><p>3 créditos</p></div>
     </div>
+    <div class="total-semestre">Total: 18 CRÉDITOS</div>
+  </div>
+</div>
 
-    <div class="semestre">
-      <h3>SEMESTRE 4</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Física Mecánica</strong><small>1340</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Estructuras de Datos</strong><small>4196</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Sistemas de Información</strong><small>4082</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Gestión de Proyectos de Innovación y Emprendimiento de TI</strong><small>34803</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Fundamentos de Ingeniería de Software</strong><small>34806</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Sistemas Operativos</strong><small>4085</small><p>3 créditos</p></div>
+<!-- AÑO 3 -->
+<div class="ano">
+  <h2>🧭 AÑO 3</h2>
+
+  <div class="semestre">
+    <h3>SEMESTRE 5</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Probabilidad y Estadística</strong><small>33732</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Teoría de la Computación</strong><small>34801</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Proyecto de Innovación y Emprendimiento</strong><small>34810</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Introducción a los Sistemas Distribuidos</strong><small>22586</small><p>2 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Constitución y Derecho Civil</strong><small>16143</small><p>2 créditos</p></div>
+      <div class="card azulfuerte">
+        <strong>• Complementaria</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre de la complementaria">
+        <input type="number" class="creditos comp-cred" min="1" value="3">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">18</span> CRÉDITOS</div>
+      <div class="card verde">
+        <strong>• Electiva</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre de la electiva">
+        <input type="number" class="creditos elec-cred" min="1" value="3">
+      </div>
     </div>
+    <div class="total-semestre">Total: 18 CRÉDITOS</div>
   </div>
 
-  <!-- AÑO 3 -->
-  <div class="ano">
-    <h2>🧭 AÑO 3</h2>
-
-    <div class="semestre">
-      <h3>SEMESTRE 5</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Probabilidad y Estadística</strong><small>33732</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Teoría de la Computación</strong><small>34801</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Proyecto de Innovación y Emprendimiento</strong><small>34810</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Introducción a los Sistemas Distribuidos</strong><small>22586</small><p>2 créditos</p></div>
-        <div class="card azul"><strong>Constitución y Derecho Civil</strong><small>16143</small><p>2 créditos</p></div>
-        <div class="card azulfuerte">
-          <strong>Complementaria</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-          Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
-        </div>
-        <div class="card verde">
-          <strong>Electiva</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre de la electiva">
-          Créditos: <input type="number" class="creditos electiva-cred" min="1" value="3">
-        </div>
+  <div class="semestre">
+    <h3>SEMESTRE 6</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Ecuaciones Diferenciales</strong><small>1300</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Optimización y Simulación</strong><small>34866</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Análisis de Algoritmos</strong><small>3194</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Desarrollo Web</strong><small>34807</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Introducción a la Computación Móvil</strong><small>34808</small><p>2 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Fe y compromiso del ingeniero</strong><small>2476</small><p>2 créditos</p></div>
+      <div class="card azulfuerte">
+        <strong>• Complementaria</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre de la complementaria">
+        <input type="number" class="creditos comp-cred" min="1" value="3">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">18</span> CRÉDITOS</div>
     </div>
+    <div class="total-semestre">Total: 17 CRÉDITOS</div>
+  </div>
+</div>
 
-    <div class="semestre">
-      <h3>SEMESTRE 6</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Ecuaciones Diferenciales</strong><small>1300</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Optimización y Simulación</strong><small>34866</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Análisis de Algoritmos</strong><small>3194</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Desarrollo Web</strong><small>34807</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Introducción a la Computación Móvil</strong><small>34808</small><p>2 créditos</p></div>
-        <div class="card azul"><strong>Fe y compromiso del ingeniero</strong><small>2476</small><p>2 créditos</p></div>
-        <div class="card azulfuerte">
-          <strong>Complementaria</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre de la complementaria">
-          Créditos: <input type="number" class="creditos comp-cred" min="1" value="3">
-        </div>
+<!-- AÑO 4 -->
+<div class="ano">
+  <h2>🧭 AÑO 4</h2>
+
+  <div class="semestre">
+    <h3>SEMESTRE 7</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Análisis Numérico</strong><small>1291</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Introducción a la Inteligencia Artificial</strong><small>4084</small><p>3 créditos</p></div>
+      <div class="card morado" data-core="2"><strong>Planeación de Proyecto Final</strong><small>31339</small><p>2 créditos</p></div>
+      <div class="card rosado" data-core="3"><strong>Arquitectura de Software</strong><small>4185</small><p>3 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Proyecto Social Universitario</strong><small>5100</small><p>2 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Ética en la Era de la Información</strong><small>34863</small><p>2 créditos</p></div>
+      <div class="card morado">
+        <strong>• Énfasis</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre del énfasis">
+        <input type="number" class="creditos enf-cred" min="1" value="3">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">17</span> CRÉDITOS</div>
     </div>
+    <div class="total-semestre">Total: 18 CRÉDITOS</div>
   </div>
 
-  <!-- AÑO 4 -->
-  <div class="ano">
-    <h2>🧭 AÑO 4</h2>
-
-    <div class="semestre">
-      <h3>SEMESTRE 7</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Análisis Numérico</strong><small>1291</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Introducción a la Inteligencia Artificial</strong><small>4084</small><p>3 créditos</p></div>
-        <div class="card morado"><strong>Planeación de Proyecto Final</strong><small>31339</small><p>2 créditos</p></div>
-        <div class="card rosado"><strong>Arquitectura de Software</strong><small>4185</small><p>3 créditos</p></div>
-        <div class="card azul"><strong>Proyecto Social Universitario</strong><small>5100</small><p>2 créditos</p></div>
-        <div class="card azul"><strong>Ética en la Era de la Información</strong><small>34863</small><p>2 créditos</p></div>
-        <div class="card morado">
-          <strong>Énfasis</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-          Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
-        </div>
+  <div class="semestre">
+    <h3>SEMESTRE 8</h3>
+    <div class="grid">
+      <div class="card amarillo" data-core="3"><strong>Electiva de Ciencias Básicas</strong><small>—</small><p>3 créditos (fijos, no editable)</p></div>
+      <div class="card rosado locked" id="tde">
+        <strong>Tecnologías Digitales Emergentes</strong><small>34802</small><p>2 créditos</p>
+        <div class="lock-msg">Bloqueada hasta acumular 45 créditos del núcleo</div>
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">18</span> CRÉDITOS</div>
-    </div>
-
-    <div class="semestre">
-      <h3>SEMESTRE 8</h3>
-      <div class="grid">
-        <div class="card amarillo"><strong>Electiva de Ciencias Básicas</strong><small>—</small><p>3 créditos (créditos fijos)</p></div>
-        <div class="card rosado" id="tec-emergentes">
-          <strong>Tecnologías Digitales Emergentes</strong><small>34802</small><p>2 créditos</p>
-          <small class="lock-msg" style="color:#d00;font-weight:bold;display:none;">Bloqueada (requiere 45 créditos del núcleo)</small>
-        </div>
-        <div class="card morado"><strong>Proyecto de Grado</strong><small>34814</small><p>3 créditos</p></div>
-        <div class="card rosado"><strong>Gerencia Estratégica de TI</strong><small>34804</small><p>2 créditos</p></div>
-        <div class="card azul"><strong>Epistemología de la Ingeniería</strong><small>2356</small><p>2 créditos</p></div>
-        <div class="card morado">
-          <strong>Énfasis</strong>
-          <small>Código: <input type="text" class="codigo" placeholder="Código"></small>
-          Nombre: <input type="text" class="nombre" placeholder="Nombre del énfasis">
-          Créditos: <input type="number" class="creditos enf-cred" min="1" value="3">
-        </div>
+      <div class="card morado" data-core="3"><strong>Proyecto de Grado</strong><small>34814</small><p>3 créditos</p></div>
+      <div class="card rosado" data-core="2"><strong>Gerencia Estratégica de TI</strong><small>34804</small><p>2 créditos</p></div>
+      <div class="card azul" data-core="2"><strong>Epistemología de la Ingeniería</strong><small>2356</small><p>2 créditos</p></div>
+      <div class="card morado">
+        <strong>• Énfasis</strong>
+        <small>Código: <input type="text" class="codigo" placeholder="Ej: 12345"></small>
+        <input type="text" class="nombre" placeholder="Nombre del énfasis">
+        <input type="number" class="creditos enf-cred" min="1" value="3">
       </div>
-      <div class="total-semestre">Total: <span class="sem-total">15</span> CRÉDITOS</div>
     </div>
+    <div class="total-semestre">Total: 15 CRÉDITOS</div>
   </div>
+</div>
 
 </main>
 
 <script>
-// Cálculo automático de créditos y bloqueo de Tecnologías Digitales Emergentes
-function actualizarCreditos() {
-  // Créditos fijos del núcleo (todas las materias no editables)
-  const nucleoFijo = 113; // según regla estricta
+function updateCredits() {
+  let core = 0;
+  let elec = 0;
+  let comp = 0;
+  let enf = 0;
+
+  // Núcleo: suma de todos los data-core
+  document.querySelectorAll('[data-core]').forEach(el => {
+    core += parseInt(el.dataset.core) || 0;
+  });
 
   // Electivas
-  let electivas = 0;
-  document.querySelectorAll('.electiva-cred').forEach(input => {
-    electivas += parseInt(input.value) || 0;
+  document.querySelectorAll('.elec-cred').forEach(i => {
+    elec += parseInt(i.value) || 0;
   });
 
   // Complementarias
-  let complementarias = 0;
-  document.querySelectorAll('.comp-cred').forEach(input => {
-    complementarias += parseInt(input.value) || 0;
+  document.querySelectorAll('.comp-cred').forEach(i => {
+    comp += parseInt(i.value) || 0;
   });
 
   // Énfasis
-  let enfasis = 0;
-  document.querySelectorAll('.enf-cred').forEach(input => {
-    enfasis += parseInt(input.value) || 0;
+  document.querySelectorAll('.enf-cred').forEach(i => {
+    enf += parseInt(i.value) || 0;
   });
 
-  // Créditos cursados del núcleo (solo fijos, ya que no son editables)
-  const nucleoLlevados = nucleoFijo;
-
-  // Total carrera
-  const totalLlevados = nucleoLlevados + electivas + complementarias + enfasis;
-  const totalCarrera = 160; // 113 núcleo + 8 electivas + 6 complementarias + 11 énfasis + 3 electiva básica fija + otros ajustes = 160 aprox.
+  // Total carrera (núcleo + electivas + complementarias + énfasis + electiva básica fija ya incluida en núcleo)
+  const total = core + elec + comp + enf;
 
   // Actualizar contadores
-  document.getElementById('cr-total-llevo').textContent = totalLlevados;
-  document.getElementById('cr-electivas-llevo').textContent = electivas;
-  document.getElementById('cr-comp-llevo').textContent = complementarias;
-  document.getElementById('cr-enf-llevo').textContent = enfasis;
+  document.getElementById('cr-core').textContent = core;
+  document.getElementById('cr-elec').textContent = elec;
+  document.getElementById('cr-comp').textContent = comp;
+  document.getElementById('cr-enf').textContent = enf;
+  document.getElementById('cr-total').textContent = total;
 
-  // Bloqueo Tecnologías Digitales Emergentes: requiere 45 créditos del núcleo
-  const tecCard = document.getElementById('tec-emergentes');
-  const lockMsg = tecCard.querySelector('.lock-msg');
-  if (nucleoLlevados >= 45) {
-    tecCard.classList.remove('locked');
-    lockMsg.style.display = 'none';
+  // Bloqueo/desbloqueo de Tecnologías Digitales Emergentes
+  const tdeCard = document.getElementById('tde');
+  if (core >= 45) {
+    tdeCard.classList.remove('locked');
+    tdeCard.querySelector('.lock-msg').style.display = 'none';
   } else {
-    tecCard.classList.add('locked');
-    lockMsg.style.display = 'block';
+    tdeCard.classList.add('locked');
+    tdeCard.querySelector('.lock-msg').style.display = 'block';
   }
 }
 
-// Ejecutar al cargar y en cada cambio de inputs editables
-document.addEventListener('DOMContentLoaded', actualizarCreditos);
+// Ejecutar al cargar y en cada cambio
+document.addEventListener('DOMContentLoaded', updateCredits);
 document.querySelectorAll('input.creditos').forEach(input => {
-  input.addEventListener('input', actualizarCreditos);
+  input.addEventListener('input', updateCredits);
 });
 </script>
 
