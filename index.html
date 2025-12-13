@@ -37,7 +37,7 @@ header{
   margin-bottom:25px;
   box-shadow:0 8px 20px rgba(0,0,0,.08);
   display:flex;
-  flex-direction: column; /* Cambiado a columna para el contador */
+  flex-direction: column;
   align-items: center;
 }
 body.dark header{background:var(--card-dark);box-shadow:none;}
@@ -78,7 +78,6 @@ body.dark .credit-item {background:#5a375c; color:var(--text-dark);}
 .semestre h2{margin-bottom:12px}
 .grid{
   display:grid;
-  /* Ajuste de minmax para que quepan varias materias */
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
   gap:15px;
 }
@@ -110,7 +109,6 @@ body.dark .card{box-shadow:none;}
 .card strong{font-weight:700;}
 .card p {margin: 0; padding: 0;}
 .card input{
-  /* Estilos para los campos editables */
   width: 90%; 
   border:1px solid #ddd;
   padding:3px;
@@ -143,14 +141,17 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
 </head>
 <body>
 <header>
-  <h1>🧠 Plan de Estudios – Ingeniería de Sistemas</h1>
+  <h1>Plan de Estudios – Ingeniería de Sistemas</h1>
   <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
   
   <div id="credit-summary">
-    <div class="credit-item">Carrera Total: <span id="cr-total-llevo">0</span> / <span id="cr-total-son">140</span></div>
-    <div class="credit-item">Electivas: <span id="cr-electivas-llevo">0</span> / <span id="cr-electivas-faltan">9</span></div>
-    <div class="credit-item">Complementarias: <span id="cr-comp-llevo">0</span> / <span id="cr-comp-faltan">6</span></div>
-    <div class="credit-item">Énfasis: <span id="cr-enf-llevo">0</span> / <span id="cr-enf-faltan">6</span></div>
+    <div class="credit-item">Núcleo / Ingeniería: <span id="cr-core-llevo">0</span> / <span id="cr-core-son">113</span></div> 
+    
+    <div class="credit-item">Electivas: <span id="cr-electivas-llevo">0</span> / <span id="cr-electivas-son">8</span></div>
+    
+    <div class="credit-item">Complementarias: <span id="cr-comp-llevo">0</span> / <span id="cr-comp-son">6</span></div>
+    
+    <div class="credit-item">Énfasis: <span id="cr-enf-llevo">0</span> / <span id="cr-enf-son">11</span></div>
   </div>
 </header>
 
@@ -158,19 +159,19 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
 
 <script>
 // ================================
-// CONFIGURACIÓN CENTRAL
+// CONFIGURACIÓN CENTRAL DE CRÉDITOS
 // ================================
 
-// Definiciones de créditos base (ajustadas a tus totales)
-const CREDITOS_TOTAL_CARRERA = 140; 
-const CREDITOS_TOTAL_ELECTIVAS = 9;  // 3 (S2) + 2 (S3) + 3 (S5) + 1 (S8, Básicas) = 9
-const CREDITOS_TOTAL_COMPLEMENTARIAS = 6; // 3 (S5) + 3 (S6) = 6
-const CREDITOS_TOTAL_ENFASIS = 6; // 3 (S7) + 3 (S8) = 6
+// Totales definidos por el usuario
+const CREDITOS_TOTAL_CORE = 113;      // Núcleo / Ingeniería
+const CREDITOS_TOTAL_ELECTIVAS = 8;   // Electivas
+const CREDITOS_TOTAL_COMPLEMENTARIAS = 6; // Complementarias
+const CREDITOS_TOTAL_ENFASIS = 11;    // Énfasis
+const CREDITOS_TOTAL_CARRERA = CREDITOS_TOTAL_CORE + CREDITOS_TOTAL_ELECTIVAS + CREDITOS_TOTAL_COMPLEMENTARIAS + CREDITOS_TOTAL_ENFASIS;
+
 
 // ================================
-// LISTADO DE MATERIAS Y CÓDIGOS
-// La clave es el código (ej. 'CD' o 'EGB'), los valores son sus propiedades.
-// NOTA: Para Electivas/Complementarias/Énfasis, el código es genérico (E1, C1, etc.)
+// LISTADO DE MATERIAS Y CÓDIGOS (CON PRERREQUISITO DE FE CORREGIDO)
 // ================================
 const materias = {
   // CIENCIAS BÁSICAS (Amarillo Bebé)
@@ -216,7 +217,7 @@ const materias = {
   // FORMACIÓN HUMANA (Azul Bebé)
   'ST':{nombre:'Significación Teológica',codigo:2544,creditos:2,pre:['PDI'],abre:['PSU'],color:'azul',tipo:'HUM'},
   'CON':{nombre:'Constitución y Derecho Civil',codigo:16143,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
-  'FE':{nombre:'Fe y Compromiso del Ingeniero',codigo:2476,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
+  'FE':{nombre:'Fe y Compromiso del Ingeniero',codigo:2476,creditos:2,pre:['PIE'],abre:[],color:'azul',tipo:'HUM'}, // Prerrequisito: PIE
   'PSU':{nombre:'Proyecto Social Universitario',codigo:5100,creditos:2,pre:['ST','GPI','FIS'],abre:[],color:'azul',tipo:'HUM'},
   'ETICA':{nombre:'Ética en la Era de la Información',codigo:34863,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
   'EPI':{nombre:'Epistemología de la Ingeniería',codigo:2356,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
@@ -227,15 +228,16 @@ const materias = {
   'E3':{nombre:'Electiva General',codigo:'E.G.',creditos:3,pre:[],abre:[],color:'verde',tipo:'ELEC',editable:true},
   
   // COMPLEMENTARIAS (Azul Fuerte)
-  'C1':{nombre:'Complementaria',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
-  'C2':{nombre:'Complementaria',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
+  'C1':{nombre:'Complementaria 1',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
+  'C2':{nombre:'Complementaria 2',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
 
-  // PLANEACIÓN, PROYECTO Y ÉNFASIS (Morado Bebé)
-  'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI'],abre:['PG','ENF'],color:'morado',tipo:'PROY'},
-  'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['PG','GETI','FE'],color:'morado',tipo:'PROY'},
+  // PROYECTO Y ÉNFASIS (Morado Bebé)
+  'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
+  'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
   'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'},
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true}, // Énfasis requiere PPF
-  'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true}, // El segundo énfasis no tiene prerrequisito
+  'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
+  'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true}, // Se añade un énfasis ficticio para sumar al total de 11 créditos
 
 };
 
@@ -250,7 +252,7 @@ const semestres = {
   5:['PE','TC','PIE','ISD','C1','E3','ETICA'], // C1: Complementaria (3), E3: Electiva (3)
   6:['ED','OS','AA','DW','ICM','FE','C2'], // C2: Complementaria (3)
   7:['AN','IA','PPF','AS','PSU','ENF1'], // ENF1: Énfasis (3)
-  8:['ECB','TDE','PG','GETI','EPI','ENF2'] // ECB: Electiva de Cs. Básicas (3), ENF2: Énfasis (3)
+  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3'] // ECB: Electiva de Cs. Básicas (3), ENF2/ENF3: Énfasis
 };
 
 // ================================
@@ -259,7 +261,7 @@ const semestres = {
 const estado = {};
 Object.keys(materias).forEach(k=>estado[k]=false);
 
-// Almacena los valores editables
+// Almacena los valores editables (para Nombre, Código, Créditos)
 const valoresEditables = {};
 // Inicializar valores editables
 Object.keys(materias).filter(id => materias[id].editable).forEach(id => {
@@ -274,50 +276,57 @@ Object.keys(materias).filter(id => materias[id].editable).forEach(id => {
 const contenedor = document.getElementById('contenedor');
 
 function calcularCreditos() {
-  let totalLlevo = 0;
+  let coreLlevo = 0;
   let elecLlevo = 0;
   let compLlevo = 0;
   let enfLlevo = 0;
   
+  const tiposCore = ['CB', 'ING', 'HUM', 'PROY'];
+  
   // Recorrer todas las tarjetas completadas
   document.querySelectorAll('.card.completed').forEach(card => {
     const id = card.dataset.id;
-    let creditos = materias[id].creditos;
+    const mat = materias[id];
+    let creditos = mat.creditos;
     
-    // Si la materia es editable, toma los créditos del campo de input
-    if (materias[id].editable || materias[id].tipo === 'ECB') {
+    // Obtener créditos del input si es editable
+    if (mat.editable) {
         const inputCreditos = card.querySelector('input[name="creditos"]');
         if (inputCreditos) {
             creditos = parseInt(inputCreditos.value) || 0;
-        } else {
-            // Para el caso ECB que no es editable pero el tipo de input es number
-            creditos = materias[id].creditos; 
         }
     }
-
-    totalLlevo += creditos;
-
-    if (materias[id].tipo === 'ELEC' || materias[id].tipo === 'ECB') {
+    
+    // Sumar al total del tipo correspondiente
+    if (tiposCore.includes(mat.tipo) || mat.tipo === 'ECB') {
+        coreLlevo += creditos; // Se incluye ECB y PROY en el Core
+    } else if (mat.tipo === 'ELEC') {
         elecLlevo += creditos;
-    } else if (materias[id].tipo === 'COMP') {
+    } else if (mat.tipo === 'COMP') {
         compLlevo += creditos;
-    } else if (materias[id].tipo === 'ENFA') {
+    } else if (mat.tipo === 'ENFA') {
         enfLlevo += creditos;
     }
   });
+  
+  // Lógica de alerta para Complementarias (Regla de Negocio)
+  if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
+      setTimeout(() => {
+          alert('¡RECORDATORIO DE COMPLEMENTARIAS!\n\nDebes asegurarte de que tus 6 créditos de Complementarias cumplan con la regla de obtener un mínimo de 6 créditos de un mismo departamento (excepto Sistemas y Deportes).');
+      }, 500);
+  }
+
 
   // Actualizar el resumen en el header
-  document.getElementById('cr-total-llevo').textContent = totalLlevo;
-  document.getElementById('cr-total-son').textContent = CREDITOS_TOTAL_CARRERA;
-  
+  document.getElementById('cr-core-llevo').textContent = coreLlevo;
   document.getElementById('cr-electivas-llevo').textContent = elecLlevo;
-  document.getElementById('cr-electivas-faltan').textContent = CREDITOS_TOTAL_ELECTIVAS;
-
   document.getElementById('cr-comp-llevo').textContent = compLlevo;
-  document.getElementById('cr-comp-faltan').textContent = CREDITOS_TOTAL_COMPLEMENTARIAS;
-
   document.getElementById('cr-enf-llevo').textContent = enfLlevo;
-  document.getElementById('cr-enf-faltan').textContent = CREDITOS_TOTAL_ENFASIS;
+  
+  document.getElementById('cr-core-son').textContent = CREDITOS_TOTAL_CORE;
+  document.getElementById('cr-electivas-son').textContent = CREDITOS_TOTAL_ELECTIVAS;
+  document.getElementById('cr-comp-son').textContent = CREDITOS_TOTAL_COMPLEMENTARIAS;
+  document.getElementById('cr-enf-son').textContent = CREDITOS_TOTAL_ENFASIS;
 }
 
 function construirPlan(){
@@ -327,7 +336,9 @@ function construirPlan(){
 
     const div = document.createElement('div');
     div.className='semestre';
-    div.innerHTML=`<h2>Semestre ${s}</h2><div class="grid"></div>`;
+    // Se añade el AÑO para contexto
+    const año = Math.ceil(s / 2);
+    div.innerHTML=`<h2>🧭 Año ${año} - Semestre ${s}</h2><div class="grid"></div>`;
     contenedor.appendChild(div);
     const grid = div.querySelector('.grid');
 
@@ -357,9 +368,9 @@ function construirPlan(){
          innerHTMLContent = `
             <div>
               <strong>${mat.nombre}</strong>
-              <small>${mat.codigo} - ${preInfo}</small>
+              <small>${mat.codigo} (${mat.creditos} CR) - ${preInfo}</small>
             </div>
-            Créditos: <input type="number" name="creditos" value="${mat.creditos}" readonly disabled>
+            <p>Créditos: <input type="number" name="creditos" value="${mat.creditos}" readonly disabled></p>
         `;
       } else {
         // Formato estándar
@@ -379,14 +390,15 @@ function construirPlan(){
           card.querySelectorAll('input').forEach(input => {
               input.addEventListener('input', (e) => {
                   e.stopPropagation(); // Prevenir que el input active el toggle
-                  valoresEditables[id][input.name] = input.name === 'creditos' ? parseInt(input.value) : input.value;
+                  valoresEditables[id][input.name] = input.name === 'creditos' ? parseInt(input.value) || 0 : input.value;
                   calcularCreditos(); // Recalcular créditos al cambiar un valor
               });
               input.addEventListener('click', e => e.stopPropagation());
           });
       } else {
           // Prevenir toggle para el input estándar
-          card.querySelector('input').addEventListener('click', e => e.stopPropagation());
+          const input = card.querySelector('input');
+          if (input) input.addEventListener('click', e => e.stopPropagation());
       }
       
       card.addEventListener('click',()=>toggleMateria(id,card));
