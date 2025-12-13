@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan de Estudios – Ingeniería de Sistemas</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 /* =================== COLORES "DE NIÑA" SUAVES =================== */
 :root{
@@ -80,6 +80,11 @@ body.dark #credit-summary {border-top: 1px solid #5a375c;}
     font-size: 14px;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    text-align: center;
+}
+.credit-item span:first-child {
+    font-size: 1.2em;
+    font-weight: 900;
 }
 body.dark .credit-item {background:#5a375c; color:var(--text-dark);}
 
@@ -108,7 +113,7 @@ body.dark .credit-item {background:#5a375c; color:var(--text-dark);}
 /* Estilo para el requisito de B2 de inglés (Afiche) */
 .afiche-requisito {
     background: var(--rojo-advertencia) !important;
-    cursor: default;
+    cursor: pointer !important;
     box-shadow: 0 4px 12px rgba(255, 160, 122, 0.5);
     border: 3px solid #ff4500;
     color: #333 !important;
@@ -201,14 +206,16 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
 
 <script>
 // ================================
-// CONFIGURACIÓN CENTRAL DE CRÉDITOS
+// CONFIGURACIÓN CENTRAL DE CRÉDITOS Y PERSISTENCIA
 // ================================
 const CREDITOS_TOTAL_CORE = 113;
 const CREDITOS_TOTAL_ELECTIVAS = 8;
 const CREDITOS_TOTAL_COMPLEMENTARIAS = 6;
 const CREDITOS_TOTAL_ENFASIS = 11;
-const CREDITOS_MIN_TDE = 45; // Nuevo requisito para Tecnologías Digitales Emergentes
-// La suma total ya está en el HTML, no es necesario calcularla aquí.
+const CREDITOS_MIN_TDE = 45; // Requisito estricto para TDE
+
+const STORAGE_KEY_ESTADO = 'planEstudiosEstado';
+const STORAGE_KEY_EDITABLES = 'planEstudiosEditables';
 
 // ================================
 // LISTADO DE MATERIAS Y CÓDIGOS (AJUSTADOS)
@@ -238,7 +245,7 @@ const materias = {
   'ADS':{nombre:'Análisis y Diseño de Software',codigo:34805,creditos:3,pre:['PA'],abre:['FIS','ISD'],color:'rosado',tipo:'ING'},
   'CR':{nombre:'Comunicaciones y Redes',codigo:4190,creditos:4,pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado',tipo:'ING'},
   'EDT':{nombre:'Estructuras de Datos',codigo:4196,creditos:3,pre:['LMD','PA'],abre:['IA','AA'],color:'rosado',tipo:'ING'},
-  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING', concurr:[['BD','BD']]}, // BD es concurrente/prerreq
+  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING'}, // Eliminada dependencia directa a BD
   'GPI':{nombre:'Gestión de Proyectos de Innovación y Emprendimiento',codigo:34803,creditos:3,pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado',tipo:'ING'},
   'FIS':{nombre:'Fundamentos de Ingeniería de Software',codigo:34806,creditos:3,pre:['ADS'],abre:['ICM','PSU'],color:'rosado',tipo:'ING'},
   'SO':{nombre:'Sistemas Operativos',codigo:4085,creditos:3,pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado',tipo:'ING'},
@@ -249,7 +256,7 @@ const materias = {
   'DW':{nombre:'Desarrollo Web',codigo:34807,creditos:3,pre:['BD','CR','TC'],abre:['AS'],color:'rosado',tipo:'ING'},
   'ICM':{nombre:'Introducción a la Computación Móvil',codigo:34808,creditos:2,pre:['BD','CR','FIS'],abre:['AS'],color:'rosado',tipo:'ING'},
   'IA':{nombre:'Introducción a la Inteligencia Artificial',codigo:4084,creditos:3,pre:['EDT'],abre:[],color:'rosado',tipo:'ING'},
-  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:[],color:'rosado',tipo:'ING'},
+  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:['PG'],color:'rosado',tipo:'ING'}, // PG está en abre
   'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE}, // Prerreq de 45 créditos
   'GETI':{nombre:'Gerencia Estratégica de TI',codigo:34804,creditos:2,pre:['PIE'],abre:[],color:'rosado',tipo:'ING'},
   // FORMACIÓN HUMANA (Azul Bebé)
@@ -267,9 +274,9 @@ const materias = {
   'C1':{nombre:'Complementaria 1',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
   'C2':{nombre:'Complementaria 2',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
   // PROYECTO Y ÉNFASIS (Morado Bebé)
-  'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'}, // Añadido REQ_INGLES
+  'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'},
   'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
-  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY', concurr:[['AS','AS']]}, // AS es concurrente/prerreq
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY'}, // Eliminada dependencia directa a AS
   'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
   'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
@@ -283,32 +290,73 @@ const materias = {
 const semestres = {
   1:['CD','LMD','IP','PS','II','FSI'],
   2:['CI','AL','PA','GFTI','PDI','AOC','E1'],
-  3:['CV','BD','ADS','CR','ST','E2','CON','SI'], // Mover SI al S3 para reflejar concurrencia con BD (S3)
+  3:['CV','BD','ADS','CR','ST','E2','CON','SI'],
   4:['FM','EDT','GPI','FIS','SO'],
   5:['PE','TC','PIE','ISD','C1','E3','ETICA'],
-  6:['ED','OS','AA','DW','ICM','FE','C2','REQ_INGLES'], // Añadido REQ_INGLES al S6
+  6:['ED','OS','AA','DW','ICM','FE','C2','REQ_INGLES'],
   7:['AN','IA','PPF','AS','PSU','ENF1'],
   8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3']
 };
 
 // ================================
-// ESTADO Y LÓGICA
+// ESTADO Y LÓGICA DE PERSISTENCIA
 // ================================
-const estado = {};
-// Inicializar el requisito de inglés como NO completado (false)
-Object.keys(materias).forEach(k=>estado[k]=false);
-
-const valoresEditables = {};
-Object.keys(materias).filter(id => materias[id].editable).forEach(id => {
-    valoresEditables[id] = {
-        nombre: materias[id].nombre,
-        codigo: materias[id].codigo,
-        creditos: materias[id].creditos
-    };
-});
-
-
+let estado = {};
+let valoresEditables = {};
 const contenedor = document.getElementById('contenedor');
+
+function cargarEstado() {
+    const savedEstado = localStorage.getItem(STORAGE_KEY_ESTADO);
+    const savedEditables = localStorage.getItem(STORAGE_KEY_EDITABLES);
+
+    // 1. Inicializar el estado de las materias
+    Object.keys(materias).forEach(k => estado[k] = false);
+
+    if (savedEstado) {
+        try {
+            const loadedEstado = JSON.parse(savedEstado);
+            // Sobreescribir solo las claves existentes
+            Object.keys(loadedEstado).forEach(key => {
+                if (estado.hasOwnProperty(key)) {
+                    estado[key] = loadedEstado[key];
+                }
+            });
+        } catch (e) { console.error("Error cargando estado:", e); }
+    }
+
+    // 2. Inicializar valores editables
+    Object.keys(materias).filter(id => materias[id].editable).forEach(id => {
+        valoresEditables[id] = {
+            nombre: materias[id].nombre,
+            codigo: materias[id].codigo,
+            creditos: materias[id].creditos
+        };
+    });
+
+    if (savedEditables) {
+        try {
+            const loadedEditables = JSON.parse(savedEditables);
+            // Sobreescribir solo las claves y propiedades existentes
+            Object.keys(loadedEditables).forEach(id => {
+                if (valoresEditables.hasOwnProperty(id)) {
+                    valoresEditables[id].nombre = loadedEditables[id].nombre || materias[id].nombre;
+                    valoresEditables[id].codigo = loadedEditables[id].codigo || materias[id].codigo;
+                    valoresEditables[id].creditos = parseInt(loadedEditables[id].creditos) || materias[id].creditos;
+                }
+            });
+        } catch (e) { console.error("Error cargando editables:", e); }
+    }
+}
+
+function guardarEstado() {
+    try {
+        localStorage.setItem(STORAGE_KEY_ESTADO, JSON.stringify(estado));
+        localStorage.setItem(STORAGE_KEY_EDITABLES, JSON.stringify(valoresEditables));
+    } catch (e) {
+        console.error("Error guardando estado:", e);
+    }
+}
+
 
 function calcularCreditos() {
   let coreLlevo = 0;
@@ -316,23 +364,20 @@ function calcularCreditos() {
   let compLlevo = 0;
   let enfLlevo = 0;
   
-  const tiposCore = ['CB', 'ING', 'HUM', 'PROY', 'ECB']; // Se incluye ECB en el Core
+  const tiposCore = ['CB', 'ING', 'HUM', 'PROY', 'ECB'];
   
-  document.querySelectorAll('.card.completed').forEach(card => {
-    const id = card.dataset.id;
-    const mat = materias[id];
-    let creditos = mat.creditos;
-    
-    // Obtener créditos del input si es editable
-    if (mat.editable) {
-        const inputCreditos = card.querySelector('input[name="creditos"]');
-        if (inputCreditos) {
-            creditos = parseInt(inputCreditos.value) || 0;
-        }
-    }
-    
-    // Sumar al total del tipo correspondiente (Solo si tiene créditos > 0)
-    if (mat.creditos > 0) {
+  // Recalcular el total basado en el estado actual y los valores editables
+  Object.keys(materias).forEach(id => {
+    if (estado[id]) {
+      const mat = materias[id];
+      let creditos = mat.creditos;
+      
+      // Usar el valor editable si existe
+      if (mat.editable && valoresEditables[id]) {
+          creditos = valoresEditables[id].creditos || 0;
+      }
+      
+      if (creditos > 0) {
         if (tiposCore.includes(mat.tipo)) {
             coreLlevo += creditos;
         } else if (mat.tipo === 'ELEC') {
@@ -342,17 +387,11 @@ function calcularCreditos() {
         } else if (mat.tipo === 'ENFA') {
             enfLlevo += creditos;
         }
+      }
     }
   });
-  
-  // Lógica de alerta para Complementarias (Regla de Negocio)
-  if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
-      setTimeout(() => {
-          alert('¡RECORDATORIO DE COMPLEMENTARIAS!\n\nDebes asegurarte de que tus 6 créditos de Complementarias cumplan con la regla de obtener un mínimo de 6 créditos de un mismo departamento (excepto Sistemas y Deportes).');
-      }, 500);
-  }
 
-  // Guardar el estado del Core en un atributo del body para acceso rápido
+  // Guardar el estado del Core en un atributo del body para acceso rápido por `actualizarBloqueos`
   document.body.dataset.coreCredits = coreLlevo;
 
   // Actualizar el resumen en el header
@@ -365,6 +404,13 @@ function calcularCreditos() {
   document.getElementById('cr-electivas-son').textContent = CREDITOS_TOTAL_ELECTIVAS;
   document.getElementById('cr-comp-son').textContent = CREDITOS_TOTAL_COMPLEMENTARIAS;
   document.getElementById('cr-enf-son').textContent = CREDITOS_TOTAL_ENFASIS;
+  
+  // Lógica de alerta para Complementarias (Regla de Negocio)
+  if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
+      setTimeout(() => {
+          alert('¡RECORDATORIO DE COMPLEMENTARIAS!\n\nDebes asegurarte de que tus 6 créditos de Complementarias cumplan con la regla de obtener un mínimo de 6 créditos de un mismo departamento (excepto Sistemas y Deportes).');
+      }, 500);
+  }
 }
 
 function construirPlan(){
@@ -390,26 +436,21 @@ function construirPlan(){
       let preInfo = mat.pre && mat.pre.length > 0 ? `Prerreq: ${mat.pre.join(', ')}` : 'Sin Prerreq.';
       if (mat.req_credito) {
            preInfo = `Prerreq: ${mat.req_credito} CR. Núcleo`;
-      } else if (mat.concurr) {
-          // Simplificar la visualización de prerrequisitos si son sólo concurrencias
-          const concurrText = mat.concurr.map(c => `${c[0]} (Concurrente)`).join(', ');
-          preInfo = `Prerreq: ${preInfo}${preInfo.length > 15 ? ', ' : ''}${concurrText}`;
       }
       
       let innerHTMLContent = '';
 
       if (mat.editable) {
+        const currentVals = valoresEditables[id];
         innerHTMLContent = `
             <strong>${mat.nombre}</strong><br>
-            <p>Nombre: <input type="text" name="nombre" value="${valoresEditables[id].nombre}" placeholder="Ej: Electiva de Diseño"></p>
-            <p>Código: <input type="text" name="codigo" value="${valoresEditables[id].codigo}" placeholder="Ej: 9999"></p>
-            <p>Créditos: <input type="number" name="creditos" value="${valoresEditables[id].creditos}" min="1" max="6"></p>
+            <p>Nombre: <input type="text" name="nombre" value="${currentVals.nombre}" placeholder="Ej: Electiva de Diseño"></p>
+            <p>Código: <input type="text" name="codigo" value="${currentVals.codigo}" placeholder="Ej: 9999"></p>
+            <p>Créditos: <input type="number" name="creditos" value="${currentVals.creditos}" min="1" max="6"></p>
             <small>${preInfo}</small>
         `;
       } else if (mat.afiche) {
-        // Estilo de afiche (no se puede desmarcar si está completado)
         card.classList.add('afiche-requisito');
-        card.style.cursor = 'pointer'; // Se mantiene el cursor para que se pueda marcar
         innerHTMLContent = `
             <div>
               <strong>⚠️ REQUISITO OBLIGATORIO</strong>
@@ -418,7 +459,7 @@ function construirPlan(){
             <p>Requisito: **${mat.nombre}**</p>
             <small>Este requisito abre ${mat.abre.join(', ')}.</small>
         `;
-        card.addEventListener('click',()=>toggleMateria(id,card, true)); // Permitir marcar/desmarcar
+        card.addEventListener('click',()=>toggleMateria(id,card, true));
         card.querySelector('p').style.margin = '5px 0';
 
       } else {
@@ -433,14 +474,19 @@ function construirPlan(){
       
       card.innerHTML = innerHTMLContent;
       
-      if (!mat.afiche) { // Solo añadir event listener si no es el afiche (ya se añadió arriba)
+      if (!mat.afiche) { 
         if (mat.editable) {
             card.querySelectorAll('input').forEach(input => {
                 input.addEventListener('input', (e) => {
                     e.stopPropagation();
-                    valoresEditables[id][input.name] = input.name === 'creditos' ? parseInt(input.value) || 0 : input.value;
+                    let value = input.value;
+                    if (input.name === 'creditos') {
+                       value = parseInt(value) || 0;
+                    }
+                    valoresEditables[id][input.name] = value;
                     calcularCreditos();
-                    actualizarBloqueos(); // Revisa los bloqueos si cambian los créditos
+                    actualizarBloqueos(); 
+                    guardarEstado(); // Guardar al editar valores
                 });
                 input.addEventListener('click', e => e.stopPropagation());
             });
@@ -461,7 +507,7 @@ function construirPlan(){
   calcularCreditos();
 }
 
-function toggleMateria(id,el, isAfiche = false){
+function toggleMateria(id,el){
   const mat = materias[id];
   
   // 1. Lógica de Prerrequisitos para DESMARCAR
@@ -471,7 +517,7 @@ function toggleMateria(id,el, isAfiche = false){
     return;
   }
   
-  // 2. Lógica de Prerrequisitos para MARCAR
+  // 2. Lógica de Prerrequisitos para MARCAR (Solo si está bloqueada o no marcada)
   if(!estado[id]){
     // 2a. Prerrequisitos normales (debe estar completado)
     const faltan = mat.pre ? mat.pre.filter(p=>!estado[p]) : [];
@@ -489,18 +535,16 @@ function toggleMateria(id,el, isAfiche = false){
             return;
         }
     }
-
-    // 2c. Prerrequisito Concurrente (Solo requiere que la materia exista, no estar completada)
-    // Ya está implícito en la definición de la materia (SI no exige BD; PG no exige AS).
   }
   
   // 3. Toggle del estado
   estado[id]=!estado[id];
   el.classList.toggle('completed');
 
-  // 4. Actualizar interfaz
+  // 4. Actualizar interfaz y guardar
   actualizarBloqueos();
   calcularCreditos();
+  guardarEstado(); // Guardar al cambiar el estado
 }
 
 function actualizarBloqueos(){
@@ -510,18 +554,29 @@ function actualizarBloqueos(){
     const id = card.dataset.id;
     const mat = materias[id];
     
-    // 1. Bloqueo por Créditos (TDE)
-    if (mat.req_credito && !estado[id] && coreLlevo < mat.req_credito) {
-        card.classList.add('locked');
-        return;
+    // Si ya está completada, no debe estar bloqueada.
+    if(estado[id]) {
+      card.classList.remove('locked');
+      return;
     }
 
-    // 2. Bloqueo por Prerrequisitos normales (omite concurrencia, solo busca pre.length > 0)
-    // Se filtra el requisito de Inglés si aún no está marcado
-    let prerequisitos = mat.pre || [];
-    const faltan = prerequisitos.filter(p=>!estado[p] && !materias[p].concurr);
+    let isLocked = false;
     
-    if(faltan.length>0 && !estado[id]) card.classList.add('locked');
+    // 1. Bloqueo por Créditos (TDE): Si no estoy TDE Y el contador es menor al requisito
+    if (mat.req_credito && coreLlevo < mat.req_credito) {
+        isLocked = true;
+    }
+
+    // 2. Bloqueo por Prerrequisitos normales: Si falta alguna materia de la lista 'pre'
+    let prerequisitos = mat.pre || [];
+    const faltan = prerequisitos.filter(p=>!estado[p]);
+    
+    if(faltan.length > 0) {
+        isLocked = true;
+    }
+
+    // Aplicar o remover la clase 'locked'
+    if(isLocked) card.classList.add('locked');
     else card.classList.remove('locked');
   });
 }
@@ -543,7 +598,10 @@ function resaltar(id,hover){
   });
 }
 
-// Inicializar la interfaz al cargar la página
+// ================================
+// INICIALIZACIÓN
+// ================================
+cargarEstado();
 construirPlan();
 </script>
 </body>
