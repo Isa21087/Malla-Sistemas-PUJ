@@ -1,275 +1,266 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Malla Ingeniería de Sistemas (Neutro)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Ingeniería de Sistemas</title>
+
 <style>
-  /* Estilo neutro: sin colores, solo grises y bordes */
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
-    background:#fafafa; color:#111;
-  }
-  header{
-    position:sticky; top:0; z-index:10;
-    padding:12px 16px; background:#fff; border-bottom:1px solid #e5e5e5;
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-  }
-  .title{ font-weight:700 }
-  .legend{ display:flex; gap:12px; align-items:center; font-size:14px; color:#666 }
-  .legend .dot{ width:12px; height:12px; border-radius:50%; border:1px solid #aaa; background:#f5f5f5 }
-  .dot.locked{ background:#eee }
-  .dot.open{ background:#fff }
-  .dot.done{ background:#dfeee2 } /* leve, sin color fuerte */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, Arial;
+  background:#fffdf8;
+  color:#333;
+}
 
-  .controls{ margin-left:auto; display:flex; gap:8px }
-  button{
-    border:1px solid #d0d0d0; background:#fff; color:#111;
-    padding:8px 12px; border-radius:8px; cursor:pointer;
-  }
+header{
+  position:sticky;
+  top:0;
+  background:#fff;
+  border-bottom:1px solid #eee;
+  padding:14px;
+  z-index:10;
+}
 
-  main{ padding:16px }
-  .grid{
-    display:grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap:12px;
-  }
-  .year{
-    background:#fff; border:1px solid #e5e5e5; border-radius:12px; padding:12px;
-  }
-  .year h2{ margin:0 0 8px 0; font-size:16px }
-  .semesters{ display:grid; grid-template-columns:1fr; gap:10px }
-  .semester{
-    background:#f9f9f9; border:1px dashed #ddd; border-radius:10px; padding:10px;
-  }
-  .semester h3{ margin:0 0 6px 0; font-size:14px; color:#333 }
+h1{margin:0;font-size:18px}
 
-  .course{
-    display:flex; align-items:flex-start; gap:10px;
-    background:#fff; border:1px solid #e5e5e5; border-radius:10px; padding:10px; margin-bottom:8px;
-  }
-  .course.open{ border-left:3px solid #cfcfcf }
-  .course.locked{ background:#f2f2f2; color:#666 }
-  .course.done{ background:#f3faf4; border-color:#dbe6dc }
-  .info{ flex:1 }
-  .name{ font-weight:600 }
-  .meta{ font-size:12px; color:#666 }
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:8px;
+  font-size:14px;
+}
+.stat{
+  background:#f5f5f5;
+  padding:6px 10px;
+  border-radius:10px;
+}
 
-  .action{ margin-left:auto }
-  .action button{ font-size:13px }
-  .course.locked .action button{ opacity:.6; cursor:not-allowed }
+main{padding:16px}
 
-  .tooltip{
-    position:absolute; left:12px; bottom:100%; transform: translateY(-6px);
-    background:#222; color:#fff; padding:6px 8px; border-radius:6px; font-size:12px;
-    display:none; max-width:260px;
-  }
-  .course.locked{ position:relative }
-  .course.locked:hover .tooltip{ display:block }
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
 
-  /* Conexiones simples (decorativas, grises) */
-  .connections{ position:fixed; inset:0; pointer-events:none }
-  svg.conn{ position:absolute; inset:0 }
-  .conn path{ stroke:#cfcfcf; stroke-width:2; fill:none; stroke-dasharray:4 4 }
+.semester{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:16px;
+  padding:12px;
+}
 
-  @media (max-width: 1024px){ .grid{ grid-template-columns: repeat(2, minmax(240px, 1fr)); } }
-  @media (max-width: 640px){ .grid{ grid-template-columns: 1fr; } }
+.semester h2{
+  margin:0 0 10px 0;
+  font-size:15px;
+}
+
+/* Cursos */
+.course{
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:8px;
+  border:1px solid #ddd;
+}
+
+.course.done{opacity:.6}
+
+/* Colores */
+.basic{background:#fff6cc}
+.engineering{background:#ffe6ef}
+.human{background:#e6f0ff}
+.elective{background:#e8f7e8}
+.complementary{background:#cfe0ff}
+.purple{background:#f1e6ff}
+
+/* Editable */
+.edit{
+  margin-top:6px;
+  display:grid;
+  gap:4px;
+}
+.edit input{
+  width:100%;
+  padding:4px 6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:13px;
+}
+
+button{
+  margin-top:6px;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  padding:6px;
+  background:#f1c40f;
+  cursor:pointer;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="title">Malla interactiva — Ingeniería de Sistemas (neutro)</div>
-  <div class="legend">
-    <span class="dot locked"></span> Bloqueada
-    <span class="dot open"></span> Disponible
-    <span class="dot done"></span> Aprobada
-  </div>
-  <div class="controls">
-    <button id="reset">Reiniciar progreso</button>
-  </div>
+  <h1>Malla interactiva — Ingeniería de Sistemas</h1>
+  <div class="stats" id="stats"></div>
 </header>
 
 <main>
   <div class="grid" id="grid"></div>
 </main>
 
-<div class="connections"><svg class="conn"></svg></div>
-
 <script>
-/* ========= Datos de la malla (editables) =========
-   id, name, code, credits, year(1..4), sem(1..2), prereq:[ids]
-*/
-const COURSES = [
-  // Año 1 — Semestre 1
-  {id:"calcDif", name:"Cálculo Diferencial", code:"1295", credits:3, year:1, sem:1, prereq:[]},
-  {id:"logDis", name:"Lógica y Matemáticas Discretas", code:"3358", credits:3, year:1, sem:1, prereq:[]},
-  {id:"introProg", name:"Introducción a la Programación", code:"3369", credits:3, year:1, sem:1, prereq:[]},
-  {id:"pensSist", name:"Pensamiento Sistémico", code:"4075", credits:3, year:1, sem:1, prereq:[]},
-  {id:"introIng", name:"Introducción a la Ingeniería", code:"3376", credits:2, year:1, sem:1, prereq:[]},
-  {id:"fundSeg", name:"Fundamentos Seguridad de la Información", code:"4080", credits:2, year:1, sem:1, prereq:[]},
+const TOTAL_CREDITS = 160;
+const ELECTIVE_TOTAL = 45;
+const COMPLEMENTARY_TOTAL = 6;
+const EMPHASIS_TOTAL = 6;
 
-  // Año 1 — Semestre 2
-  {id:"calcInt", name:"Cálculo Integral", code:"1297", credits:3, year:1, sem:2, prereq:["calcDif"]},
-  {id:"algLin", name:"Álgebra Lineal", code:"1290", credits:3, year:1, sem:2, prereq:[]},
-  {id:"progAv", name:"Programación Avanzada", code:"3369", credits:3, year:1, sem:2, prereq:["introProg"]},
-  {id:"gestFinTI", name:"Gestión Financiera de Proyectos de TI", code:"3481", credits:3, year:1, sem:2, prereq:[]},
-  {id:"proyDisIng", name:"Proyecto de Diseño en Ingeniería", code:"3373", credits:2, year:1, sem:2, prereq:["introIng"]},
-  {id:"arqOrgComp", name:"Arquitectura y Organización del Computador", code:"3450", credits:2, year:1, sem:2, prereq:["introProg"]},
-  {id:"electiva12", name:"Electiva", code:"EL-1", credits:2, year:1, sem:2, prereq:[]},
+const STORAGE = "malla_final_v1";
 
-  // Año 2 — Semestre 3
-  {id:"calcVec", name:"Cálculo Vectorial", code:"1299", credits:3, year:2, sem:1, prereq:["calcInt"]},
-  {id:"bd", name:"Bases de Datos", code:"3370", credits:4, year:2, sem:1, prereq:["progAv"]},
-  {id:"adsw", name:"Análisis y Diseño de Software", code:"3480", credits:3, year:2, sem:1, prereq:["progAv"]},
-  {id:"redes", name:"Comunicaciones y Redes", code:"4196", credits:4, year:2, sem:1, prereq:["arqOrgComp"]},
-  {id:"sigTeo", name:"Significación teológica", code:"2544", credits:2, year:2, sem:1, prereq:[]},
-  {id:"electiva23", name:"Electiva", code:"EL-2", credits:2, year:2, sem:1, prereq:[]},
+let courses = JSON.parse(localStorage.getItem(STORAGE)) || [
+/* SEM 1 */
+{id:"s1_1",sem:1,name:"Cálculo Diferencial",code:"1295",credits:3,type:"basic"},
+{id:"s1_2",sem:1,name:"Lógica y Matemáticas Discretas",code:"33518",credits:3,type:"basic"},
+{id:"s1_3",sem:1,name:"Introducción a la Programación",code:"33698",credits:3,type:"engineering"},
+{id:"s1_4",sem:1,name:"Pensamiento Sistémico",code:"4075",credits:3,type:"engineering"},
+{id:"s1_5",sem:1,name:"Introducción a la Ingeniería",code:"33763",credits:2,type:"engineering"},
+{id:"s1_6",sem:1,name:"Fundamentos Seguridad de la Información",code:"34809",credits:2,type:"engineering"},
 
-  // Año 2 — Semestre 4
-  {id:"fisMec", name:"Física Mecánica", code:"1340", credits:3, year:2, sem:2, prereq:["calcDif"]},
-  {id:"ed", name:"Estructuras de Datos", code:"4196", credits:3, year:2, sem:2, prereq:["progAv"]},
-  {id:"sisInfo", name:"Sistemas de Información", code:"4082", credits:2, year:2, sem:2, prereq:["bd"]},
-  {id:"gestInnovTI", name:"Gestión de Proyectos de Innovación y Emprendimiento de TI", code:"3480", credits:3, year:2, sem:2, prereq:[]},
-  {id:"fundISW", name:"Fundamentos de Ingeniería de Software", code:"3480", credits:3, year:2, sem:2, prereq:["adsw"]},
-  {id:"so", name:"Sistemas Operativos", code:"4085", credits:3, year:2, sem:2, prereq:["arqOrgComp"]},
+/* SEM 2 */
+{id:"s2_1",sem:2,name:"Cálculo Integral",code:"1297",credits:3,type:"basic"},
+{id:"s2_2",sem:2,name:"Álgebra Lineal",code:"1290",credits:3,type:"basic"},
+{id:"s2_3",sem:2,name:"Programación Avanzada",code:"33699",credits:3,type:"engineering"},
+{id:"s2_4",sem:2,name:"Gestión Financiera de Proyectos de TI",code:"34816",credits:2,type:"engineering"},
+{id:"s2_5",sem:2,name:"Proyecto de Diseño en Ingeniería",code:"33733",credits:2,type:"engineering"},
+{id:"s2_6",sem:2,name:"Arquitectura y Organización del Computador",code:"34580",credits:2,type:"engineering"},
+{id:"s2_e",sem:2,name:"Electiva",code:"EL-1",credits:3,type:"elective",editable:true},
 
-  // Año 3 — Semestre 5
-  {id:"probEst", name:"Probabilidad y Estadística", code:"3372", credits:3, year:3, sem:1, prereq:["calcInt"]},
-  {id:"teoComp", name:"Teoría de la Computación", code:"3480", credits:2, year:3, sem:1, prereq:["ed"]},
-  {id:"proyInnov", name:"Proyecto de Innovación y Emprendimiento", code:"3480", credits:2, year:3, sem:1, prereq:["gestInnovTI"]},
-  {id:"introSD", name:"Introducción a los Sistemas Distribuidos", code:"2256", credits:2, year:3, sem:1, prereq:["so"]},
-  {id:"constDer", name:"Constitución y Derecho Civil", code:"16134", credits:3, year:3, sem:1, prereq:[]},
-  {id:"complementaria", name:"Complementaria", code:"COMP", credits:3, year:3, sem:1, prereq:[]},
+/* SEM 3 */
+{id:"s3_1",sem:3,name:"Cálculo Vectorial",code:"1299",credits:3,type:"basic"},
+{id:"s3_2",sem:3,name:"Bases de Datos",code:"33700",credits:4,type:"engineering"},
+{id:"s3_3",sem:3,name:"Análisis y Diseño de Software",code:"34805",credits:3,type:"engineering"},
+{id:"s3_4",sem:3,name:"Comunicaciones y Redes",code:"4190",credits:4,type:"engineering"},
+{id:"s3_5",sem:3,name:"Significación teológica",code:"2544",credits:2,type:"human"},
+{id:"s3_e",sem:3,name:"Electiva",code:"EL-2",credits:2,type:"elective",editable:true},
 
-  // Año 3 — Semestre 6
-  {id:"ecuDif", name:"Ecuaciones Diferenciales", code:"1330", credits:3, year:3, sem:2, prereq:["calcInt"]},
-  {id:"optSim", name:"Optimización y Simulación", code:"3486", credits:2, year:3, sem:2, prereq:["probEst"]},
-  {id:"analAlg", name:"Análisis de Algoritmos", code:"3194", credits:2, year:3, sem:2, prereq:["ed"]},
-  {id:"devWeb", name:"Desarrollo Web", code:"34807", credits:3, year:3, sem:2, prereq:["progAv"]},
-  {id:"introMovil", name:"Introducción a la Computación Móvil", code:"34808", credits:2, year:3, sem:2, prereq:["progAv"]},
-  {id:"feIng", name:"Fe y compromiso del ingeniero", code:"2546", credits:2, year:3, sem:2, prereq:[]},
-  {id:"electiva36", name:"Electiva", code:"EL-3", credits:3, year:3, sem:2, prereq:[]},
+/* SEM 4 */
+{id:"s4_1",sem:4,name:"Física Mecánica",code:"1340",credits:3,type:"basic"},
+{id:"s4_2",sem:4,name:"Estructuras de Datos",code:"4196",credits:3,type:"engineering"},
+{id:"s4_3",sem:4,name:"Sistemas de Información",code:"4082",credits:3,type:"engineering"},
+{id:"s4_4",sem:4,name:"Gestión de Proyectos de Innovación y Emprendimiento de TI",code:"34803",credits:3,type:"engineering"},
+{id:"s4_5",sem:4,name:"Fundamentos de Ingeniería de Software",code:"34806",credits:3,type:"engineering"},
+{id:"s4_6",sem:4,name:"Sistemas Operativos",code:"4085",credits:3,type:"engineering"},
 
-  // Año 4 — Semestre 7
-  {id:"analNum", name:"Análisis Numérico", code:"1291", credits:3, year:4, sem:1, prereq:["calcInt"]},
-  {id:"introIA", name:"Introducción a la Inteligencia Artificial", code:"4864", credits:3, year:4, sem:1, prereq:["probEst","analAlg"]},
-  {id:"planPF", name:"Planeación de Proyecto Final", code:"31329", credits:1, year:4, sem:1, prereq:["proyInnov"]},
-  {id:"arqSW", name:"Arquitectura de Software", code:"4185", credits:3, year:4, sem:1, prereq:["fundISW"]},
-  {id:"psu", name:"Proyecto Social Universitario", code:"PSU", credits:2, year:4, sem:1, prereq:[]},
-  {id:"eticaInfo", name:"Ética en la Era de la Información", code:"2546", credits:2, year:4, sem:1, prereq:[]},
-  {id:"enfasis71", name:"Énfasis", code:"ENF-1", credits:3, year:4, sem:1, prereq:[]},
+/* SEM 5 */
+{id:"s5_1",sem:5,name:"Probabilidad y Estadística",code:"33732",credits:3,type:"basic"},
+{id:"s5_2",sem:5,name:"Teoría de la Computación",code:"34801",credits:2,type:"engineering"},
+{id:"s5_3",sem:5,name:"Proyecto de Innovación y Emprendimiento",code:"34810",credits:3,type:"engineering"},
+{id:"s5_4",sem:5,name:"Introducción a los Sistemas Distribuidos",code:"22586",credits:2,type:"engineering"},
+{id:"s5_5",sem:5,name:"Constitución y Derecho Civil",code:"16143",credits:2,type:"human"},
+{id:"s5_c",sem:5,name:"Complementaria",code:"COMP-1",credits:3,type:"complementary",editable:true},
+{id:"s5_e",sem:5,name:"Electiva",code:"EL-3",credits:3,type:"elective",editable:true},
 
-  // Año 4 — Semestre 8
-  {id:"eleCB", name:"Electiva de Ciencias Básicas", code:"CB", credits:3, year:4, sem:2, prereq:[]},
-  {id:"tde", name:"Tecnologías Digitales Emergentes", code:"34802", credits:2, year:4, sem:2, prereq:[]},
-  {id:"proyGrado", name:"Proyecto de Grado", code:"34814", credits:4, year:4, sem:2, prereq:["planPF"]},
-  {id:"gerTI", name:"Gerencia Estratégica de TI", code:"34804", credits:3, year:4, sem:2, prereq:[]},
-  {id:"epistIng", name:"Epistemología de la Ingeniería", code:"2256", credits:3, year:4, sem:2, prereq:[]},
-  {id:"enfasis82", name:"Énfasis", code:"ENF-2", credits:3, year:4, sem:2, prereq:[]},
+/* SEM 6 */
+{id:"s6_1",sem:6,name:"Ecuaciones Diferenciales",code:"1300",credits:3,type:"basic"},
+{id:"s6_2",sem:6,name:"Optimización y Simulación",code:"34866",credits:2,type:"engineering"},
+{id:"s6_3",sem:6,name:"Análisis de Algoritmos",code:"3194",credits:2,type:"engineering"},
+{id:"s6_4",sem:6,name:"Desarrollo Web",code:"34807",credits:3,type:"engineering"},
+{id:"s6_5",sem:6,name:"Introducción a la Computación Móvil",code:"34808",credits:2,type:"engineering"},
+{id:"s6_6",sem:6,name:"Fe y compromiso del ingeniero",code:"2476",credits:2,type:"human"},
+{id:"s6_c",sem:6,name:"Complementaria",code:"COMP-2",credits:3,type:"complementary",editable:true},
+
+/* SEM 7 */
+{id:"s7_1",sem:7,name:"Análisis Numérico",code:"1291",credits:3,type:"basic"},
+{id:"s7_2",sem:7,name:"Introducción a la Inteligencia Artificial",code:"4084",credits:3,type:"engineering"},
+{id:"s7_3",sem:7,name:"Planeación de Proyecto Final",code:"31339",credits:2,type:"purple"},
+{id:"s7_4",sem:7,name:"Arquitectura de Software",code:"4185",credits:3,type:"engineering"},
+{id:"s7_5",sem:7,name:"Proyecto Social Universitario",code:"5100",credits:2,type:"human"},
+{id:"s7_6",sem:7,name:"Ética en la Era de la Información",code:"34863",credits:2,type:"human"},
+{id:"s7_e",sem:7,name:"Énfasis",code:"ENF-1",credits:3,type:"purple",editable:true},
+
+/* SEM 8 */
+{id:"s8_cb",sem:8,name:"Electiva de Ciencias Básicas",code:"CB",credits:3,type:"basic",lockCredits:true},
+{id:"s8_1",sem:8,name:"Tecnologías Digitales Emergentes",code:"34802",credits:2,type:"engineering"},
+{id:"s8_2",sem:8,name:"Proyecto de Grado",code:"34814",credits:3,type:"purple"},
+{id:"s8_3",sem:8,name:"Gerencia Estratégica de TI",code:"34804",credits:2,type:"engineering"},
+{id:"s8_4",sem:8,name:"Epistemología de la Ingeniería",code:"2356",credits:2,type:"human"},
+{id:"s8_e",sem:8,name:"Énfasis",code:"ENF-2",credits:3,type:"purple",editable:true}
 ];
 
-const STORAGE_KEY = "mallaProgreso_neutro_v1";
-let approved = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let approved=new Set(JSON.parse(localStorage.getItem("approved")||"[]"));
 
-function missingPrereqs(course){
-  return course.prereq.filter(p => !approved.has(p));
-}
-function courseStatus(course){
-  const missing = missingPrereqs(course);
-  if(approved.has(course.id)) return "done";
-  if(missing.length) return "locked";
-  return "open";
-}
-function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify([...approved])); }
-function resetProgress(){ approved = new Set(); save(); render(); }
-
-function makeCourseEl(course){
-  const el = document.createElement("div");
-  const status = courseStatus(course);
-  el.className = `course ${status}`;
-  el.dataset.id = course.id;
-
-  const info = document.createElement("div");
-  info.className = "info";
-  info.innerHTML = `
-    <div class="name">${course.name}</div>
-    <div class="meta">Código ${course.code} · ${course.credits} créditos</div>
-  `;
-
-  const action = document.createElement("div");
-  action.className = "action";
-  const btn = document.createElement("button");
-  btn.textContent = approved.has(course.id) ? "Desaprobar" : "Aprobar";
-  btn.addEventListener("click", (e)=>{
-    e.stopPropagation();
-    if(status === "locked") return;
-    if(approved.has(course.id)) approved.delete(course.id);
-    else approved.add(course.id);
-    save(); render();
-  });
-  if(status === "locked"){ btn.disabled = true; }
-  action.appendChild(btn);
-
-  const tooltip = document.createElement("div");
-  tooltip.className = "tooltip";
-  const miss = missingPrereqs(course);
-  if(miss.length){
-    const names = miss.map(id => (COURSES.find(x=>x.id===id)||{name:id}).name).join(", ");
-    tooltip.textContent = `Bloqueada. Faltan: ${names}`;
-  }
-
-  el.appendChild(info);
-  el.appendChild(action);
-  el.appendChild(tooltip);
-  return el;
+function save(){
+  localStorage.setItem(STORAGE,JSON.stringify(courses));
+  localStorage.setItem("approved",JSON.stringify([...approved]));
 }
 
 function render(){
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  for(let y=1; y<=4; y++){
-    const yearCol = document.createElement("section");
-    yearCol.className = "year";
-    yearCol.innerHTML = `<h2>Año ${y}</h2>`;
-    const semesters = document.createElement("div");
-    semesters.className = "semesters";
-    for(let s=1; s<=2; s++){
-      const semBox = document.createElement("div");
-      semBox.className = "semester";
-      semBox.innerHTML = `<h3>Semestre ${s}</h3>`;
-      const courses = COURSES.filter(c=>c.year===y && c.sem===s);
-      courses.forEach(c=> semBox.appendChild(makeCourseEl(c)));
-      semesters.appendChild(semBox);
-    }
-    yearCol.appendChild(semesters);
-    grid.appendChild(yearCol);
+  const grid=document.getElementById("grid");
+  grid.innerHTML="";
+  for(let s=1;s<=8;s++){
+    const box=document.createElement("div");
+    box.className="semester";
+    box.innerHTML=`<h2>Semestre ${s}</h2>`;
+    courses.filter(c=>c.sem===s).forEach(c=>{
+      const el=document.createElement("div");
+      el.className=`course ${c.type} ${approved.has(c.id)?"done":""}`;
+      el.innerHTML=`<strong>${c.name}</strong><br><small>${c.code} · ${c.credits} créditos</small>`;
+      if(c.editable){
+        const ed=document.createElement("div");
+        ed.className="edit";
+        ed.innerHTML=`
+          <input value="${c.name}">
+          <input value="${c.code}">
+          <input value="${c.credits}" ${c.lockCredits?"disabled":""}>
+        `;
+        ed.querySelectorAll("input").forEach((inp,i)=>{
+          inp.oninput=()=>{
+            if(i===0)c.name=inp.value;
+            if(i===1)c.code=inp.value;
+            if(i===2 && !c.lockCredits)c.credits=parseInt(inp.value)||0;
+            save();updateStats();render();
+          }
+        });
+        el.appendChild(ed);
+      }
+      const btn=document.createElement("button");
+      btn.textContent=approved.has(c.id)?"Desmarcar":"Aprobar";
+      btn.onclick=()=>{
+        approved.has(c.id)?approved.delete(c.id):approved.add(c.id);
+        save();updateStats();render();
+      };
+      el.appendChild(btn);
+      box.appendChild(el);
+    });
+    grid.appendChild(box);
   }
-  drawPrereqLines();
+  updateStats();
 }
 
-function drawPrereqLines(){
-  const svg = document.querySelector(".conn");
-  svg.innerHTML = "";
-  const box = svg.getBoundingClientRect();
-  COURSES.forEach(course=>{
-    course.prereq.forEach(pid=>{
-      const fromEl = document.querySelector(`.course[data-id="${pid}"]`);
-      const toEl = document.querySelector(`.course[data-id="${course.id}"]`);
-      if(!fromEl || !toEl) return;
-      const a = fromEl.getBoundingClientRect();
-      const b = toEl.getBoundingClientRect();
-      const x1 = a.right - box.left, y1 = a.top + a.height/2 - box.top;
-      const x2 = b.left - box.left, y2 = b.top + b.height/2 - box.top;
-      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-      const d = `M ${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}`;
-      path.setAttribute("d", d);
-      svg.appendChild(path);
-    });
+function updateStats(){
+  let total=0,elec=0,comp=0,enf=0;
+  approved.forEach(id=>{
+    const c=courses.find(x=>x.id===id);
+    if(!c)return;
+    total+=c.credits;
+    if(c.type==="elective")elec+=c.credits;
+    if(c.type==="complementary")comp+=c.credits;
+    if(c.type==="purple" && c.name.includes("Énfasis"))enf+=c.credits;
   });
+  document.getElementById("stats").innerHTML=`
+    <div class="stat">Carrera total: ${total} / ${TOTAL_CREDITS}</div>
+    <div class="stat">Electivas: ${elec} / ${ELECTIVE_TOTAL}</div>
+    <div class="stat">Complementarias: ${comp} / ${COMPLEMENTARY_TOTAL}</div>
+    <div class="stat">Énfasis: ${enf} / ${EMPHASIS_TOTAL}</div>
+  `;
 }
-window.addEventListener("resize", drawPrereqLines);
-document.getElementById("reset").addEventListener("click", resetProgress);
+
 render();
 </script>
+
 </body>
 </html>
