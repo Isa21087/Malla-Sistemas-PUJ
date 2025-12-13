@@ -2,21 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan de Estudios – Ingeniería de Sistemas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* Colores */
   --amarillo:#FFF3C4;
   --rosado:#FADADD;
   --azul:#DCEBFA;
   --verde:#E6F4EA;
   --morado:#EFE3FA;
   --azulfuerte:#C7DAF5;
-  --bloqueado:#F2F2F2;
+  --bloqueado:#F0F0F0; /* Color de fondo claro para bloqueado */
+  /* Colores Oscuros */
   --bg-dark:#2c1b2f;
   --text-dark:#fcdde1;
-  --linea:#f6c6d1;
+  --card-dark:#3d1f3e;
 }
 body{
+  /* Usar la fuente cargada */
   font-family:'Poppins',sans-serif;
   margin:0;
   padding:20px;
@@ -31,218 +36,232 @@ header{
   padding:20px;
   margin-bottom:25px;
   box-shadow:0 8px 20px rgba(0,0,0,.08);
-  transition: background .5s;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-body.dark header{background:#3d1f3e;}
-header h1{text-align:center;margin:0 0 15px 0}
-.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px}
-.stat{background:#f7f7f7;border-radius:14px;padding:10px 16px;font-weight:500;transition: background .5s}
-body.dark .stat{background:#4c2a4d;}
+body.dark header{background:var(--card-dark);box-shadow:none;}
+header h1{text-align:center;margin:0;}
+header button{
+  margin:5px;
+  padding:8px 15px; /* Aumentado para mejor click */
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  background:#f0f0f0;
+  transition:background .3s;
+}
+body.dark header button{
+  background:#4a284c;
+  color:var(--text-dark);
+}
 .semestre{margin-bottom:30px}
 .semestre h2{margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{
-  border-radius:18px;
-  padding:14px;
-  box-shadow:0 6px 15px rgba(0,0,0,.07);
-  position:relative;
-  transition:.3s, transform .3s;
-  cursor:pointer;
+.grid{
+  display:grid;
+  /* Mejorado para 4 columnas en pantallas grandes y se ajusta automáticamente */
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px; /* Aumentado el espacio */
 }
-.card.locked{background:var(--bloqueado);opacity:.5;pointer-events:none}
-.card.completed{outline:3px solid #9be7b2;transform:scale(1.05);}
-.card input{width:100%;border:none;background:transparent;font-family:inherit;font-size:14px;margin:3px 0}
-.card small{font-size:12px;opacity:.8}
-.badge{position:absolute;top:10px;right:12px;font-size:11px;background:white;padding:3px 8px;border-radius:999px;pointer-events:none}
-
+.card{
+  border-radius:12px;
+  padding:15px; /* Aumentado el padding */
+  box-shadow:0 3px 10px rgba(0,0,0,.1);
+  position:relative;
+  transition: transform .3s, opacity .3s, box-shadow .3s;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  min-height:100px; /* Altura mínima para mejor consistencia */
+}
+body.dark .card{box-shadow:none;}
+.card.locked{
+  background:var(--bloqueado) !important; /* Asegura que el color de bloqueo se aplique */
+  color:#999;
+  opacity:0.7;
+  /* Eliminamos pointer-events:none; para que se pueda hacer hover y ver los prerrequisitos */
+  cursor:not-allowed;
+}
+.card.completed{
+  outline:4px solid #4CAF50; /* Color verde más fuerte */
+  box-shadow:0 5px 15px rgba(0,128,0,.2);
+  transform:scale(1.03);
+}
+.card strong{font-weight:600;}
+.card input{
+  width:calc(100% - 6px); /* Ajuste de ancho */
+  border:1px solid #ddd;
+  padding:3px;
+  margin:5px 0 0 0;
+  border-radius:5px;
+  text-align:center;
+}
+.card small{font-size:12px;opacity:.8;margin-bottom:5px;}
+.related{
+  transform:scale(1.05); /* Escala más sutil */
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
+/* Clases de color para materias */
 .amarillo{background:var(--amarillo)}
 .rosado{background:var(--rosado)}
 .azul{background:var(--azul)}
 .verde{background:var(--verde)}
 .morado{background:var(--morado)}
 .azulfuerte{background:var(--azulfuerte)}
-
-/* Hover resaltar relacionados */
-.card:hover, .related{transform:scale(1.08);box-shadow:0 8px 20px rgba(0,0,0,.15);}
-
-/* Canvas para líneas de prerrequisitos */
-#lineas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
 </style>
 </head>
 <body>
 <header>
   <h1>🧠 Plan de Estudios – Ingeniería de Sistemas</h1>
-  <div class="stats">
-    <div class="stat" id="total"></div>
-    <div class="stat" id="electivas"></div>
-    <div class="stat" id="complementarias"></div>
-    <div class="stat" id="enfasis"></div>
-  </div>
-  <button onclick="document.body.classList.toggle('dark')">Toggle Dark Mode 🌙</button>
-  <button onclick="modoRuta()">Modo Solo Ruta ✨</button>
+  <button onclick="document.body.classList.toggle('dark')">Modo Oscuro 🌙</button>
 </header>
 
 <div id="contenedor"></div>
-<canvas id="lineas"></canvas>
 
 <script>
-// Materias con prerrequisitos y colores
+// Materias simplificadas para prueba
 const materias = {
   CD:{nombre:'Cálculo Diferencial',pre:[],abre:['CI','FM'],color:'amarillo'},
   CI:{nombre:'Cálculo Integral',pre:['CD'],abre:['PE'],color:'amarillo'},
-  AL:{nombre:'Álgebra Lineal',pre:[],abre:['CV','ED'],color:'amarillo'},
-  CV:{nombre:'Cálculo Vectorial',pre:['CI','AL'],abre:[],color:'amarillo'},
   FM:{nombre:'Física Mecánica',pre:['CD'],abre:[],color:'amarillo'},
-  PE:{nombre:'Probabilidad y Estadística',pre:['CI'],abre:['OS'],color:'amarillo'},
-  ED:{nombre:'Ecuaciones Diferenciales',pre:['CI','AL'],abre:['AN'],color:'amarillo'},
-  AN:{nombre:'Análisis Numérico',pre:['ED'],abre:[],color:'amarillo'},
-
-  IP:{nombre:'Introducción a la Programación',pre:[],abre:['PA','AOC','CR'],color:'rosado'},
-  LMD:{nombre:'Lógica y Matemáticas Discretas',pre:[],abre:['TC','EDT','BD'],color:'rosado'},
-  PA:{nombre:'Programación Avanzada',pre:['IP'],abre:['TC','EDT','BD','ADS'],color:'rosado'},
-
-  PS:{nombre:'Pensamiento Sistémico',pre:[],abre:['SI'],color:'rosado'},
-  II:{nombre:'Introducción a la Ingeniería',pre:[],abre:['PDI'],color:'rosado'},
-  FSI:{nombre:'Fundamentos Seguridad de la Información',pre:[],abre:['ISD'],color:'rosado'},
-
-  PDI:{nombre:'Proyecto de Diseño en Ingeniería',pre:['II'],abre:['PIE','ST'],color:'rosado'},
-  GFTI:{nombre:'Gestión Financiera de Proyectos TI',pre:[],abre:['GPI'],color:'rosado'},
-  AOC:{nombre:'Arquitectura y Organización del Computador',pre:['IP'],abre:['SO'],color:'rosado'},
-  BD:{nombre:'Bases de Datos',pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado'},
-  ADS:{nombre:'Análisis y Diseño de Software',pre:['PA'],abre:['FIS','ISD'],color:'rosado'},
-  CR:{nombre:'Comunicaciones y Redes',pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado'},
-
-  ST:{nombre:'Significación Teológica',pre:['PDI'],abre:['PSU'],color:'azul'},
-  PSU:{nombre:'Proyecto Social Universitario',pre:['ST'],abre:[],color:'azul'},
-  FE:{nombre:'Fe y Compromiso del Ingeniero',pre:[],abre:[],color:'azul'},
-
-  EDT:{nombre:'Estructuras de Datos',pre:['LMD','PA'],abre:['IA','AA'],color:'rosado'},
-  SO:{nombre:'Sistemas Operativos',pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado'},
-  GPI:{nombre:'Gestión de Proyectos de Innovación y Emprendimiento TI',pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado'},
-  FIS:{nombre:'Fundamentos de Ingeniería de Software',pre:['ADS'],abre:['ICM','PSU'],color:'rosado'},
-  ISD:{nombre:'Introducción a Sistemas Distribuidos',pre:['FSI','CR','ADS','SO'],abre:['AS'],color:'rosado'},
-
-  TC:{nombre:'Teoría de la Computación',pre:['LMD','PA'],abre:['AA','DW'],color:'rosado'},
-  OS:{nombre:'Optimización y Simulación',pre:['AL','PE'],abre:[],color:'rosado'},
-  AA:{nombre:'Análisis de Algoritmos',pre:['EDT','TC'],abre:[],color:'rosado'},
-
-  DW:{nombre:'Desarrollo Web',pre:['BD','CR','TC'],abre:['AS'],color:'rosado'},
-  ICM:{nombre:'Introducción a la Computación Móvil',pre:['BD','CR','FIS'],abre:['AS'],color:'rosado'},
-  IA:{nombre:'Introducción a la Inteligencia Artificial',pre:['EDT'],abre:[],color:'rosado'},
-
-  PPF:{nombre:'Planeación de Proyecto Final',pre:['SO','GPI'],abre:['PG'],color:'morado'},
-  AS:{nombre:'Arquitectura de Software',pre:['DW','ICM','ISD'],abre:[],color:'rosado'},
-  PIE:{nombre:'Proyecto de Innovación y Emprendimiento',pre:['PDI','SO','GPI'],abre:['PG','GETI','FE'],color:'morado'},
-  PG:{nombre:'Proyecto de Grado',pre:['PPF'],abre:[],color:'morado'},
-  GETI:{nombre:'Gerencia Estratégica de TI',pre:['PIE'],abre:[],color:'morado'},
-
-  ELECTIVA:{nombre:'Electiva',pre:[],abre:[],color:'verde'},
-  COMP:{nombre:'Complementaria',pre:[],abre:[],color:'azulfuerte'},
-  CON:{nombre:'Constitución y Derecho Civil',pre:[],abre:[],color:'azulfuerte'},
-  ETICA:{nombre:'Ética en la Era de la Información',pre:[],abre:[],color:'azulfuerte'},
-  ENF:{nombre:'Énfasis',pre:['PPF'],abre:[],color:'morado'},
-  TDE:{nombre:'Tecnologías Digitales Emergentes',pre:[],abre:[],color:'azulfuerte'},
-  EPI:{nombre:'Epistemología de la Ingeniería',pre:[],abre:[],color:'azulfuerte'}
+  PE:{nombre:'Probabilidad y Estadística',pre:['CI'],abre:[],color:'amarillo'},
+  IP:{nombre:'Introducción a la Programación',pre:[],abre:['PA'],color:'rosado'},
+  PA:{nombre:'Programación Avanzada',pre:['IP'],abre:[],color:'rosado'},
+  ED:{nombre:'Estructuras de Datos',pre:['PA'],abre:[],color:'rosado'} // Añadida para más prueba
 };
 
-// Estado
+const semestres = {
+  1:['CD','IP','FM'],
+  2:['CI','PE','PA'],
+  3:['ED']
+};
+
 const estado = {};
+// Inicializar el estado de todas las materias a 'false'
 Object.keys(materias).forEach(k=>estado[k]=false);
 
-// Semestres
-const semestres = {
-  1:['CD','LMD','IP','PS','II','FSI'],
-  2:['CI','AL','PA','GFTI','PDI','AOC','ELECTIVA'],
-  3:['CV','BD','ADS','CR','ST','ELECTIVA'],
-  4:['FM','EDT','SO','GPI','FIS','SO'],
-  5:['PE','TC','PIE','ICM','CON','COMP','ELECTIVA'],
-  6:['ED','OS','AA','DW','ICM','FE','COMP'],
-  7:['AN','IA','PPF','AS','PSU','ETICA','ENF'],
-  8:['CI','TDE','PG','GETI','EPI','ENF']
-};
-
-// Generar materias
 const contenedor = document.getElementById('contenedor');
-for(let s=1;s<=8;s++){
-  const div = document.createElement('div');
-  div.className='semestre';
-  div.innerHTML=`<h2>Semestre ${s}</h2><div class="grid" id="sem${s}"></div>`;
-  contenedor.appendChild(div);
-  const grid = div.querySelector('.grid');
-  semestres[s].forEach(m=>{
-    const card = document.createElement('div');
-    card.className='card '+materias[m].color;
-    card.dataset.id=m;
-    card.innerHTML=`<strong>${materias[m].nombre}</strong><br><small>${m}</small><br>Créditos: <input type="number" value="3"></input>`;
-    card.addEventListener('click',()=>toggleMateria(m,card));
-    grid.appendChild(card);
-  });
-}
 
-// Manejo de clic con bloqueo y animación
-function toggleMateria(id, el){
-  const faltan = materias[id].pre.filter(p=>!estado[p]);
-  if(faltan.length>0){
-    alert('No puedes marcar esta materia. Debes completar primero sus prerrequisitos.');
-    return;
+// Función para construir la interfaz
+function construirPlan() {
+  contenedor.innerHTML = ''; // Limpiar por si se reconstruye
+  for(let s=1;s<=Object.keys(semestres).length;s++){
+    const div = document.createElement('div');
+    div.className='semestre';
+    div.innerHTML=`<h2>Semestre ${s}</h2><div class="grid" id="sem${s}"></div>`;
+    contenedor.appendChild(div);
+    const grid = div.querySelector('.grid');
+    
+    // Asegurarse de que el semestre existe
+    if (semestres[s]) {
+      semestres[s].forEach(m=>{
+        const materia = materias[m];
+        if (materia) {
+          const card = document.createElement('div');
+          card.className=`card ${materia.color} ${estado[m] ? 'completed' : ''}`;
+          card.dataset.id=m;
+          
+          let preInfo = materia.pre.length > 0 ? `Prerreq: ${materia.pre.join(', ')}` : 'Sin Prerreq.';
+          
+          card.innerHTML=`
+            <strong>${materia.nombre}</strong><br>
+            <small>${m} - ${preInfo}</small><br>
+            Créditos: <input type="number" value="3" min="1" max="10" title="Créditos">
+          `;
+          
+          // Prevenir que el click en el input active el toggle de la materia
+          card.querySelector('input').addEventListener('click', (e) => e.stopPropagation());
+          
+          card.addEventListener('click',()=>toggleMateria(m,card));
+          card.addEventListener('mouseenter',()=>resaltar(m,true));
+          card.addEventListener('mouseleave',()=>resaltar(m,false));
+          grid.appendChild(card);
+        }
+      });
+    }
   }
-  estado[id]=!estado[id];
-  el.classList.toggle('completed');
   actualizarBloqueos();
 }
 
-// Bloqueo dinámico
+function toggleMateria(id, el){
+  // No se permite desmarcar si es prerrequisito de una materia completada
+  const esPrerrequisitoDeCompletada = Object.keys(materias).some(m => 
+    estado[m] && materias[m].pre.includes(id)
+  );
+  
+  if(estado[id] && esPrerrequisitoDeCompletada){
+    alert('No puedes desmarcar esta materia. Es prerrequisito de otra(s) materia(s) que ya has completado.');
+    return;
+  }
+  
+  const faltan = materias[id].pre.filter(p=>!estado[p]);
+  
+  // Si está bloqueada y no se va a desmarcar
+  if(el.classList.contains('locked') && !estado[id]){
+    let faltantes = faltan.map(p => materias[p].nombre).join(', ');
+    alert(`No puedes marcar esta materia. Debes completar primero los siguientes prerrequisitos: ${faltantes}.`);
+    return;
+  }
+
+  // Si está desbloqueada y se va a marcar
+  if(!estado[id]){
+    estado[id]=true;
+    el.classList.add('completed');
+  } else {
+    // Si se va a desmarcar y NO es prerrequisito de nada completado
+    estado[id]=false;
+    el.classList.remove('completed');
+  }
+  
+  actualizarBloqueos();
+}
+
 function actualizarBloqueos(){
   document.querySelectorAll('.card').forEach(card=>{
     const id = card.dataset.id;
     const faltan = materias[id].pre.filter(p=>!estado[p]);
+    
     if(faltan.length>0){
-      card.classList.add('locked');
+      // Si faltan prerrequisitos, se bloquea (a menos que ya esté completada, que no debería pasar al marcar)
+      if (!estado[id]) {
+        card.classList.add('locked');
+      }
     }else{
+      // Si NO faltan prerrequisitos, se desbloquea
       card.classList.remove('locked');
     }
   });
 }
 
-// Hover resaltar relacionados
-document.querySelectorAll('.card').forEach(c=>{
-  c.addEventListener('mouseenter',()=>resaltar(c.dataset.id,true));
-  c.addEventListener('mouseleave',()=>resaltar(c.dataset.id,false));
-});
-
 function resaltar(id,hover){
-  const related = materias[id].abre;
+  // Resalta los ABRÉ
+  const relatedAbre = materias[id].abre;
   document.querySelectorAll('.card').forEach(c=>{
-    if(related.includes(c.dataset.id)){
-      if(hover) c.classList.add('related');
-      else c.classList.remove('related');
+    if(relatedAbre.includes(c.dataset.id)){
+      c.classList.toggle('related',hover);
+    }
+  });
+  
+  // Resalta los PRERREQUISITOS de esta materia (al hacer hover en una materia)
+  const relatedPre = materias[id].pre;
+  document.querySelectorAll('.card').forEach(c=>{
+    if(relatedPre.includes(c.dataset.id)){
+      c.classList.toggle('related',hover);
+    }
+  });
+  
+  // Resalta las materias que tienen ESTA materia como PRERREQUISITO
+  Object.keys(materias).forEach(mId => {
+    if (materias[mId].pre.includes(id)) {
+      document.querySelector(`[data-id="${mId}"]`)?.classList.toggle('related', hover);
     }
   });
 }
 
-// Modo solo ruta hasta Proyecto de Grado
-let rutaActiva=false;
-function modoRuta(){
-  rutaActiva=!rutaActiva;
-  if(rutaActiva){
-    document.querySelectorAll('.card').forEach(c=>{
-      if(!llegaAGrado(c.dataset.id)) c.style.display='none';
-    });
-  }else{
-    document.querySelectorAll('.card').forEach(c=>{
-      c.style.display='block';
-    });
-  }
-}
-function llegaAGrado(id, visited=[]){
-  if(id==='PG') return true;
-  if(visited.includes(id)) return false;
-  visited.push(id);
-  return materias[id].abre.some(a=>llegaAGrado(a,visited));
-}
 
-// Actualizar bloqueos inicial
-actualizarBloqueos();
+// Inicializar
+construirPlan();
 </script>
 </body>
 </html>
