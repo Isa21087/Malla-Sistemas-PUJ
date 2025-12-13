@@ -1,17 +1,3 @@
-<div class="card [COLOR]" data-creditos-fijos="X" data-tipo="Y"> 
-    <div class="card-content"> 
-        <div class="card-info">...</div> 
-        <input type="checkbox" ...>
-    </div> 
-</div> ```
-
-Parece que en la versión que estás usando, se rompió la estructura, haciendo que las clases `card` y `grid` no funcionen.
-
-**Instrucción Final:** Por favor, reemplaza todo tu archivo `index.html` con la siguiente versión **totalmente revisada** que corrige el error de JavaScript de la línea 681 (agregando la etiqueta faltante) y asegura la correcta anidación de todas las tarjetas.
-
-### 🟢 Código Completo Corregido (Incluye Arreglo JS y HTML)
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -281,37 +267,37 @@ body.dark .card input{
   <div class="semestre" data-semestre="1">
     <h3>SEMESTRE 1</h3>
     <div class="grid">
-            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1295">
           <div class="card-content">
             <div class="card-info"><strong>Cálculo Diferencial</strong><small>1295</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-33518">
           <div class="card-content">
             <div class="card-info"><strong>Lógica y Matemáticas Discretas</strong><small>33518</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-33698">
           <div class="card-content">
             <div class="card-info"><strong>Introducción a la Programación</strong><small>33698</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4075">
           <div class="card-content">
             <div class="card-info"><strong>Pensamiento Sistémico</strong><small>4075</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-33763">
           <div class="card-content">
             <div class="card-info"><strong>Introducción a la Ingeniería</strong><small>33763</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34809">
           <div class="card-content">
             <div class="card-info"><strong>Fundamentos Seguridad de la Información</strong><small>34809</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -324,37 +310,37 @@ body.dark .card input{
   <div class="semestre" data-semestre="2">
     <h3>SEMESTRE 2</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1297" data-prereq="1295">
           <div class="card-content">
             <div class="card-info"><strong>Cálculo Integral</strong><small>1297</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1290">
           <div class="card-content">
             <div class="card-info"><strong>Álgebra Lineal</strong><small>1290</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-33699" data-prereq="33698">
           <div class="card-content">
             <div class="card-info"><strong>Programación Avanzada</strong><small>33699</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34816">
           <div class="card-content">
             <div class="card-info"><strong>Gestión Financiera de Proyectos de TI</strong><small>34816</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-33733">
           <div class="card-content">
             <div class="card-info"><strong>Proyecto de Diseño en Ingeniería</strong><small>33733</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34580">
           <div class="card-content">
             <div class="card-info"><strong>Arquitectura y Organización del Computador</strong><small>34580</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -382,31 +368,31 @@ body.dark .card input{
   <div class="semestre" data-semestre="3">
     <h3>SEMESTRE 3</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1299" data-prereq="1297">
           <div class="card-content">
             <div class="card-info"><strong>Cálculo Vectorial</strong><small>1299</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA" id="mat-33700" data-prereq="33699">
           <div class="card-content">
             <div class="card-info"><strong>Bases de Datos</strong><small>33700</small><p>4 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34805" data-prereq="33699">
           <div class="card-content">
             <div class="card-info"><strong>Análisis y Diseño de Software</strong><small>34805</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="4" data-tipo="INGENIERIA" id="mat-4190">
           <div class="card-content">
             <div class="card-info"><strong>Comunicaciones y Redes</strong><small>4190</small><p>4 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2544">
           <div class="card-content">
             <div class="card-info"><strong>Significación teológica</strong><small>2544</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -430,37 +416,37 @@ body.dark .card input{
   <div class="semestre" data-semestre="4">
     <h3>SEMESTRE 4</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1340" data-prereq="1299">
           <div class="card-content">
             <div class="card-info"><strong>Física Mecánica</strong><small>1340</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4196" data-prereq="33699">
           <div class="card-content">
             <div class="card-info"><strong>Estructuras de Datos</strong><small>4196</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4082" data-prereq="33700">
           <div class="card-content">
             <div class="card-info"><strong>Sistemas de Información</strong><small>4082</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34803" data-prereq="33733">
           <div class="card-content">
             <div class="card-info"><strong>Gestión de Proyectos de Innovación y Emprendimiento de TI</strong><small>34803</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34806" data-prereq="34805">
           <div class="card-content">
             <div class="card-info"><strong>Fundamentos de Ingeniería de Software</strong><small>34806</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4085" data-prereq="34580">
           <div class="card-content">
             <div class="card-info"><strong>Sistemas Operativos</strong><small>4085</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -477,31 +463,31 @@ body.dark .card input{
   <div class="semestre" data-semestre="5">
     <h3>SEMESTRE 5</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-33732" data-prereq="1290,1297">
           <div class="card-content">
             <div class="card-info"><strong>Probabilidad y Estadística</strong><small>33732</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34801" data-prereq="4196,33518">
           <div class="card-content">
             <div class="card-info"><strong>Teoría de la Computación</strong><small>34801</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34810" data-prereq="34803">
           <div class="card-content">
             <div class="card-info"><strong>Proyecto de Innovación y Emprendimiento</strong><small>34810</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-22586" data-prereq="4190,4085">
           <div class="card-content">
             <div class="card-info"><strong>Introducción a los Sistemas Distribuidos</strong><small>22586</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-16143">
           <div class="card-content">
             <div class="card-info"><strong>Constitución y Derecho Civil</strong><small>16143</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -537,37 +523,37 @@ body.dark .card input{
   <div class="semestre" data-semestre="6">
     <h3>SEMESTRE 6</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1300" data-prereq="1299">
           <div class="card-content">
             <div class="card-info"><strong>Ecuaciones Diferenciales</strong><small>1300</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34866" data-prereq="33732,4196">
           <div class="card-content">
             <div class="card-info"><strong>Optimización y Simulación</strong><small>34866</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-3194" data-prereq="4196,34801">
           <div class="card-content">
             <div class="card-info"><strong>Análisis de Algoritmos</strong><small>3194</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-34807" data-prereq="33700,4196">
           <div class="card-content">
             <div class="card-info"><strong>Desarrollo Web</strong><small>34807</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34808" data-prereq="4196">
           <div class="card-content">
             <div class="card-info"><strong>Introducción a la Computación Móvil</strong><small>34808</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2476">
           <div class="card-content">
             <div class="card-info"><strong>Fe y compromiso del ingeniero</strong><small>2476</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -595,13 +581,13 @@ body.dark .card input{
   <div class="semestre" data-semestre="7">
     <h3>SEMESTRE 7</h3>
     <div class="grid">
-      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+      <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-1291" data-prereq="1300">
           <div class="card-content">
             <div class="card-info"><strong>Análisis Numérico</strong><small>1291</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4084" data-prereq="33518,4196">
           <div class="card-content">
             <div class="card-info"><strong>Introducción a la Inteligencia Artificial</strong><small>4084</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -616,19 +602,19 @@ body.dark .card input{
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
       </div>
-      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="3" data-tipo="INGENIERIA" id="mat-4185" data-prereq="34806">
           <div class="card-content">
             <div class="card-info"><strong>Arquitectura de Software</strong><small>4185</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-5100">
           <div class="card-content">
             <div class="card-info"><strong>Proyecto Social Universitario</strong><small>5100</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-34863">
           <div class="card-content">
             <div class="card-info"><strong>Ética en la Era de la Información</strong><small>34863</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -652,7 +638,7 @@ body.dark .card input{
   <div class="semestre" data-semestre="8">
     <h3>SEMESTRE 8</h3>
     <div class="grid">
-            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS">
+            <div class="card amarillo" data-creditos-fijos="3" data-tipo="C_BASICAS" id="mat-electiva-cb">
           <div class="card-content">
             <div class="card-info">
               <strong>• Electiva de Ciencias Básicas</strong>
@@ -664,7 +650,7 @@ body.dark .card input{
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-            <div class="card rosado locked" data-creditos-fijos="2" data-tipo="INGENIERIA" id="tde">
+            <div class="card rosado locked" data-creditos-fijos="2" data-tipo="INGENIERIA" id="tde" data-prereq="4196">
           <div class="card-content">
             <div class="card-info">
               <strong>Tecnologías Digitales Emergentes</strong><small>34802</small><p>2 créditos</p>
@@ -673,19 +659,19 @@ body.dark .card input{
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
       </div>
-      <div class="card morado" data-creditos-fijos="3" data-tipo="PROYECTO_ENF">
+      <div class="card morado" data-creditos-fijos="3" data-tipo="PROYECTO_ENF" id="mat-34814" data-prereq="31339">
           <div class="card-content">
             <div class="card-info"><strong>Proyecto de Grado</strong><small>34814</small><p>3 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA">
+      <div class="card rosado" data-creditos-fijos="2" data-tipo="INGENIERIA" id="mat-34804" data-prereq="34810,4185">
           <div class="card-content">
             <div class="card-info"><strong>Gerencia Estratégica de TI</strong><small>34804</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
           </div>
         </div>
-      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA">
+      <div class="card azul" data-creditos-fijos="2" data-tipo="HUMANA" id="mat-2356">
           <div class="card-content">
             <div class="card-info"><strong>Epistemología de la Ingeniería</strong><small>2356</small><p>2 créditos</p></div>
             <input type="checkbox" class="card-checkbox" onchange="updateCredits()">
@@ -734,17 +720,88 @@ function updateCredits() {
     let enfLlevado = 0;
     let totalLlevado = 0;
 
-    // Conteo de créditos por semestre
+    // 1. Obtener la lista de códigos de materias ya completadas
+    const completedCodes = new Set();
+    document.querySelectorAll('.card').forEach(card => {
+        const checkbox = card.querySelector('.card-checkbox');
+        // Para materias fijas, el código es el que está en la etiqueta <small>
+        const materiaCode = card.querySelector('small')?.textContent.trim(); 
+        
+        if (checkbox?.checked && materiaCode && !isNaN(parseInt(materiaCode))) {
+             completedCodes.add(materiaCode);
+        }
+        
+        // Manejar materias custom (electivas/énfasis)
+        if (checkbox?.checked && !card.hasAttribute('data-creditos-fijos')) {
+             // Si es una materia custom y está marcada, se puede considerar completada, 
+             // aunque no tiene un código fijo para ser prerrequisito de otras.
+             // Su contribución al crédito se maneja en el paso 2.
+        }
+    });
+
+    // 2. Conteo de créditos por semestre y aplicación de bloqueos por prerrequisito
+    const b2Complete = document.getElementById('b2-complete').checked;
+
     document.querySelectorAll('.semestre').forEach(semestreDiv => {
         let semestreTotal = 0;
+        
         semestreDiv.querySelectorAll('.card').forEach(card => {
-            const isCompleted = card.querySelector('.card-checkbox')?.checked || false;
+            const checkbox = card.querySelector('.card-checkbox');
+            const prereqsStr = card.dataset.prereq;
+            const lockMsgDiv = card.querySelector('.lock-msg');
+            let isCompleted = checkbox?.checked || false;
+            let isPrereqMet = true; 
+            let neededPrereqs = [];
+
+            // Reiniciar el bloqueo visual por prerrequisitos fijos (si es que existe)
+            if (card.hasAttribute('data-prereq')) {
+                const prereqs = prereqsStr.split(',').map(p => p.trim());
+                
+                neededPrereqs = prereqs.filter(code => !completedCodes.has(code));
+                isPrereqMet = neededPrereqs.length === 0;
+
+                if (isCompleted) {
+                    // Si ya está completada, no importa el prerrequisito
+                    card.classList.remove('locked');
+                    if (lockMsgDiv) lockMsgDiv.style.display = 'none';
+                } else if (!isPrereqMet) {
+                    // Bloquear si el prerrequisito no se cumple
+                    card.classList.add('locked');
+                    if (lockMsgDiv) {
+                        // Crear mensaje de prerrequisitos
+                        const prereqNames = neededPrereqs.map(code => {
+                            // Buscar el nombre de la materia faltante (por ID)
+                            const prereqCard = document.getElementById(`mat-${code}`);
+                            if (prereqCard) {
+                                return prereqCard.querySelector('strong').textContent;
+                            }
+                            return code; 
+                        });
+
+                        lockMsgDiv.textContent = `Requiere: ${prereqNames.join(' y ')}`;
+                        lockMsgDiv.style.display = 'block';
+                    }
+                    checkbox.disabled = true; // Deshabilita el checkbox si está bloqueada
+                } else {
+                    // Si el prerrequisito se cumple, desbloquear y habilitar
+                    card.classList.remove('locked');
+                    if (lockMsgDiv) lockMsgDiv.style.display = 'none';
+                    checkbox.disabled = false;
+                }
+            } else if (card.id !== 'ppf' && card.id !== 'tde') {
+                 // Si no tiene prerrequisito de código y no es PPF/TDE, desbloquear.
+                 card.classList.remove('locked');
+                 if (lockMsgDiv) lockMsgDiv.style.display = 'none';
+                 checkbox.disabled = false;
+            }
+
+            // Lógica de conteo de créditos
             let currentCreditos = 0;
             let tipo = card.dataset.tipo;
 
-            // 1. Suma de Créditos (SOLO si está completada)
-            if (isCompleted) {
-                // Determinar el valor de los créditos
+            // Suma de Créditos (SOLO si está completada Y no es materia bloqueada por prerrequisito)
+            // Nota: El checkbox de una materia con prerrequisito NO cumplido estará deshabilitado.
+            if (isCompleted && !checkbox.disabled) {
                 if (card.hasAttribute('data-creditos-fijos')) {
                     currentCreditos = parseInt(card.dataset.creditosFijos) || 0;
                 } else {
@@ -767,7 +824,7 @@ function updateCredits() {
             }
         });
         
-        // Verifica que el span exista antes de intentar actualizarlo (Corrección del TypeError)
+        // Actualiza el total de créditos del semestre
         const totalCreditosSpan = semestreDiv.querySelector('.semestre-total-creditos');
         if (totalCreditosSpan) {
             totalCreditosSpan.textContent = semestreTotal;
@@ -775,7 +832,7 @@ function updateCredits() {
 
     });
 
-    // 2. Actualizar contadores globales (header)
+    // 3. Actualizar contadores globales (header)
     document.getElementById('cr-core').textContent = coreLlevado;
     document.getElementById('cr-elec').textContent = elecLlevado;
     document.getElementById('cr-comp').textContent = compLlevado;
@@ -783,10 +840,9 @@ function updateCredits() {
     document.getElementById('cr-total').textContent = totalLlevado;
 
 
-    // 3. Lógica de BLOQUEO / DESBLOQUEO (Iluminación)
+    // 4. Lógica de BLOQUEO / DESBLOQUEO de reglas especiales (PPF y TDE)
 
-    // A. Estado de Inglés B2
-    const b2Complete = document.getElementById('b2-complete').checked;
+    // A. Estado de Inglés B2 (Header)
     const b2StatusSpan = document.getElementById('b2-status');
     if (b2Complete) {
         b2StatusSpan.textContent = 'COMPLETO';
@@ -800,15 +856,17 @@ function updateCredits() {
     const ppfCard = document.getElementById('ppf');
     if (ppfCard) {
         const isPpfCompleted = ppfCard.querySelector('.card-checkbox')?.checked || false;
+        const checkbox = ppfCard.querySelector('.card-checkbox');
+
         if (b2Complete || isPpfCompleted) {
-            // Desbloqueado/Iluminado: Se quita la clase locked
             ppfCard.classList.remove('locked');
             ppfCard.querySelector('.lock-msg').style.display = 'none';
+            checkbox.disabled = false;
         } else {
-            // Bloqueado si el B2 NO está completo y la materia no está completada
             ppfCard.classList.add('locked');
             ppfCard.querySelector('.lock-msg').textContent = 'Requiere completar Inglés B2';
             ppfCard.querySelector('.lock-msg').style.display = 'block';
+            checkbox.disabled = true;
         }
     }
 
@@ -816,21 +874,26 @@ function updateCredits() {
     const tdeCard = document.getElementById('tde');
     if (tdeCard) {
         const isTdeCompleted = tdeCard.querySelector('.card-checkbox')?.checked || false;
-        if (coreLlevado >= 45 || isTdeCompleted) {
-            // Desbloqueado/Iluminado: Se quita la clase locked
+        const checkbox = tdeCard.querySelector('.card-checkbox');
+        
+        // Requisito: 45 créditos de núcleo *Y* cumplir prerrequisitos (si los tiene, en este caso 4196)
+        const prereqMet = tdeCard.classList.contains('locked') === false; // Si no está bloqueada por prereq de código.
+
+        if ((coreLlevado >= 45 && prereqMet) || isTdeCompleted) {
             tdeCard.classList.remove('locked');
             tdeCard.querySelector('.lock-msg').style.display = 'none';
+            checkbox.disabled = false;
         } else {
-            // Bloqueado si no tiene los 45 créditos y la materia no está completada
             tdeCard.classList.add('locked');
             tdeCard.querySelector('.lock-msg').textContent = `Bloqueada. Llevas ${coreLlevado} / 45 créditos de núcleo.`;
             tdeCard.querySelector('.lock-msg').style.display = 'block';
+            checkbox.disabled = true;
         }
     }
 }
 
 
-// 4. Inicialización y Event Listeners
+// 5. Inicialización y Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
     // La clase 'locked' debe estar inicialmente en el HTML para que se vea atenuada al inicio.
     // En este código ya está puesta en PPF y TDE.
