@@ -7,21 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Colores */
   --amarillo:#FFF3C4;
   --rosado:#FADADD;
   --azul:#DCEBFA;
   --verde:#E6F4EA;
   --morado:#EFE3FA;
   --azulfuerte:#C7DAF5;
-  --bloqueado:#F0F0F0; /* Color de fondo claro para bloqueado */
-  /* Colores Oscuros */
+  --bloqueado:#F0F0F0;
   --bg-dark:#2c1b2f;
   --text-dark:#fcdde1;
   --card-dark:#3d1f3e;
 }
 body{
-  /* Usar la fuente cargada */
   font-family:'Poppins',sans-serif;
   margin:0;
   padding:20px;
@@ -44,7 +41,7 @@ body.dark header{background:var(--card-dark);box-shadow:none;}
 header h1{text-align:center;margin:0;}
 header button{
   margin:5px;
-  padding:8px 15px; /* Aumentado para mejor click */
+  padding:8px 15px;
   border-radius:12px;
   border:none;
   cursor:pointer;
@@ -59,36 +56,35 @@ body.dark header button{
 .semestre h2{margin-bottom:12px}
 .grid{
   display:grid;
-  /* Mejorado para 4 columnas en pantallas grandes y se ajusta automáticamente */
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px; /* Aumentado el espacio */
+  gap:15px;
 }
 .card{
   border-radius:12px;
-  padding:15px; /* Aumentado el padding */
+  padding:15px;
   box-shadow:0 3px 10px rgba(0,0,0,.1);
   position:relative;
-  transition: transform .3s, opacity .3s, box-shadow .3s;
+  transition: transform .3s, opacity .3s, box-shadow .3s, background .3s;
   cursor:pointer;
   display:flex;
   flex-direction:column;
-  min-height:100px; /* Altura mínima para mejor consistencia */
+  min-height:100px;
 }
 body.dark .card{box-shadow:none;}
 .card.locked{
-  background:var(--bloqueado) !important; /* Asegura que el color de bloqueo se aplique */
+  background:var(--bloqueado) !important;
   color:#999;
   opacity:0.7;
   cursor:not-allowed;
 }
 .card.completed{
-  outline:4px solid #4CAF50; /* Color verde más fuerte */
+  outline:4px solid #4CAF50;
   box-shadow:0 5px 15px rgba(0,128,0,.2);
   transform:scale(1.03);
 }
 .card strong{font-weight:600;}
 .card input{
-  width:calc(100% - 6px); /* Ajuste de ancho */
+  width:calc(100% - 6px);
   border:1px solid #ddd;
   padding:3px;
   margin:5px 0 0 0;
@@ -97,17 +93,16 @@ body.dark .card{box-shadow:none;}
 }
 .card small{font-size:12px;opacity:.8;margin-bottom:5px;}
 .related{
-  transform:scale(1.05); /* Escala más sutil */
+  transform:scale(1.05);
   box-shadow:0 5px 15px rgba(0,0,0,.3);
 }
 body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
-/* Clases de color para materias */
-.amarillo{background:var(--amarillo)}
-.rosado{background:var(--rosado)}
-.azul{background:var(--azul)}
-.verde{background:var(--verde)}
-.morado{background:var(--morado)}
-.azulfuerte{background:var(--azulfuerte)}
+.amarillo{background:var(--amarillo);}
+.rosado{background:var(--rosado);}
+.azul{background:var(--azul);}
+.verde{background:var(--verde);}
+.morado{background:var(--morado);}
+.azulfuerte{background:var(--azulfuerte);}
 </style>
 </head>
 <body>
@@ -119,100 +114,125 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
 <div id="contenedor"></div>
 
 <script>
-// Materias simplificadas para prueba
+// ================================
+// LISTADO COMPLETO DE MATERIAS
+// ================================
 const materias = {
   CD:{nombre:'Cálculo Diferencial',pre:[],abre:['CI','FM'],color:'amarillo'},
-  CI:{nombre:'Cálculo Integral',pre:['CD'],abre:['PE'],color:'amarillo'},
+  CI:{nombre:'Cálculo Integral',pre:['CD'],abre:['PE','ED'],color:'amarillo'},
   FM:{nombre:'Física Mecánica',pre:['CD'],abre:[],color:'amarillo'},
-  PE:{nombre:'Probabilidad y Estadística',pre:['CI'],abre:[],color:'amarillo'},
-  IP:{nombre:'Introducción a la Programación',pre:[],abre:['PA'],color:'rosado'},
-  PA:{nombre:'Programación Avanzada',pre:['IP'],abre:[],color:'rosado'},
-  ED:{nombre:'Estructuras de Datos',pre:['PA'],abre:[],color:'rosado'}
+  PE:{nombre:'Probabilidad y Estadística',pre:['CI'],abre:['OS'],color:'amarillo'},
+  AL:{nombre:'Álgebra Lineal',pre:[],abre:['CV','OS'],color:'amarillo'},
+  CV:{nombre:'Cálculo Vectorial',pre:['CI','AL'],abre:[],color:'amarillo'},
+  ED:{nombre:'Ecuaciones Diferenciales',pre:['CI','AL'],abre:['AN'],color:'amarillo'},
+  AN:{nombre:'Análisis Numérico',pre:['ED'],abre:[],color:'amarillo'},
+  IP:{nombre:'Introducción a la Programación',pre:[],abre:['PA','AOC','CR'],color:'rosado'},
+  PA:{nombre:'Programación Avanzada',pre:['IP'],abre:['TC','EDT','BD','ADS'],color:'rosado'},
+  LMD:{nombre:'Lógica y Matemáticas Discretas',pre:[],abre:['TC','EDT','BD'],color:'rosado'},
+  PS:{nombre:'Pensamiento Sistémico',pre:[],abre:['SI'],color:'verde'},
+  II:{nombre:'Introducción a la Ingeniería',pre:[],abre:['PDI'],color:'verde'},
+  FSI:{nombre:'Fundamentos Seguridad de la Información',pre:[],abre:['ISD'],color:'verde'},
+  PDI:{nombre:'Proyecto de Diseño en Ingeniería',pre:['II'],abre:['PIE','ST'],color:'azulfuerte'},
+  GFTI:{nombre:'Gestión Financiera de Proyectos TI',pre:[],abre:['GPI'],color:'azulfuerte'},
+  AOC:{nombre:'Arquitectura y Organización del Computador',pre:['IP'],abre:['SO'],color:'azulfuerte'},
+  BD:{nombre:'Bases de Datos',pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'azulfuerte'},
+  ADS:{nombre:'Análisis y Diseño de Software',pre:['PA'],abre:['FIS','ISD'],color:'azulfuerte'},
+  CR:{nombre:'Comunicaciones y Redes',pre:['IP'],abre:['DW','ICM','ISD'],color:'azulfuerte'},
+  ST:{nombre:'Significación Teológica',pre:['PDI'],abre:['PSU'],color:'morado'},
+  PSU:{nombre:'Proyecto Social Universitario',pre:['ST','GPI','FIS'],abre:[],color:'morado'},
+  FE:{nombre:'Fe y Compromiso del Ingeniero',pre:[],abre:[],color:'morado'},
+  EDT:{nombre:'Estructuras de Datos',pre:['LMD','PA'],abre:['IA','AA'],color:'rosado'},
+  SO:{nombre:'Sistemas Operativos',pre:['AOC'],abre:['PPF','PIE','ISD'],color:'azulfuerte'},
+  GPI:{nombre:'Gestión de Proyectos de Innovación y Emprendimiento TI',pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'azulfuerte'},
+  FIS:{nombre:'Fundamentos de Ingeniería de Software',pre:['ADS'],abre:['ICM','PSU'],color:'azulfuerte'},
+  ISD:{nombre:'Introducción a Sistemas Distribuidos',pre:['FSI','CR','ADS','SO'],abre:['AS'],color:'azulfuerte'},
+  TC:{nombre:'Teoría de la Computación',pre:['LMD','PA'],abre:['AA','DW'],color:'rosado'},
+  OS:{nombre:'Optimización y Simulación',pre:['AL','PE'],abre:[],color:'amarillo'},
+  AA:{nombre:'Análisis de Algoritmos',pre:['EDT','TC'],abre:[],color:'rosado'},
+  DW:{nombre:'Desarrollo Web',pre:['BD','CR','TC'],abre:['AS'],color:'azulfuerte'},
+  ICM:{nombre:'Introducción a la Computación Móvil',pre:['BD','CR','FIS'],abre:['AS'],color:'azulfuerte'},
+  IA:{nombre:'Introducción a la Inteligencia Artificial',pre:['EDT'],abre:[],color:'rosado'},
+  PPF:{nombre:'Planeación de Proyecto Final',pre:['SO','GPI'],abre:['PG'],color:'verde'},
+  AS:{nombre:'Arquitectura de Software',pre:['DW','ICM','ISD'],abre:[],color:'azulfuerte'},
+  PIE:{nombre:'Proyecto de Innovación y Emprendimiento',pre:['PDI','SO','GPI'],abre:['PG','GETI','FE'],color:'verde'},
+  PG:{nombre:'Proyecto de Grado',pre:['PPF'],abre:[],color:'verde'},
+  GETI:{nombre:'Gerencia Estratégica de TI',pre:['PIE'],abre:[],color:'azulfuerte'},
+  ELECTIVA:{nombre:'Electiva',pre:[],abre:[],color:'azulfuerte'},
+  COMP:{nombre:'Complementaria',pre:[],abre:[],color:'azulfuerte'},
+  CON:{nombre:'Constitución y Derecho Civil',pre:[],abre:[],color:'azulfuerte'},
+  ETICA:{nombre:'Ética en la Era de la Información',pre:[],abre:[],color:'azulfuerte'},
+  ENF:{nombre:'Énfasis',pre:['PPF'],abre:[],color:'azulfuerte'},
+  TDE:{nombre:'Tecnologías Digitales Emergentes',pre:[],abre:[],color:'azulfuerte'},
+  EPI:{nombre:'Epistemología de la Ingeniería',pre:[],abre:[],color:'azulfuerte'}
 };
 
+// ================================
+// SEMESTRES
+// ================================
 const semestres = {
-  1:['CD','IP','FM'],
-  2:['CI','PE','PA'],
-  3:['ED']
+  1:['CD','LMD','IP','PS','II','FSI'],
+  2:['CI','AL','PA','GFTI','PDI','AOC','BD','ELECTIVA'],
+  3:['CV','PE','ED','BD','ADS','CR','ST','COMP','CON'],
+  4:['FM','EDT','SO','GPI','FIS','ISD','FE'],
+  5:['PE','TC','AA','DW','ICM','IA','PPF','PIE','PG','GETI','ENF','ETICA','TDE','EPI']
 };
 
+// ================================
+// ESTADO
+// ================================
 const estado = {};
-// Inicializar el estado de todas las materias a 'false'
 Object.keys(materias).forEach(k=>estado[k]=false);
 
+// ================================
+// FUNCIONES
+// ================================
 const contenedor = document.getElementById('contenedor');
 
-// Función para construir la interfaz
-function construirPlan() {
-  contenedor.innerHTML = ''; // Limpiar por si se reconstruye
+function construirPlan(){
+  contenedor.innerHTML='';
   for(let s=1;s<=Object.keys(semestres).length;s++){
     const div = document.createElement('div');
     div.className='semestre';
-    div.innerHTML=`<h2>Semestre ${s}</h2><div class="grid" id="sem${s}"></div>`;
+    div.innerHTML=`<h2>Semestre ${s}</h2><div class="grid"></div>`;
     contenedor.appendChild(div);
     const grid = div.querySelector('.grid');
-    
-    // Asegurarse de que el semestre existe
-    if (semestres[s]) {
-      semestres[s].forEach(m=>{
-        const materia = materias[m];
-        if (materia) {
-          const card = document.createElement('div');
-          card.className=`card ${materia.color} ${estado[m] ? 'completed' : ''}`;
-          card.dataset.id=m;
-          
-          let preInfo = materia.pre.length > 0 ? `Prerreq: ${materia.pre.join(', ')}` : 'Sin Prerreq.';
-          
-          card.innerHTML=`
-            <strong>${materia.nombre}</strong><br>
-            <small>${m} - ${preInfo}</small><br>
-            Créditos: <input type="number" value="3" min="1" max="10" title="Créditos">
-          `;
-          
-          // Prevenir que el click en el input active el toggle de la materia
-          card.querySelector('input').addEventListener('click', (e) => e.stopPropagation());
-          
-          card.addEventListener('click',()=>toggleMateria(m,card));
-          card.addEventListener('mouseenter',()=>resaltar(m,true));
-          card.addEventListener('mouseleave',()=>resaltar(m,false));
-          grid.appendChild(card);
-        }
-      });
-    }
+    semestres[s].forEach(id=>{
+      const mat = materias[id];
+      if(!mat) return;
+      const card = document.createElement('div');
+      card.className=`card ${mat.color}`;
+      card.dataset.id=id;
+      const preInfo = mat.pre.length>0?`Prerreq: ${mat.pre.join(', ')}`:'Sin prerreq.';
+      card.innerHTML=`
+        <strong>${mat.nombre}</strong>
+        <small>${id} - ${preInfo}</small>
+        Créditos: <input type="number" value="3" min="1" max="10">
+      `;
+      // Prevenir toggle por input
+      card.querySelector('input').addEventListener('click',e=>e.stopPropagation());
+      card.addEventListener('click',()=>toggleMateria(id,card));
+      card.addEventListener('mouseenter',()=>resaltar(id,true));
+      card.addEventListener('mouseleave',()=>resaltar(id,false));
+      grid.appendChild(card);
+    });
   }
   actualizarBloqueos();
 }
 
-function toggleMateria(id, el){
-  // No se permite desmarcar si es prerrequisito de una materia completada
-  const esPrerrequisitoDeCompletada = Object.keys(materias).some(m => 
-    estado[m] && materias[m].pre.includes(id)
-  );
-  
+function toggleMateria(id,el){
+  const esPrerrequisitoDeCompletada = Object.keys(materias).some(m=>estado[m] && materias[m].pre.includes(id));
   if(estado[id] && esPrerrequisitoDeCompletada){
-    alert('No puedes desmarcar esta materia. Es prerrequisito de otra(s) materia(s) que ya has completado.');
+    alert('No puedes desmarcar esta materia. Es prerrequisito de otra(s) materia(s) completadas.');
     return;
   }
-  
   const faltan = materias[id].pre.filter(p=>!estado[p]);
-  
-  // Si está bloqueada y no se va a desmarcar
   if(el.classList.contains('locked') && !estado[id]){
-    let faltantes = faltan.map(p => materias[p].nombre).join(', ');
-    alert(`No puedes marcar esta materia. Debes completar primero los siguientes prerrequisitos: ${faltantes}.`);
+    let faltantes = faltan.map(p=>materias[p].nombre).join(', ');
+    alert(`No puedes marcar esta materia. Completa primero: ${faltantes}.`);
     return;
   }
-
-  // Si está desbloqueada y se va a marcar
-  if(!estado[id]){
-    estado[id]=true;
-    el.classList.add('completed');
-  } else {
-    // Si se va a desmarcar y NO es prerrequisito de nada completado
-    estado[id]=false;
-    el.classList.remove('completed');
-  }
-  
+  estado[id]=!estado[id];
+  el.classList.toggle('completed');
   actualizarBloqueos();
 }
 
@@ -220,46 +240,22 @@ function actualizarBloqueos(){
   document.querySelectorAll('.card').forEach(card=>{
     const id = card.dataset.id;
     const faltan = materias[id].pre.filter(p=>!estado[p]);
-    
-    if(faltan.length>0){
-      // Si faltan prerrequisitos, se bloquea (a menos que ya esté completada, que no debería pasar al marcar)
-      if (!estado[id]) {
-        card.classList.add('locked');
-      }
-    }else{
-      // Si NO faltan prerrequisitos, se desbloquea
-      card.classList.remove('locked');
-    }
+    if(faltan.length>0 && !estado[id]) card.classList.add('locked');
+    else card.classList.remove('locked');
   });
 }
 
 function resaltar(id,hover){
-  // Resalta los ABRÉ
-  const relatedAbre = materias[id].abre;
+  const related = [...materias[id].abre,...materias[id].pre];
   document.querySelectorAll('.card').forEach(c=>{
-    if(relatedAbre.includes(c.dataset.id)){
-      c.classList.toggle('related',hover);
-    }
-  });
-  
-  // Resalta los PRERREQUISITOS de esta materia (al hacer hover en una materia)
-  const relatedPre = materias[id].pre;
-  document.querySelectorAll('.card').forEach(c=>{
-    if(relatedPre.includes(c.dataset.id)){
-      c.classList.toggle('related',hover);
-    }
-  });
-  
-  // Resalta las materias que tienen ESTA materia como PRERREQUISITO
-  Object.keys(materias).forEach(mId => {
-    if (materias[mId].pre.includes(id)) {
-      document.querySelector(`[data-id="${mId}"]`)?.classList.toggle('related', hover);
-    }
+    if(related.includes(c.dataset.id) || materias[c.dataset.id].pre.includes(id)) c.classList.toggle('related',hover);
   });
 }
 
+// Evitar salto al escribir
+document.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>e.stopPropagation()));
 
-// Inicializar: Esta línea llama a la función que crea todo el contenido
+// Inicializar
 construirPlan();
 </script>
 </body>
