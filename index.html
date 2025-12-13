@@ -191,4 +191,360 @@ body.dark .related{box-shadow:0 5px 15px rgba(255,255,255,.2);}
   
   <div id="credit-summary">
     <div class="credit-item">Núcleo / Ingeniería: <span id="cr-core-llevo">0</span> / <span id="cr-core-son">113</span></div> 
-    <div
+    <div class="credit-item">Electivas: <span id="cr-electivas-llevo">0</span> / <span id="cr-electivas-son">8</span></div>
+    <div class="credit-item">Complementarias: <span id="cr-comp-llevo">0</span> / <span id="cr-comp-son">6</span></div>
+    <div class="credit-item">Énfasis: <span id="cr-enf-llevo">0</span> / <span id="cr-enf-son">11</span></div>
+  </div>
+</header>
+
+<div id="contenedor"></div>
+
+<script>
+// ================================
+// CONFIGURACIÓN CENTRAL DE CRÉDITOS
+// ================================
+const CREDITOS_TOTAL_CORE = 113;
+const CREDITOS_TOTAL_ELECTIVAS = 8;
+const CREDITOS_TOTAL_COMPLEMENTARIAS = 6;
+const CREDITOS_TOTAL_ENFASIS = 11;
+const CREDITOS_MIN_TDE = 45; // Nuevo requisito para Tecnologías Digitales Emergentes
+// La suma total ya está en el HTML, no es necesario calcularla aquí.
+
+// ================================
+// LISTADO DE MATERIAS Y CÓDIGOS (AJUSTADOS)
+// ================================
+const materias = {
+  // CIENCIAS BÁSICAS (Amarillo Bebé)
+  'CD':{nombre:'Cálculo Diferencial',codigo:1295,creditos:3,pre:[],abre:['CI','FM'],color:'amarillo',tipo:'CB'},
+  'LMD':{nombre:'Lógica y Matemáticas Discretas',codigo:33518,creditos:3,pre:[],abre:['TC','EDT','BD'],color:'amarillo',tipo:'CB'},
+  'CI':{nombre:'Cálculo Integral',codigo:1297,creditos:3,pre:['CD'],abre:['PE','ED','CV'],color:'amarillo',tipo:'CB'},
+  'AL':{nombre:'Álgebra Lineal',codigo:1290,creditos:3,pre:[],abre:['CV','ED','OS'],color:'amarillo',tipo:'CB'},
+  'CV':{nombre:'Cálculo Vectorial',codigo:1299,creditos:3,pre:['CI','AL'],abre:[],color:'amarillo',tipo:'CB'},
+  'FM':{nombre:'Física Mecánica',codigo:1340,creditos:3,pre:['CD'],abre:[],color:'amarillo',tipo:'CB'},
+  'PE':{nombre:'Probabilidad y Estadística',codigo:33732,creditos:3,pre:['CI'],abre:['OS'],color:'amarillo',tipo:'CB'},
+  'ED':{nombre:'Ecuaciones Diferenciales',codigo:1300,creditos:3,pre:['CI','AL'],abre:['AN'],color:'amarillo',tipo:'CB'},
+  'AN':{nombre:'Análisis Numérico',codigo:1291,creditos:3,pre:['ED'],abre:[],color:'amarillo',tipo:'CB'},
+  'ECB':{nombre:'Electiva de Cs. Básicas',codigo:'E.C.B.',creditos:3,pre:[],abre:[],color:'amarillo',tipo:'ECB',editable:false},
+  // INGENIERÍA Y PROGRAMACIÓN (Rosado Bebé)
+  'IP':{nombre:'Introducción a la Programación',codigo:33698,creditos:3,pre:[],abre:['PA','AOC','CR','BD'],color:'rosado',tipo:'ING'},
+  'PS':{nombre:'Pensamiento Sistémico',codigo:4075,creditos:3,pre:[],abre:['SI'],color:'rosado',tipo:'ING'},
+  'II':{nombre:'Introducción a la Ingeniería',codigo:33763,creditos:2,pre:[],abre:['PDI'],color:'rosado',tipo:'ING'},
+  'FSI':{nombre:'Fundamentos Seguridad de la Información',codigo:34809,creditos:2,pre:[],abre:['ISD'],color:'rosado',tipo:'ING'},
+  'PA':{nombre:'Programación Avanzada',codigo:33699,creditos:3,pre:['IP'],abre:['TC','EDT','BD','ADS'],color:'rosado',tipo:'ING'},
+  'GFTI':{nombre:'Gestión Financiera de Proyectos de TI',codigo:34816,creditos:2,pre:[],abre:['GPI'],color:'rosado',tipo:'ING'},
+  'PDI':{nombre:'Proyecto de Diseño en Ingeniería',codigo:33733,creditos:2,pre:['II'],abre:['PIE','ST'],color:'rosado',tipo:'ING'},
+  'AOC':{nombre:'Arquitectura y Organización del Computador',codigo:34580,creditos:2,pre:['IP'],abre:['SO'],color:'rosado',tipo:'ING'},
+  'BD':{nombre:'Bases de Datos',codigo:33700,creditos:4,pre:['LMD','IP'],abre:['SI','DW','ICM'],color:'rosado',tipo:'ING'},
+  'ADS':{nombre:'Análisis y Diseño de Software',codigo:34805,creditos:3,pre:['PA'],abre:['FIS','ISD'],color:'rosado',tipo:'ING'},
+  'CR':{nombre:'Comunicaciones y Redes',codigo:4190,creditos:4,pre:['IP'],abre:['DW','ICM','ISD'],color:'rosado',tipo:'ING'},
+  'EDT':{nombre:'Estructuras de Datos',codigo:4196,creditos:3,pre:['LMD','PA'],abre:['IA','AA'],color:'rosado',tipo:'ING'},
+  'SI':{nombre:'Sistemas de Información',codigo:4082,creditos:3,pre:['PS'],abre:[],color:'rosado',tipo:'ING', concurr:[['BD','BD']]}, // BD es concurrente/prerreq
+  'GPI':{nombre:'Gestión de Proyectos de Innovación y Emprendimiento',codigo:34803,creditos:3,pre:['GFTI'],abre:['PPF','PIE','PSU'],color:'rosado',tipo:'ING'},
+  'FIS':{nombre:'Fundamentos de Ingeniería de Software',codigo:34806,creditos:3,pre:['ADS'],abre:['ICM','PSU'],color:'rosado',tipo:'ING'},
+  'SO':{nombre:'Sistemas Operativos',codigo:4085,creditos:3,pre:['AOC'],abre:['PPF','PIE','ISD'],color:'rosado',tipo:'ING'},
+  'TC':{nombre:'Teoría de la Computación',codigo:34801,creditos:2,pre:['LMD','PA'],abre:['AA','DW'],color:'rosado',tipo:'ING'},
+  'ISD':{nombre:'Introducción a los Sistemas Distribuidos',codigo:22586,creditos:2,pre:['FSI','ADS','CR','SO'],abre:['AS'],color:'rosado',tipo:'ING'},
+  'OS':{nombre:'Optimización y Simulación',codigo:34866,creditos:2,pre:['AL','PE'],abre:[],color:'rosado',tipo:'ING'},
+  'AA':{nombre:'Análisis de Algoritmos',codigo:3194,creditos:2,pre:['EDT','TC'],abre:[],color:'rosado',tipo:'ING'},
+  'DW':{nombre:'Desarrollo Web',codigo:34807,creditos:3,pre:['BD','CR','TC'],abre:['AS'],color:'rosado',tipo:'ING'},
+  'ICM':{nombre:'Introducción a la Computación Móvil',codigo:34808,creditos:2,pre:['BD','CR','FIS'],abre:['AS'],color:'rosado',tipo:'ING'},
+  'IA':{nombre:'Introducción a la Inteligencia Artificial',codigo:4084,creditos:3,pre:['EDT'],abre:[],color:'rosado',tipo:'ING'},
+  'AS':{nombre:'Arquitectura de Software',codigo:4185,creditos:3,pre:['DW','ICM','ISD'],abre:[],color:'rosado',tipo:'ING'},
+  'TDE':{nombre:'Tecnologías Digitales Emergentes',codigo:34802,creditos:2,pre:[],abre:[],color:'rosado',tipo:'ING', req_credito: CREDITOS_MIN_TDE}, // Prerreq de 45 créditos
+  'GETI':{nombre:'Gerencia Estratégica de TI',codigo:34804,creditos:2,pre:['PIE'],abre:[],color:'rosado',tipo:'ING'},
+  // FORMACIÓN HUMANA (Azul Bebé)
+  'ST':{nombre:'Significación Teológica',codigo:2544,creditos:2,pre:['PDI'],abre:['PSU'],color:'azul',tipo:'HUM'},
+  'CON':{nombre:'Constitución y Derecho Civil',codigo:16143,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
+  'FE':{nombre:'Fe y Compromiso del Ingeniero',codigo:2476,creditos:2,pre:['PIE'],abre:[],color:'azul',tipo:'HUM'},
+  'PSU':{nombre:'Proyecto Social Universitario',codigo:5100,creditos:2,pre:['ST','GPI','FIS'],abre:[],color:'azul',tipo:'HUM'},
+  'ETICA':{nombre:'Ética en la Era de la Información',codigo:34863,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
+  'EPI':{nombre:'Epistemología de la Ingeniería',codigo:2356,creditos:2,pre:[],abre:[],color:'azul',tipo:'HUM'},
+  // ELECTIVAS GENERALES (Verde Bebé Tierno)
+  'E1':{nombre:'Electiva General',codigo:'E.G.',creditos:3,pre:[],abre:[],color:'verde',tipo:'ELEC',editable:true},
+  'E2':{nombre:'Electiva General',codigo:'E.G.',creditos:2,pre:[],abre:[],color:'verde',tipo:'ELEC',editable:true},
+  'E3':{nombre:'Electiva General',codigo:'E.G.',creditos:3,pre:[],abre:[],color:'verde',tipo:'ELEC',editable:true},
+  // COMPLEMENTARIAS (Azul Fuerte)
+  'C1':{nombre:'Complementaria 1',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
+  'C2':{nombre:'Complementaria 2',codigo:'COMP',creditos:3,pre:[],abre:[],color:'azulfuerte',tipo:'COMP',editable:true},
+  // PROYECTO Y ÉNFASIS (Morado Bebé)
+  'PPF':{nombre:'Planeación de Proyecto Final',codigo:31339,creditos:2,pre:['SO','GPI','REQ_INGLES'],abre:['PG','ENF1'],color:'morado',tipo:'PROY'}, // Añadido REQ_INGLES
+  'PIE':{nombre:'Proyecto de Innovación y Emprendimiento',codigo:34810,creditos:3,pre:['PDI','SO','GPI'],abre:['FE','PG','GETI'],color:'morado',tipo:'PROY'},
+  'PG':{nombre:'Proyecto de Grado',codigo:34814,creditos:3,pre:['PPF','PIE'],abre:[],color:'morado',tipo:'PROY', concurr:[['AS','AS']]}, // AS es concurrente/prerreq
+  'ENF1':{nombre:'Énfasis 1',codigo:'ENF',creditos:3,pre:['PPF'],abre:[],color:'morado',tipo:'ENFA',editable:true},
+  'ENF2':{nombre:'Énfasis 2',codigo:'ENF',creditos:3,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
+  'ENF3':{nombre:'Énfasis Adicional',codigo:'ENF',creditos:5,pre:[],abre:[],color:'morado',tipo:'ENFA',editable:true},
+  // REQUISITO ESPECIAL (Afiche)
+  'REQ_INGLES':{nombre:'Requisito B2 Inglés',codigo:'B2-ING',creditos:0,pre:[],abre:['PPF'],color:'rojo-advertencia',tipo:'REQ',editable:false, afiche: true}
+};
+
+// ================================
+// SEMESTRES (del 1 al 8)
+// ================================
+const semestres = {
+  1:['CD','LMD','IP','PS','II','FSI'],
+  2:['CI','AL','PA','GFTI','PDI','AOC','E1'],
+  3:['CV','BD','ADS','CR','ST','E2','CON','SI'], // Mover SI al S3 para reflejar concurrencia con BD (S3)
+  4:['FM','EDT','GPI','FIS','SO'],
+  5:['PE','TC','PIE','ISD','C1','E3','ETICA'],
+  6:['ED','OS','AA','DW','ICM','FE','C2','REQ_INGLES'], // Añadido REQ_INGLES al S6
+  7:['AN','IA','PPF','AS','PSU','ENF1'],
+  8:['ECB','TDE','PG','GETI','EPI','ENF2','ENF3']
+};
+
+// ================================
+// ESTADO Y LÓGICA
+// ================================
+const estado = {};
+// Inicializar el requisito de inglés como NO completado (false)
+Object.keys(materias).forEach(k=>estado[k]=false);
+
+const valoresEditables = {};
+Object.keys(materias).filter(id => materias[id].editable).forEach(id => {
+    valoresEditables[id] = {
+        nombre: materias[id].nombre,
+        codigo: materias[id].codigo,
+        creditos: materias[id].creditos
+    };
+});
+
+
+const contenedor = document.getElementById('contenedor');
+
+function calcularCreditos() {
+  let coreLlevo = 0;
+  let elecLlevo = 0;
+  let compLlevo = 0;
+  let enfLlevo = 0;
+  
+  const tiposCore = ['CB', 'ING', 'HUM', 'PROY', 'ECB']; // Se incluye ECB en el Core
+  
+  document.querySelectorAll('.card.completed').forEach(card => {
+    const id = card.dataset.id;
+    const mat = materias[id];
+    let creditos = mat.creditos;
+    
+    // Obtener créditos del input si es editable
+    if (mat.editable) {
+        const inputCreditos = card.querySelector('input[name="creditos"]');
+        if (inputCreditos) {
+            creditos = parseInt(inputCreditos.value) || 0;
+        }
+    }
+    
+    // Sumar al total del tipo correspondiente (Solo si tiene créditos > 0)
+    if (mat.creditos > 0) {
+        if (tiposCore.includes(mat.tipo)) {
+            coreLlevo += creditos;
+        } else if (mat.tipo === 'ELEC') {
+            elecLlevo += creditos;
+        } else if (mat.tipo === 'COMP') {
+            compLlevo += creditos;
+        } else if (mat.tipo === 'ENFA') {
+            enfLlevo += creditos;
+        }
+    }
+  });
+  
+  // Lógica de alerta para Complementarias (Regla de Negocio)
+  if (compLlevo > 0 && compLlevo === CREDITOS_TOTAL_COMPLEMENTARIAS) {
+      setTimeout(() => {
+          alert('¡RECORDATORIO DE COMPLEMENTARIAS!\n\nDebes asegurarte de que tus 6 créditos de Complementarias cumplan con la regla de obtener un mínimo de 6 créditos de un mismo departamento (excepto Sistemas y Deportes).');
+      }, 500);
+  }
+
+  // Guardar el estado del Core en un atributo del body para acceso rápido
+  document.body.dataset.coreCredits = coreLlevo;
+
+  // Actualizar el resumen en el header
+  document.getElementById('cr-core-llevo').textContent = coreLlevo;
+  document.getElementById('cr-electivas-llevo').textContent = elecLlevo;
+  document.getElementById('cr-comp-llevo').textContent = compLlevo;
+  document.getElementById('cr-enf-llevo').textContent = enfLlevo;
+  
+  document.getElementById('cr-core-son').textContent = CREDITOS_TOTAL_CORE;
+  document.getElementById('cr-electivas-son').textContent = CREDITOS_TOTAL_ELECTIVAS;
+  document.getElementById('cr-comp-son').textContent = CREDITOS_TOTAL_COMPLEMENTARIAS;
+  document.getElementById('cr-enf-son').textContent = CREDITOS_TOTAL_ENFASIS;
+}
+
+function construirPlan(){
+  contenedor.innerHTML='';
+  for(let s=1;s<=8;s++){
+    if (!semestres[s]) continue;
+    
+    const año = Math.ceil(s / 2);
+    const div = document.createElement('div');
+    div.className='semestre';
+    div.innerHTML=`<h2>🧭 Año ${año} - Semestre ${s}</h2><div class="grid"></div>`;
+    contenedor.appendChild(div);
+    const grid = div.querySelector('.grid');
+
+    semestres[s].forEach(id=>{
+      const mat = materias[id];
+      if(!mat) return;
+
+      const card = document.createElement('div');
+      card.className=`card ${mat.color} ${estado[id] ? 'completed' : ''}`;
+      card.dataset.id=id;
+
+      let preInfo = mat.pre && mat.pre.length > 0 ? `Prerreq: ${mat.pre.join(', ')}` : 'Sin Prerreq.';
+      if (mat.req_credito) {
+           preInfo = `Prerreq: ${mat.req_credito} CR. Núcleo`;
+      } else if (mat.concurr) {
+          // Simplificar la visualización de prerrequisitos si son sólo concurrencias
+          const concurrText = mat.concurr.map(c => `${c[0]} (Concurrente)`).join(', ');
+          preInfo = `Prerreq: ${preInfo}${preInfo.length > 15 ? ', ' : ''}${concurrText}`;
+      }
+      
+      let innerHTMLContent = '';
+
+      if (mat.editable) {
+        innerHTMLContent = `
+            <strong>${mat.nombre}</strong><br>
+            <p>Nombre: <input type="text" name="nombre" value="${valoresEditables[id].nombre}" placeholder="Ej: Electiva de Diseño"></p>
+            <p>Código: <input type="text" name="codigo" value="${valoresEditables[id].codigo}" placeholder="Ej: 9999"></p>
+            <p>Créditos: <input type="number" name="creditos" value="${valoresEditables[id].creditos}" min="1" max="6"></p>
+            <small>${preInfo}</small>
+        `;
+      } else if (mat.afiche) {
+        // Estilo de afiche (no se puede desmarcar si está completado)
+        card.classList.add('afiche-requisito');
+        card.style.cursor = 'pointer'; // Se mantiene el cursor para que se pueda marcar
+        innerHTMLContent = `
+            <div>
+              <strong>⚠️ REQUISITO OBLIGATORIO</strong>
+              <small>Debe completarse en el Semestre 6 (o antes)</small>
+            </div>
+            <p>Requisito: **${mat.nombre}**</p>
+            <small>Este requisito abre ${mat.abre.join(', ')}.</small>
+        `;
+        card.addEventListener('click',()=>toggleMateria(id,card, true)); // Permitir marcar/desmarcar
+        card.querySelector('p').style.margin = '5px 0';
+
+      } else {
+        innerHTMLContent = `
+            <div>
+              <strong>${mat.nombre}</strong>
+              <small>${mat.codigo} (${mat.creditos} CR) - ${preInfo}</small>
+            </div>
+            <p>Créditos: <input type="number" name="creditos" value="${mat.creditos}" min="1" max="6" readonly disabled></p>
+        `;
+      }
+      
+      card.innerHTML = innerHTMLContent;
+      
+      if (!mat.afiche) { // Solo añadir event listener si no es el afiche (ya se añadió arriba)
+        if (mat.editable) {
+            card.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    e.stopPropagation();
+                    valoresEditables[id][input.name] = input.name === 'creditos' ? parseInt(input.value) || 0 : input.value;
+                    calcularCreditos();
+                    actualizarBloqueos(); // Revisa los bloqueos si cambian los créditos
+                });
+                input.addEventListener('click', e => e.stopPropagation());
+            });
+        } else {
+            const input = card.querySelector('input');
+            if (input) input.addEventListener('click', e => e.stopPropagation());
+        }
+        card.addEventListener('click',()=>toggleMateria(id,card));
+      }
+
+
+      card.addEventListener('mouseenter',()=>resaltar(id,true));
+      card.addEventListener('mouseleave',()=>resaltar(id,false));
+      grid.appendChild(card);
+    });
+  }
+  actualizarBloqueos();
+  calcularCreditos();
+}
+
+function toggleMateria(id,el, isAfiche = false){
+  const mat = materias[id];
+  
+  // 1. Lógica de Prerrequisitos para DESMARCAR
+  const esPrerrequisitoDeCompletada = Object.keys(materias).some(m=>estado[m] && materias[m].pre && materias[m].pre.includes(id));
+  if(estado[id] && esPrerrequisitoDeCompletada){
+    alert('No puedes desmarcar esta materia. Es prerrequisito de otra(s) materia(s) completadas.');
+    return;
+  }
+  
+  // 2. Lógica de Prerrequisitos para MARCAR
+  if(!estado[id]){
+    // 2a. Prerrequisitos normales (debe estar completado)
+    const faltan = mat.pre ? mat.pre.filter(p=>!estado[p]) : [];
+    if(faltan.length > 0){
+      let faltantes = faltan.map(p=>materias[p].nombre).join(', ');
+      alert(`No puedes marcar esta materia. Completa primero: ${faltantes}.`);
+      return;
+    }
+    
+    // 2b. Requisito de Créditos (TDE)
+    if(mat.req_credito){
+        const coreLlevo = parseInt(document.body.dataset.coreCredits) || 0;
+        if(coreLlevo < mat.req_credito){
+            alert(`No puedes marcar ${mat.nombre}. Necesitas ${mat.req_credito} créditos del Núcleo / Ingeniería. Actualmente llevas ${coreLlevo} créditos.`);
+            return;
+        }
+    }
+
+    // 2c. Prerrequisito Concurrente (Solo requiere que la materia exista, no estar completada)
+    // Ya está implícito en la definición de la materia (SI no exige BD; PG no exige AS).
+  }
+  
+  // 3. Toggle del estado
+  estado[id]=!estado[id];
+  el.classList.toggle('completed');
+
+  // 4. Actualizar interfaz
+  actualizarBloqueos();
+  calcularCreditos();
+}
+
+function actualizarBloqueos(){
+  const coreLlevo = parseInt(document.body.dataset.coreCredits) || 0;
+
+  document.querySelectorAll('.card').forEach(card=>{
+    const id = card.dataset.id;
+    const mat = materias[id];
+    
+    // 1. Bloqueo por Créditos (TDE)
+    if (mat.req_credito && !estado[id] && coreLlevo < mat.req_credito) {
+        card.classList.add('locked');
+        return;
+    }
+
+    // 2. Bloqueo por Prerrequisitos normales (omite concurrencia, solo busca pre.length > 0)
+    // Se filtra el requisito de Inglés si aún no está marcado
+    let prerequisitos = mat.pre || [];
+    const faltan = prerequisitos.filter(p=>!estado[p] && !materias[p].concurr);
+    
+    if(faltan.length>0 && !estado[id]) card.classList.add('locked');
+    else card.classList.remove('locked');
+  });
+}
+
+function resaltar(id,hover){
+  const allRelated = new Set([...(materias[id].abre || []), ...(materias[id].pre || [])]);
+  Object.keys(materias).forEach(mId => {
+    if (materias[mId].pre && materias[mId].pre.includes(id)) {
+      allRelated.add(mId);
+    }
+  });
+
+  document.querySelectorAll('.card').forEach(c=>{
+    if(c.dataset.id !== id && allRelated.has(c.dataset.id)) {
+      c.classList.toggle('related',hover);
+    } else if (c.dataset.id !== id) {
+      c.classList.remove('related');
+    }
+  });
+}
+
+// Inicializar la interfaz al cargar la página
+construirPlan();
+</script>
+</body>
+</html>
