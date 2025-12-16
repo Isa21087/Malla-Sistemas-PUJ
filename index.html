@@ -310,6 +310,24 @@
             margin: 10px 0;
             font-size: 0.85em;
         }
+
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -331,487 +349,249 @@
         </div>
 
         <div class="info-box">
-            💡 <strong>Instrucciones:</strong> Haz clic en las materias para marcarlas como completadas. Las materias bloqueadas 🔒 se desbloquearán al aprobar sus prerrequisitos. Pasa el cursor sobre materias bloqueadas para ver qué falta.
+            💡 <strong>Instrucciones:</strong> Haz clic en las materias para marcarlas como completadas. Las materias bloqueadas 🔒 se desbloquearán al aprobar sus prerrequisitos. Pasa el cursor sobre materias bloqueadas para ver qué falta.<br>
+            ✅ <strong>Tu progreso se guarda automáticamente</strong> - puedes cerrar y volver cuando quieras.
         </div>
 
         <div id="curriculum"></div>
     </div>
 
     <div class="tooltip" id="tooltip"></div>
+    <div class="save-indicator" id="saveIndicator">💾 Guardado automáticamente</div>
 
     <script>
-        // Datos del curriculum con TODOS los prerrequisitos correctos
         const curriculum = {
-            nucleo: 113,
-            enfasis: 11,
-            complementarias: 6,
-            electivas: 8,
+            nucleo: 113, enfasis: 11, complementarias: 6, electivas: 8,
             years: [
-                {
-                    year: 1,
-                    semesters: [
-                        {
-                            number: 1,
-                            subjects: [
-                                { name: 'Cálculo Diferencial', code: '1295', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
-                                { name: 'Lógica y Matemáticas Discretas', code: '33518', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
-                                { name: 'Introducción a la Programación', code: '33698', credits: 3, type: 'ingenieria', prerequisites: [] },
-                                { name: 'Pensamiento Sistémico', code: '4075', credits: 3, type: 'ingenieria', prerequisites: [] },
-                                { name: 'Introducción a la Ingeniería', code: '33763', credits: 2, type: 'ingenieria', prerequisites: [] },
-                                { name: 'Fundamentos Seguridad de la Información', code: '34809', credits: 2, type: 'ingenieria', prerequisites: [] }
-                            ]
-                        },
-                        {
-                            number: 2,
-                            subjects: [
-                                { name: 'Cálculo Integral', code: '1297', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
-                                { name: 'Álgebra Lineal', code: '1290', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
-                                { name: 'Programación Avanzada', code: '33699', credits: 3, type: 'ingenieria', prerequisites: ['33698'] },
-                                { name: 'Gestión Financiera de Proyectos de TI', code: '34816', credits: 2, type: 'ingenieria', prerequisites: [] },
-                                { name: 'Proyecto de Diseño en Ingeniería', code: '33733', credits: 2, type: 'ingenieria', prerequisites: ['33763'] },
-                                { name: 'Arquitectura y Organización del Computador', code: '34580', credits: 2, type: 'ingenieria', prerequisites: ['33698'] },
-                                { name: 'Electiva', code: 'ELEC1', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    year: 2,
-                    semesters: [
-                        {
-                            number: 3,
-                            subjects: [
-                                { name: 'Cálculo Vectorial', code: '1299', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresOneOf: true },
-                                { name: 'Bases de Datos', code: '33700', credits: 4, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
-                                { name: 'Análisis y Diseño de Software', code: '34805', credits: 3, type: 'ingenieria', prerequisites: ['33699'] },
-                                { name: 'Comunicaciones y Redes', code: '4190', credits: 4, type: 'ingenieria', prerequisites: ['33698'] },
-                                { name: 'Significación Teológica', code: '2544', credits: 2, type: 'formacion-humana', prerequisites: ['33733'] },
-                                { name: 'Electiva', code: 'ELEC2', credits: 2, type: 'electiva', editable: true, prerequisites: [] }
-                            ]
-                        },
-                        {
-                            number: 4,
-                            subjects: [
-                                { name: 'Física Mecánica', code: '1340', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
-                                { name: 'Estructuras de Datos', code: '4196', credits: 3, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
-                                { name: 'Sistemas de Información', code: '4082', credits: 3, type: 'ingenieria', prerequisites: ['4075'] },
-                                { name: 'Gestión de Proyectos de Innovación y Emprendimiento de TI', code: '34803', credits: 3, type: 'ingenieria', prerequisites: ['34816'] },
-                                { name: 'Fundamentos de Ingeniería de Software', code: '34806', credits: 3, type: 'ingenieria', prerequisites: ['34805'] },
-                                { name: 'Sistemas Operativos', code: '4085', credits: 3, type: 'ingenieria', prerequisites: ['34580'] }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    year: 3,
-                    semesters: [
-                        {
-                            number: 5,
-                            subjects: [
-                                { name: 'Probabilidad y Estadística', code: '33732', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297'] },
-                                { name: 'Teoría de la Computación', code: '34801', credits: 2, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
-                                { name: 'Proyecto de Innovación y Emprendimiento', code: '34810', credits: 3, type: 'ingenieria', prerequisites: ['33733', '4082', '34803', '34806'], requiresSomeOf: true },
-                                { name: 'Introducción a los Sistemas Distribuidos', code: '22586', credits: 2, type: 'ingenieria', prerequisites: ['34809', '34805', '4190', '4085'], requiresOneOf: true },
-                                { name: 'Constitución y Derecho Civil', code: '16143', credits: 2, type: 'formacion-humana', prerequisites: [] },
-                                { name: 'Complementaria', code: 'COMP1', credits: 3, type: 'complementaria', editable: true, prerequisites: [] },
-                                { name: 'Electiva', code: 'ELEC3', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
-                            ]
-                        },
-                        {
-                            number: 6,
-                            subjects: [
-                                { name: 'Ecuaciones Diferenciales', code: '1300', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresSomeOf: true },
-                                { name: 'Optimización y Simulación', code: '34866', credits: 2, type: 'ingenieria', prerequisites: ['1290', '33732'], requiresOneOf: true },
-                                { name: 'Análisis de Algoritmos', code: '3194', credits: 2, type: 'ingenieria', prerequisites: ['4196', '33732'], requiresOneOf: true },
-                                { name: 'Desarrollo Web', code: '34807', credits: 3, type: 'ingenieria', prerequisites: ['33700', '4190', '33732', '34806'], requiresSomeOf: true },
-                                { name: 'Introducción a la Computación Móvil', code: '34808', credits: 2, type: 'ingenieria', prerequisites: ['33700', '4190', '34805', '34806'], requiresOneOf: true },
-                                { name: 'Fe y Compromiso del Ingeniero', code: '2476', credits: 2, type: 'formacion-humana', prerequisites: ['34810'] },
-                                { name: 'Requisito Inglés B2', code: 'INGLES-B2', credits: 0, type: 'requisito-info', prerequisites: [] },
-                                { name: 'Complementaria', code: 'COMP2', credits: 3, type: 'complementaria', editable: true, prerequisites: [] }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    year: 4,
-                    semesters: [
-                        {
-                            number: 7,
-                            subjects: [
-                                { name: 'Análisis Numérico', code: '1291', credits: 3, type: 'ciencias-basicas', prerequisites: ['1300'] },
-                                { name: 'Introducción a la Inteligencia Artificial', code: '4084', credits: 3, type: 'ingenieria', prerequisites: ['4196'] },
-                                { name: 'Planeación de Proyecto Final', code: '31339', credits: 2, type: 'proyecto-enfasis', prerequisites: ['4082', '34803', 'INGLES-B2'], requiresSomeOf: true },
-                                { name: 'Arquitectura de Software', code: '4185', credits: 3, type: 'ingenieria', prerequisites: ['22586', '34807', '34808'], requiresOneOf: true },
-                                { name: 'Proyecto Social Universitario', code: '5100', credits: 2, type: 'formacion-humana', prerequisites: ['2544', '34803', '34806'], requiresOneOf: true },
-                                { name: 'Ética en la Era de la Información', code: '34863', credits: 2, type: 'formacion-humana', prerequisites: [] },
-                                { name: 'Énfasis', code: 'ENF1', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
-                            ]
-                        },
-                        {
-                            number: 8,
-                            subjects: [
-                                { name: 'Electiva de Ciencias Básicas', code: 'ELEC-CB', credits: 3, type: 'ciencias-basicas', editable: true, editableCredits: false, prerequisites: [] },
-                                { name: 'Tecnologías Digitales Emergentes', code: '34802', credits: 2, type: 'ingenieria', prerequisites: [], special: 'creditos-45' },
-                                { name: 'Proyecto de Grado', code: '34814', credits: 3, type: 'proyecto-enfasis', prerequisites: ['31339', '34810'] },
-                                { name: 'Gerencia Estratégica de TI', code: '34804', credits: 2, type: 'ingenieria', prerequisites: ['34810'] },
-                                { name: 'Epistemología de la Ingeniería', code: '2356', credits: 2, type: 'formacion-humana', prerequisites: [] },
-                                { name: 'Énfasis', code: 'ENF2', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
-                            ]
-                        }
-                    ]
-                }
+                { year: 1, semesters: [
+                    { number: 1, subjects: [
+                        { name: 'Cálculo Diferencial', code: '1295', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                        { name: 'Lógica y Matemáticas Discretas', code: '33518', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                        { name: 'Introducción a la Programación', code: '33698', credits: 3, type: 'ingenieria', prerequisites: [] },
+                        { name: 'Pensamiento Sistémico', code: '4075', credits: 3, type: 'ingenieria', prerequisites: [] },
+                        { name: 'Introducción a la Ingeniería', code: '33763', credits: 2, type: 'ingenieria', prerequisites: [] },
+                        { name: 'Fundamentos Seguridad de la Información', code: '34809', credits: 2, type: 'ingenieria', prerequisites: [] }
+                    ]},
+                    { number: 2, subjects: [
+                        { name: 'Cálculo Integral', code: '1297', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
+                        { name: 'Álgebra Lineal', code: '1290', credits: 3, type: 'ciencias-basicas', prerequisites: [] },
+                        { name: 'Programación Avanzada', code: '33699', credits: 3, type: 'ingenieria', prerequisites: ['33698'] },
+                        { name: 'Gestión Financiera de Proyectos de TI', code: '34816', credits: 2, type: 'ingenieria', prerequisites: [] },
+                        { name: 'Proyecto de Diseño en Ingeniería', code: '33733', credits: 2, type: 'ingenieria', prerequisites: ['33763'] },
+                        { name: 'Arquitectura y Organización del Computador', code: '34580', credits: 2, type: 'ingenieria', prerequisites: ['33698'] },
+                        { name: 'Electiva', code: 'ELEC1', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
+                    ]}
+                ]},
+                { year: 2, semesters: [
+                    { number: 3, subjects: [
+                        { name: 'Cálculo Vectorial', code: '1299', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresOneOf: true },
+                        { name: 'Bases de Datos', code: '33700', credits: 4, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                        { name: 'Análisis y Diseño de Software', code: '34805', credits: 3, type: 'ingenieria', prerequisites: ['33699'] },
+                        { name: 'Comunicaciones y Redes', code: '4190', credits: 4, type: 'ingenieria', prerequisites: ['33698'] },
+                        { name: 'Significación Teológica', code: '2544', credits: 2, type: 'formacion-humana', prerequisites: ['33733'] },
+                        { name: 'Electiva', code: 'ELEC2', credits: 2, type: 'electiva', editable: true, prerequisites: [] }
+                    ]},
+                    { number: 4, subjects: [
+                        { name: 'Física Mecánica', code: '1340', credits: 3, type: 'ciencias-basicas', prerequisites: ['1295'] },
+                        { name: 'Estructuras de Datos', code: '4196', credits: 3, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                        { name: 'Sistemas de Información', code: '4082', credits: 3, type: 'ingenieria', prerequisites: ['4075'] },
+                        { name: 'Gestión de Proyectos de Innovación y Emprendimiento de TI', code: '34803', credits: 3, type: 'ingenieria', prerequisites: ['34816'] },
+                        { name: 'Fundamentos de Ingeniería de Software', code: '34806', credits: 3, type: 'ingenieria', prerequisites: ['34805'] },
+                        { name: 'Sistemas Operativos', code: '4085', credits: 3, type: 'ingenieria', prerequisites: ['34580'] }
+                    ]}
+                ]},
+                { year: 3, semesters: [
+                    { number: 5, subjects: [
+                        { name: 'Probabilidad y Estadística', code: '33732', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297'] },
+                        { name: 'Teoría de la Computación', code: '34801', credits: 2, type: 'ingenieria', prerequisites: ['33518', '33699'], requiresOneOf: true },
+                        { name: 'Proyecto de Innovación y Emprendimiento', code: '34810', credits: 3, type: 'ingenieria', prerequisites: ['33733', '4082', '34803', '34806'], requiresSomeOf: true },
+                        { name: 'Introducción a los Sistemas Distribuidos', code: '22586', credits: 2, type: 'ingenieria', prerequisites: ['34809', '34805', '4190', '4085'], requiresOneOf: true },
+                        { name: 'Constitución y Derecho Civil', code: '16143', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                        { name: 'Complementaria', code: 'COMP1', credits: 3, type: 'complementaria', editable: true, prerequisites: [] },
+                        { name: 'Electiva', code: 'ELEC3', credits: 3, type: 'electiva', editable: true, prerequisites: [] }
+                    ]},
+                    { number: 6, subjects: [
+                        { name: 'Ecuaciones Diferenciales', code: '1300', credits: 3, type: 'ciencias-basicas', prerequisites: ['1297', '1290'], requiresSomeOf: true },
+                        { name: 'Optimización y Simulación', code: '34866', credits: 2, type: 'ingenieria', prerequisites: ['1290', '33732'], requiresOneOf: true },
+                        { name: 'Análisis de Algoritmos', code: '3194', credits: 2, type: 'ingenieria', prerequisites: ['4196', '33732'], requiresOneOf: true },
+                        { name: 'Desarrollo Web', code: '34807', credits: 3, type: 'ingenieria', prerequisites: ['33700', '4190', '33732', '34806'], requiresSomeOf: true },
+                        { name: 'Introducción a la Computación Móvil', code: '34808', credits: 2, type: 'ingenieria', prerequisites: ['33700', '4190', '34805', '34806'], requiresOneOf: true },
+                        { name: 'Fe y Compromiso del Ingeniero', code: '2476', credits: 2, type: 'formacion-humana', prerequisites: ['34810'] },
+                        { name: 'Requisito Inglés B2', code: 'INGLES-B2', credits: 0, type: 'requisito-info', prerequisites: [] },
+                        { name: 'Complementaria', code: 'COMP2', credits: 3, type: 'complementaria', editable: true, prerequisites: [] }
+                    ]}
+                ]},
+                { year: 4, semesters: [
+                    { number: 7, subjects: [
+                        { name: 'Análisis Numérico', code: '1291', credits: 3, type: 'ciencias-basicas', prerequisites: ['1300'] },
+                        { name: 'Introducción a la Inteligencia Artificial', code: '4084', credits: 3, type: 'ingenieria', prerequisites: ['4196'] },
+                        { name: 'Planeación de Proyecto Final', code: '31339', credits: 2, type: 'proyecto-enfasis', prerequisites: ['4082', '34803', 'INGLES-B2'], requiresSomeOf: true },
+                        { name: 'Arquitectura de Software', code: '4185', credits: 3, type: 'ingenieria', prerequisites: ['22586', '34807', '34808'], requiresOneOf: true },
+                        { name: 'Proyecto Social Universitario', code: '5100', credits: 2, type: 'formacion-humana', prerequisites: ['2544', '34803', '34806'], requiresOneOf: true },
+                        { name: 'Ética en la Era de la Información', code: '34863', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                        { name: 'Énfasis', code: 'ENF1', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
+                    ]},
+                    { number: 8, subjects: [
+                        { name: 'Electiva de Ciencias Básicas', code: 'ELEC-CB', credits: 3, type: 'ciencias-basicas', editable: true, editableCredits: false, prerequisites: [] },
+                        { name: 'Tecnologías Digitales Emergentes', code: '34802', credits: 2, type: 'ingenieria', prerequisites: [], special: 'creditos-45' },
+                        { name: 'Proyecto de Grado', code: '34814', credits: 3, type: 'proyecto-enfasis', prerequisites: ['31339', '34810'] },
+                        { name: 'Gerencia Estratégica de TI', code: '34804', credits: 2, type: 'ingenieria', prerequisites: ['34810'] },
+                        { name: 'Epistemología de la Ingeniería', code: '2356', credits: 2, type: 'formacion-humana', prerequisites: [] },
+                        { name: 'Énfasis', code: 'ENF2', credits: 3, type: 'proyecto-enfasis', editable: true, prerequisites: ['31339'] }
+                    ]}
+                ]}
             ]
         };
 
-        // Estado de progreso
-        let progress = {
-            completed: [],
-            editableSubjects: {}
-        };
+        let progress = { completed: [], editableSubjects: {} };
 
-        // Cargar progreso guardado al iniciar
-        async function loadProgress() {
+        function loadProgress() {
             try {
-                const savedProgress = await window.storage.get('malla-progress');
-                if (savedProgress && savedProgress.value) {
-                    progress = JSON.parse(savedProgress.value);
+                const saved = localStorage.getItem('malla-progress');
+                if (saved) {
+                    progress = JSON.parse(saved);
+                    console.log('✅ Progreso cargado');
                 }
-            } catch (error) {
-                console.log('No hay progreso guardado previo');
+            } catch (e) {
+                console.log('Sin progreso previo');
             }
         }
 
-        // Guardar progreso
-        async function saveProgress() {
+        function saveProgress() {
             try {
-                await window.storage.set('malla-progress', JSON.stringify(progress));
-            } catch (error) {
-                console.error('Error al guardar progreso:', error);
+                localStorage.setItem('malla-progress', JSON.stringify(progress));
+                showSaveIndicator();
+            } catch (e) {
+                console.error('Error guardando:', e);
             }
         }
 
-        // Función para calcular créditos completados
+        function showSaveIndicator() {
+            const ind = document.getElementById('saveIndicator');
+            ind.classList.add('show');
+            setTimeout(() => ind.classList.remove('show'), 2000);
+        }
+
         function calculateCredits() {
-            let totalCredits = 0;
-            let completedCredits = 0;
-            let electivaCredits = 0;
-            let complementariaCredits = 0;
-            let enfasisCredits = 0;
-            let nucleoCredits = 0;
-
-            curriculum.years.forEach(year => {
-                year.semesters.forEach(semester => {
-                    semester.subjects.forEach(subject => {
-                        const credits = getSubjectCredits(subject);
-                        if (subject.type !== 'requisito-info') {
-                            totalCredits += credits;
-                        }
-                        
-                        if (progress.completed.includes(subject.code)) {
-                            if (subject.type !== 'requisito-info') {
-                                completedCredits += credits;
-                            }
-                            
-                            if (subject.type === 'electiva') {
-                                electivaCredits += credits;
-                            } else if (subject.type === 'complementaria') {
-                                complementariaCredits += credits;
-                            } else if (subject.type === 'proyecto-enfasis' && subject.editable) {
-                                enfasisCredits += credits;
-                            } else if (subject.type !== 'requisito-info') {
-                                nucleoCredits += credits;
-                            }
-                        }
-                    });
-                });
-            });
-
-            return {
-                total: completedCredits,
-                totalRequired: totalCredits,
-                electivas: electivaCredits,
-                complementarias: complementariaCredits,
-                enfasis: enfasisCredits,
-                nucleo: nucleoCredits
-            };
+            let total = 0, completed = 0, electivas = 0, complementarias = 0, enfasis = 0, nucleo = 0;
+            curriculum.years.forEach(y => y.semesters.forEach(s => s.subjects.forEach(sub => {
+                const c = getSubjectCredits(sub);
+                if (sub.type !== 'requisito-info') total += c;
+                if (progress.completed.includes(sub.code)) {
+                    if (sub.type !== 'requisito-info') completed += c;
+                    if (sub.type === 'electiva') electivas += c;
+                    else if (sub.type === 'complementaria') complementarias += c;
+                    else if (sub.type === 'proyecto-enfasis' && sub.editable) enfasis += c;
+                    else if (sub.type !== 'requisito-info') nucleo += c;
+                }
+            })));
+            return { total: completed, totalRequired: total, electivas, complementarias, enfasis, nucleo };
         }
 
-        function getSubjectCredits(subject) {
-            if (subject.editable && progress.editableSubjects[subject.code]) {
-                return parseInt(progress.editableSubjects[subject.code].credits) || subject.credits;
-            }
-            return subject.credits;
+        function getSubjectCredits(s) {
+            return s.editable && progress.editableSubjects[s.code] ? 
+                   parseInt(progress.editableSubjects[s.code].credits) || s.credits : s.credits;
         }
 
         function updateStats() {
-            const stats = calculateCredits();
-            const statsHtml = `
-                <div class="stat-box">
-                    <h3>Total Carrera</h3>
-                    <div class="value">${stats.total} / ${stats.totalRequired}</div>
-                </div>
-                <div class="stat-box">
-                    <h3>Núcleo Ingeniería</h3>
-                    <div class="value">${stats.nucleo} / ${curriculum.nucleo}</div>
-                </div>
-                <div class="stat-box">
-                    <h3>Electivas</h3>
-                    <div class="value">${stats.electivas} / ${curriculum.electivas}</div>
-                </div>
-                <div class="stat-box">
-                    <h3>Complementarias</h3>
-                    <div class="value">${stats.complementarias} / ${curriculum.complementarias}</div>
-                </div>
-                <div class="stat-box">
-                    <h3>Énfasis</h3>
-                    <div class="value">${stats.enfasis} / ${curriculum.enfasis}</div>
-                </div>
+            const st = calculateCredits();
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-box"><h3>Total Carrera</h3><div class="value">${st.total} / ${st.totalRequired}</div></div>
+                <div class="stat-box"><h3>Núcleo Ingeniería</h3><div class="value">${st.nucleo} / ${curriculum.nucleo}</div></div>
+                <div class="stat-box"><h3>Electivas</h3><div class="value">${st.electivas} / ${curriculum.electivas}</div></div>
+                <div class="stat-box"><h3>Complementarias</h3><div class="value">${st.complementarias} / ${curriculum.complementarias}</div></div>
+                <div class="stat-box"><h3>Énfasis</h3><div class="value">${st.enfasis} / ${curriculum.enfasis}</div></div>
             `;
-            document.getElementById('stats').innerHTML = statsHtml;
         }
 
-        function isLocked(subject) {
-            // El requisito de inglés no se puede "bloquear"
-            if (subject.code === 'INGLES-B2') return false;
-
-            // Electivas y complementarias SIEMPRE disponibles
-            if (subject.type === 'electiva' || subject.type === 'complementaria') {
-                return false;
-            }
-
-            // Materias "sueltas" que se pueden tomar cuando quiera
-            const materiasLibres = ['16143', '34863', '2356']; // Constitución, Ética, Epistemología
-            if (materiasLibres.includes(subject.code)) {
-                return false;
-            }
-
-            // Verificar prerrequisitos normales para el resto de materias
-            if (subject.prerequisites && subject.prerequisites.length > 0) {
-                if (subject.requiresOneOf) {
-                    // Requiere AL MENOS UNO de los prerrequisitos
-                    let hasAtLeastOne = false;
-                    for (let prereq of subject.prerequisites) {
-                        if (progress.completed.includes(prereq)) {
-                            hasAtLeastOne = true;
-                            break;
-                        }
-                    }
-                    if (!hasAtLeastOne) return true;
-                } else if (subject.requiresSomeOf) {
-                    // Requiere ALGUNOS (más flexible, al menos uno)
-                    let hasAtLeastOne = false;
-                    for (let prereq of subject.prerequisites) {
-                        if (progress.completed.includes(prereq)) {
-                            hasAtLeastOne = true;
-                            break;
-                        }
-                    }
-                    if (!hasAtLeastOne) return true;
+        function isLocked(s) {
+            if (s.code === 'INGLES-B2' || s.type === 'electiva' || s.type === 'complementaria' || 
+                ['16143','34863','2356'].includes(s.code)) return false;
+            if (s.prerequisites && s.prerequisites.length > 0) {
+                if (s.requiresOneOf || s.requiresSomeOf) {
+                    if (!s.prerequisites.some(p => progress.completed.includes(p))) return true;
                 } else {
-                    // Requiere TODOS los prerrequisitos
-                    for (let prereq of subject.prerequisites) {
-                        if (!progress.completed.includes(prereq)) {
-                            return true;
-                        }
-                    }
+                    if (s.prerequisites.some(p => !progress.completed.includes(p))) return true;
                 }
             }
-
-            // Verificar requisito especial de créditos para Tecnologías Digitales Emergentes
-            if (subject.special === 'creditos-45') {
-                const stats = calculateCredits();
-                if (stats.nucleo < 45) return true;
-            }
-
+            if (s.special === 'creditos-45' && calculateCredits().nucleo < 45) return true;
             return false;
         }
 
-        function getTooltipText(subject) {
-            const reasons = [];
-            
-            if (subject.prerequisites && subject.prerequisites.length > 0) {
-                if (subject.requiresOneOf) {
-                    const hasOne = subject.prerequisites.some(p => progress.completed.includes(p));
-                    if (!hasOne) {
-                        const names = subject.prerequisites.map(p => findSubjectByCode(p)?.name || p).join(' O ');
-                        reasons.push(`Requiere UNO de: ${names}`);
-                    }
-                } else if (subject.requiresSomeOf) {
-                    const hasOne = subject.prerequisites.some(p => progress.completed.includes(p));
-                    if (!hasOne) {
-                        const names = subject.prerequisites.map(p => findSubjectByCode(p)?.name || p).join(' O ');
-                        reasons.push(`Requiere AL MENOS UNO de: ${names}`);
+        function getTooltipText(s) {
+            const r = [];
+            if (s.prerequisites && s.prerequisites.length > 0) {
+                if (s.requiresOneOf || s.requiresSomeOf) {
+                    if (!s.prerequisites.some(p => progress.completed.includes(p))) {
+                        r.push(`Requiere UNO de: ${s.prerequisites.map(p => findSubjectByCode(p)?.name || p).join(' O ')}`);
                     }
                 } else {
-                    const missing = subject.prerequisites.filter(p => !progress.completed.includes(p));
-                    if (missing.length > 0) {
-                        const names = missing.map(p => findSubjectByCode(p)?.name || p).join(', ');
-                        reasons.push(`Faltan: ${names}`);
-                    }
+                    const m = s.prerequisites.filter(p => !progress.completed.includes(p));
+                    if (m.length > 0) r.push(`Faltan: ${m.map(p => findSubjectByCode(p)?.name || p).join(', ')}`);
                 }
             }
-
-            if (subject.special === 'creditos-45') {
-                const stats = calculateCredits();
-                if (stats.nucleo < 45) {
-                    reasons.push(`Requiere 45 créditos del núcleo (tienes: ${stats.nucleo})`);
-                }
+            if (s.special === 'creditos-45') {
+                const st = calculateCredits();
+                if (st.nucleo < 45) r.push(`Requiere 45 créditos del núcleo (tienes: ${st.nucleo})`);
             }
-
-            return reasons.join('\n');
+            return r.join('\n');
         }
 
         function findSubjectByCode(code) {
-            for (let year of curriculum.years) {
-                for (let semester of year.semesters) {
-                    const subject = semester.subjects.find(s => s.code === code);
-                    if (subject) return subject;
-                }
+            for (let y of curriculum.years) for (let s of y.semesters) {
+                const sub = s.subjects.find(x => x.code === code);
+                if (sub) return sub;
             }
             return null;
         }
 
         function toggleSubject(code) {
-            const subject = findSubjectByCode(code);
-            if (!subject || isLocked(subject)) return;
-
-            const index = progress.completed.indexOf(code);
-            if (index > -1) {
-                progress.completed.splice(index, 1);
-            } else {
-                progress.completed.push(code);
-            }
+            const s = findSubjectByCode(code);
+            if (!s || isLocked(s)) return;
+            const i = progress.completed.indexOf(code);
+            i > -1 ? progress.completed.splice(i, 1) : progress.completed.push(code);
             saveProgress();
             render();
         }
 
-        function updateEditableSubject(code, field, value) {
-            if (!progress.editableSubjects[code]) {
-                progress.editableSubjects[code] = {};
-            }
-            progress.editableSubjects[code][field] = value;
+        function updateEditableSubject(code, field, val) {
+            if (!progress.editableSubjects[code]) progress.editableSubjects[code] = {};
+            progress.editableSubjects[code][field] = val;
             saveProgress();
             render();
         }
 
-        function renderSubject(subject) {
-            const locked = isLocked(subject);
-            const completed = progress.completed.includes(subject.code);
-            const savedData = progress.editableSubjects[subject.code] || {};
-            
-            const name = savedData.name || subject.name;
-            const code = savedData.code || subject.code;
-            const credits = savedData.credits || subject.credits;
-
-            let html = `
-                <div class="subject ${subject.type} ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}"
-                     onclick="${locked ? '' : `toggleSubject('${subject.code}')`}"
-                     data-code="${subject.code}"
-                     ${locked ? `onmouseenter="showTooltip(event, '${subject.code}')" onmouseleave="hideTooltip()"` : ''}>
-            `;
-
-            if (subject.editable) {
-                const typeLabel = subject.type === 'electiva' ? 'Electiva' : 
-                                 subject.type === 'complementaria' ? 'Complementaria' : 'Énfasis';
-                const canEditCredits = subject.editableCredits !== false;
-                
-                html += `
-                    <div class="editable-subject">
-                        <div><strong>${typeLabel}</strong></div>
-                        <label>Nombre:</label>
-                        <input type="text" placeholder="Nombre" value="${name}" 
-                               onclick="event.stopPropagation()"
-                               onchange="updateEditableSubject('${subject.code}', 'name', this.value)">
-                        <label>Código:</label>
-                        <input type="text" placeholder="Código" value="${code}" 
-                               onclick="event.stopPropagation()"
-                               onchange="updateEditableSubject('${subject.code}', 'code', this.value)">
-                        <label>Créditos:</label>
-                        <input type="number" placeholder="Créditos" value="${credits}" 
-                               ${!canEditCredits ? 'disabled' : ''}
-                               onclick="event.stopPropagation()"
-                               onchange="updateEditableSubject('${subject.code}', 'credits', this.value)">
-                    </div>
-                `;
+        function renderSubject(s) {
+            const locked = isLocked(s), completed = progress.completed.includes(s.code);
+            const saved = progress.editableSubjects[s.code] || {};
+            const name = saved.name || s.name, code = saved.code || s.code, credits = saved.credits || s.credits;
+            let h = `<div class="subject ${s.type} ${completed?'completed':''} ${locked?'locked':''}"
+                     onclick="${locked?'':`toggleSubject('${s.code}')`}" data-code="${s.code}"
+                     ${locked?`onmouseenter="showTooltip(event,'${s.code}')" onmouseleave="hideTooltip()"`:''}>`;
+            if (s.editable) {
+                const lbl = s.type==='electiva'?'Electiva':s.type==='complementaria'?'Complementaria':'Énfasis';
+                const canEdit = s.editableCredits !== false;
+                h += `<div class="editable-subject"><div><strong>${lbl}</strong></div>
+                      <label>Nombre:</label><input type="text" placeholder="Nombre" value="${name}" 
+                             onclick="event.stopPropagation()" onchange="updateEditableSubject('${s.code}','name',this.value)">
+                      <label>Código:</label><input type="text" placeholder="Código" value="${code}" 
+                             onclick="event.stopPropagation()" onchange="updateEditableSubject('${s.code}','code',this.value)">
+                      <label>Créditos:</label><input type="number" placeholder="Créditos" value="${credits}" 
+                             ${!canEdit?'disabled':''} onclick="event.stopPropagation()" 
+                             onchange="updateEditableSubject('${s.code}','credits',this.value)"></div>`;
             } else {
-                html += `
-                    <div class="subject-name">${name}</div>
-                    <div class="subject-code">Código: ${code}</div>
-                    ${subject.type !== 'requisito-info' ? `<div class="subject-credits">${credits} créditos</div>` : '<div class="subject-credits">⚠️ Requisito informativo</div>'}
-                `;
+                h += `<div class="subject-name">${name}</div><div class="subject-code">Código: ${code}</div>
+                      ${s.type!=='requisito-info'?`<div class="subject-credits">${credits} créditos</div>`:
+                        '<div class="subject-credits">⚠️ Requisito informativo</div>'}`;
             }
-
-            html += `</div>`;
-            return html;
+            return h + '</div>';
         }
 
         function render() {
-            let html = '';
-
-            curriculum.years.forEach(year => {
-                html += `
-                    <div class="year-section">
-                        <div class="year-title">🧭 AÑO ${year.year}</div>
-                `;
-
-                year.semesters.forEach(semester => {
-                    const semesterCredits = semester.subjects.reduce((sum, s) => {
-                        if (s.type === 'requisito-info') return sum;
-                        return sum + getSubjectCredits(s);
-                    }, 0);
-
-                    html += `
-                        <div class="semester">
-                            <div class="semester-title">📚 SEMESTRE ${semester.number}</div>
-                            <div class="subjects-grid">
-                                ${semester.subjects.map(s => renderSubject(s)).join('')}
-                            </div>
-                            <div class="semester-total">Total: ${semesterCredits} CRÉDITOS</div>
-                        </div>
-                    `;
-                });
-
-                html += `</div>`;
-            });
-
-            document.getElementById('curriculum').innerHTML = html;
-            updateStats();
-        }
-
-        function showTooltip(event, code) {
-            const subject = findSubjectByCode(code);
-            if (!subject) return;
-
-            const tooltip = document.getElementById('tooltip');
-            const text = getTooltipText(subject);
-            
-            if (text) {
-                tooltip.textContent = text;
-                tooltip.style.display = 'block';
-                tooltip.style.left = event.pageX + 10 + 'px';
-                tooltip.style.top = event.pageY + 10 + 'px';
-            }
-        }
-
-        function hideTooltip() {
-            document.getElementById('tooltip').style.display = 'none';
-        }
-
-        function resetProgress() {
-            if (confirm('¿Estás seguro de que deseas reiniciar todo el progreso?')) {
-                progress = { completed: [], editableSubjects: {} };
-                saveProgress();
-                render();
-            }
-        }
-
-        // Inicializar - cargar progreso guardado y renderizar
-        async function init() {
-            await loadProgress();
-            render();
-        }
-        
-        init();
-    </script>
-</body>
-</html>
+            let h = '';
+            curriculum.years.forEach(y => {
+                h += `<div class="year-section"><div class="year-title">🧭 AÑO ${y.year}</div>`;
+                y.semesters.forEach(s => {
+                    const sc = s.subjects.reduce((sum,sub) => sub.type==='requisito-info'?sum:sum+getSubjectCredits(sub), 0);
+                    h += `<div class="semester"><div class="semester-title">📚 SEMESTRE ${s.number}</div>
+                          <div class="subjects-grid">${
