@@ -5,203 +5,274 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Malla Curricular - Ingeniería de Sistemas</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #f7f7fb;
+            --card: #ffffff;
+            --border: #e6e6f0;
+
+            --primary: #6c63ff;
+            --text-main: #2e2e38;
+            --text-muted: #6b6b7a;
+
+            --basicas: #fff6cc;
+            --ingenieria: #f3e8ff;
+            --humana: #e8f2ff;
+            --electiva: #e9f7ef;
+            --enfasis: #fde8f3;
+            --complementaria: #cce5ff;
+            --requisito: #fff3cd;
         }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg);
+            color: var(--text-main);
             min-height: 100vh;
             padding: 20px;
+            transition: background 0.3s ease;
         }
+
+        body.dark {
+            --bg: #0f1117;
+            --card: #161a22;
+            --border: #262a35;
+            --text-main: #e6e6eb;
+            --text-muted: #a0a3b1;
+
+            --basicas: #3a3320;
+            --ingenieria: #30283f;
+            --humana: #243041;
+            --electiva: #1f3a2e;
+            --enfasis: #3a2433;
+            --complementaria: #1e3a4e;
+            --requisito: #3a2f1a;
+        }
+
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
+            background: var(--card);
+            border-radius: 16px;
             padding: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
         }
+
         .header {
             text-align: center;
             margin-bottom: 30px;
-            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
         }
+
         .header h1 {
-            color: #667eea;
+            color: var(--primary);
             font-size: 2.5em;
-            margin-bottom: 10px;
-            animation: fadeInDown 0.8s ease;
+            margin: 0;
         }
+
         .stats {
             display: flex;
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
             margin: 20px 0;
-            padding: 20px;
-            background: #f8f9ff;
-            border-radius: 15px;
+            padding: 20px 0;
         }
+
         .stat-box {
-            background: white;
+            background: var(--card);
             padding: 15px 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            animation: fadeInUp 0.5s ease;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-width: 160px;
+            text-align: center;
+            border: 1px solid var(--border);
         }
+
         .stat-box h3 {
             font-size: 0.9em;
-            color: #666;
-            margin-bottom: 5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
         }
+
         .stat-box .value {
-            font-size: 1.5em;
+            font-size: 1.6em;
             font-weight: bold;
-            color: #667eea;
+            color: var(--primary);
         }
+
         .warning-box {
             background: #fff3cd;
             border: 2px solid #ffc107;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 15px;
             margin: 20px 0;
             text-align: center;
-        }
-        .warning-box strong {
             color: #856404;
-            font-size: 1.1em;
         }
+
+        body.dark .warning-box {
+            background: #332701;
+            border-color: #665300;
+            color: #ffeb99;
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+
+        body.dark .info-box {
+            background: #1a2e1c;
+            border-color: #3d6b40;
+            color: #c8e6c9;
+        }
+
         .year-section {
-            margin: 30px 0;
-            animation: fadeIn 1s ease;
+            margin: 40px 0;
         }
+
         .year-title {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 1.5em;
+            background: none;
+            color: var(--text-main);
+            padding: 10px 0 10px 15px;
+            font-size: 1.8em;
+            font-weight: 700;
+            border-left: 5px solid var(--primary);
             margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
+
         .semester {
-            margin: 20px 0;
+            margin: 25px 0;
         }
+
         .semester-title {
-            background: #e9ecef;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            color: #495057;
+            background: none;
+            padding: 8px 0;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 1.2em;
             margin-bottom: 15px;
         }
+
         .subjects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
+            gap: 16px;
             margin-bottom: 10px;
         }
+
         .subject {
-            padding: 15px;
-            border-radius: 10px;
+            padding: 16px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
+            background: var(--card);
         }
-        .subject::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
-            pointer-events: none;
-        }
+
         .subject:hover:not(.locked) {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary);
         }
+
         .subject.completed {
             border-color: #28a745;
+            opacity: 0.95;
         }
+
         .subject.completed::after {
             content: '✓';
             position: absolute;
-            top: 5px;
-            right: 10px;
-            font-size: 1.5em;
+            top: 8px;
+            right: 12px;
+            font-size: 1.6em;
             color: #28a745;
             font-weight: bold;
         }
+
         .subject.locked {
-            opacity: 0.5;
+            opacity: 0.6;
             cursor: not-allowed;
-            filter: grayscale(50%);
+            filter: grayscale(30%);
         }
+
         .subject.locked::after {
             content: '🔒';
             position: absolute;
-            top: 5px;
-            right: 10px;
-            font-size: 1.2em;
+            top: 8px;
+            right: 12px;
+            font-size: 1.3em;
         }
+
         /* Colores por tipo */
-        .ciencias-basicas { background: #fff9c4; }
-        .ingenieria { background: #f8bbd0; }
-        .formacion-humana { background: #bbdefb; }
-        .electiva { background: #c8e6c9; }
-        .proyecto-enfasis { background: #e1bee7; }
-        .complementaria { background: #2196f3; color: white; }
-        .requisito-info { background: #ffeb3b; border: 3px dashed #f57f17; }
+        .ciencias-basicas { background: var(--basicas); }
+        .ingenieria { background: var(--ingenieria); }
+        .formacion-humana { background: var(--humana); }
+        .electiva { background: var(--electiva); }
+        .proyecto-enfasis { background: var(--enfasis); }
+        .complementaria { background: var(--complementaria); color: white; }
+        .requisito-info { background: var(--requisito); border: 3px dashed #f57f17; }
+
         .subject-name {
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 1em;
         }
+
         .subject-code {
             font-size: 0.85em;
-            color: #666;
-            margin-bottom: 3px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
         }
-        .subject.complementaria .subject-code {
-            color: #e3f2fd;
-        }
+
         .subject-credits {
             font-size: 0.9em;
-            color: #333;
+            color: var(--text-main);
             font-weight: 600;
         }
+
+        .subject.complementaria .subject-code,
         .subject.complementaria .subject-credits {
-            color: white;
+            color: #e3f2fd;
         }
+
         .editable-subject {
-            background: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.15);
             padding: 10px;
             margin: 5px 0;
-            border-radius: 5px;
+            border-radius: 8px;
         }
+
         .editable-subject label {
             display: block;
             font-size: 0.8em;
-            margin-bottom: 3px;
-            font-weight: bold;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: var(--text-muted);
         }
+
         .editable-subject input {
             width: 100%;
             padding: 8px;
             margin: 5px 0;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
             font-size: 0.9em;
+            background: var(--card);
+            color: var(--text-main);
         }
+
         .tooltip {
             position: fixed;
             background: rgba(0,0,0,0.9);
@@ -214,86 +285,98 @@
             pointer-events: none;
             display: none;
             line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
+
         .semester-total {
             text-align: right;
-            margin-top: 10px;
+            margin-top: 12px;
             padding: 10px;
-            background: #f0f0f0;
-            border-radius: 5px;
-            font-weight: bold;
-            color: #495057;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 1.1em;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .floating-icon {
-            position: absolute;
-            font-size: 2em;
-            opacity: 0.1;
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
+
         .reset-btn {
             background: #dc3545;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 1em;
-            margin: 10px;
             transition: all 0.3s ease;
         }
+
         .reset-btn:hover {
             background: #c82333;
-            transform: scale(1.05);
+            transform: translateY(-2px);
         }
-        .info-box {
-            background: #e8f5e9;
-            border: 2px solid #4caf50;
-            border-radius: 10px;
-            padding: 10px 15px;
-            margin: 10px 0;
-            font-size: 0.85em;
+
+        .theme-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .theme-btn:hover {
+            background: #5a54e0;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .year-title {
+                font-size: 1.4em;
+                padding-left: 10px;
+            }
+
+            .header button {
+                width: 100%;
+                margin: 8px 0;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="floating-icon" style="left: 10%; top: 20px;">💻</div>
-            <div class="floating-icon" style="right: 10%; top: 20px; animation-delay: 1s;">🖥️</div>
-            <div class="floating-icon" style="left: 30%; top: 40px; animation-delay: 0.5s;">⚙️</div>
-            <h1> Malla Curricular - Ingeniería de Sistemas</h1>
-            <button class="reset-btn" onclick="resetProgress()">🔄 Reiniciar Progreso</button>
+            <h1>🎓 Malla Curricular - Ingeniería de Sistemas</h1>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                <button class="reset-btn" onclick="resetProgress()">🔄 Reiniciar Progreso</button>
+                <button class="reset-btn theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+            </div>
         </div>
+
         <div class="stats" id="stats"></div>
+
         <div class="warning-box">
             <strong>⚠️ ADVERTENCIA IMPORTANTE</strong><br>
             El requisito de <strong>Inglés B2</strong> debe completarse a más tardar en el <strong>Semestre 6</strong>.<br>
             Es prerrequisito obligatorio para cursar <strong>Planeación de Proyecto Final</strong>.
         </div>
+
         <div class="info-box">
-            💡 <strong>Instrucciones:</strong> Haz clic en las materias para marcarlas como completadas. Las materias bloqueadas 🔒 se desbloquearán al aprobar sus prerrequisitos. 
+            💡 <strong>Instrucciones:</strong> Haz clic en las materias para marcarlas como completadas. Las materias bloqueadas 🔒 se desbloquearán al aprobar sus prerrequisitos. Pasa el cursor sobre materias bloqueadas para ver qué falta.
         </div>
+
         <div id="curriculum"></div>
     </div>
+
     <div class="tooltip" id="tooltip"></div>
+
     <script>
-        // Datos del curriculum con TODOS los prerrequisitos correctos
+        // Datos del curriculum (COMPLETO, esta vez sí pegado entero)
         const curriculum = {
             nucleo: 113,
             enfasis: 11,
@@ -439,7 +522,20 @@
             localStorage.setItem('malla-progress', JSON.stringify(progress));
         }
 
-        // Función para calcular créditos completados
+        // Toggle tema
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Aplicar tema guardado
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        // === TODAS LAS FUNCIONES ORIGINALES (sin cambios) ===
+
         function calculateCredits() {
             let totalCredits = 0;
             let completedCredits = 0;
@@ -454,12 +550,10 @@
                         if (subject.type !== 'requisito-info') {
                             totalCredits += credits;
                         }
-                       
                         if (progress.completed.includes(subject.code)) {
                             if (subject.type !== 'requisito-info') {
                                 completedCredits += credits;
                             }
-                           
                             if (subject.type === 'electiva') {
                                 electivaCredits += credits;
                             } else if (subject.type === 'complementaria') {
@@ -519,13 +613,10 @@
 
         function isLocked(subject) {
             if (subject.code === 'INGLES-B2') return false;
-            if (subject.type === 'electiva' || subject.type === 'complementaria') {
-                return false;
-            }
+            if (subject.type === 'electiva' || subject.type === 'complementaria') return false;
             const materiasLibres = ['16143', '34863', '2356'];
-            if (materiasLibres.includes(subject.code)) {
-                return false;
-            }
+            if (materiasLibres.includes(subject.code)) return false;
+
             if (subject.prerequisites && subject.prerequisites.length > 0) {
                 if (subject.requiresOneOf) {
                     let hasAtLeastOne = false;
@@ -547,12 +638,11 @@
                     if (!hasAtLeastOne) return true;
                 } else {
                     for (let prereq of subject.prerequisites) {
-                        if (!progress.completed.includes(prereq)) {
-                            return true;
-                        }
+                        if (!progress.completed.includes(prereq)) return true;
                     }
                 }
             }
+
             if (subject.special === 'creditos-45') {
                 const stats = calculateCredits();
                 if (stats.nucleo < 45) return true;
@@ -562,7 +652,6 @@
 
         function getTooltipText(subject) {
             const reasons = [];
-           
             if (subject.prerequisites && subject.prerequisites.length > 0) {
                 if (subject.requiresOneOf) {
                     const hasOne = subject.prerequisites.some(p => progress.completed.includes(p));
@@ -629,21 +718,21 @@
             const locked = isLocked(subject);
             const completed = progress.completed.includes(subject.code);
             const savedData = progress.editableSubjects[subject.code] || {};
-           
             const name = savedData.name || subject.name;
             const code = savedData.code || subject.code;
             const credits = savedData.credits || subject.credits;
+
             let html = `
                 <div class="subject ${subject.type} ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}"
                      onclick="${locked ? '' : `toggleSubject('${subject.code}')`}"
                      data-code="${subject.code}"
                      ${locked ? `onmouseenter="showTooltip(event, '${subject.code}')" onmouseleave="hideTooltip()"` : ''}>
             `;
+
             if (subject.editable) {
                 const typeLabel = subject.type === 'electiva' ? 'Electiva' :
                                  subject.type === 'complementaria' ? 'Complementaria' : 'Énfasis';
                 const canEditCredits = subject.editableCredits !== false;
-               
                 html += `
                     <div class="editable-subject">
                         <div><strong>${typeLabel}</strong></div>
@@ -678,7 +767,7 @@
             curriculum.years.forEach(year => {
                 html += `
                     <div class="year-section">
-                        <div class="year-title">🧭 AÑO ${year.year}</div>
+                        <div class="year-title">AÑO ${year.year}</div>
                 `;
                 year.semesters.forEach(semester => {
                     const semesterCredits = semester.subjects.reduce((sum, s) => {
@@ -687,7 +776,7 @@
                     }, 0);
                     html += `
                         <div class="semester">
-                            <div class="semester-title">📚 SEMESTRE ${semester.number}</div>
+                            <div class="semester-title">SEMESTRE ${semester.number}</div>
                             <div class="subjects-grid">
                                 ${semester.subjects.map(s => renderSubject(s)).join('')}
                             </div>
@@ -706,7 +795,6 @@
             if (!subject) return;
             const tooltip = document.getElementById('tooltip');
             const text = getTooltipText(subject);
-           
             if (text) {
                 tooltip.textContent = text;
                 tooltip.style.display = 'block';
